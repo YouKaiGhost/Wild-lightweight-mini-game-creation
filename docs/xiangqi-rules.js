@@ -1,5 +1,5 @@
 (function () {
-  // Xiangqi rules v0.1: pure board logic, no DOM and no AI.
+  // Xiangqi rules v0.2: pure board logic, no DOM and no search.
   // Board rows run top (0) to bottom (9); red starts at the bottom.
   const ROWS = 10;
   const COLS = 9;
@@ -208,6 +208,126 @@
     return true;
   }
 
+  // Directed attack scan. This is much cheaper than generating every enemy
+  // move just to ask whether one square is attacked.
+  function isAttacked(board, row, column, byColor) {
+    const directions = [[-1, 0], [1, 0], [0, -1], [0, 1]];
+
+    for (let index = 0; index < directions.length; index += 1) {
+      const dr = directions[index][0];
+      const dc = directions[index][1];
+      let nextRow = row + dr;
+      let nextColumn = column + dc;
+      let screens = 0;
+
+      while (inBounds(nextRow, nextColumn)) {
+        const current = board[nextRow][nextColumn];
+        if (current) {
+          if (screens === 0) {
+            if (current.color === byColor && current.type === 'R') {
+              return true;
+            }
+            screens = 1;
+          } else {
+            if (current.color === byColor && current.type === 'C') {
+              return true;
+            }
+            break;
+          }
+        }
+        nextRow += dr;
+        nextColumn += dc;
+      }
+    }
+
+    const horseJumps = [
+      [-2, -1, 1, 0], [-2, 1, 1, 0], [2, -1, -1, 0], [2, 1, -1, 0],
+      [-1, -2, 0, 1], [1, -2, 0, 1], [-1, 2, 0, -1], [1, 2, 0, -1]
+    ];
+    for (let index = 0; index < horseJumps.length; index += 1) {
+      const jump = horseJumps[index];
+      const horseRow = row + jump[0];
+      const horseColumn = column + jump[1];
+      if (!inBounds(horseRow, horseColumn)) {
+        continue;
+      }
+      const current = board[horseRow][horseColumn];
+      if (current && current.color === byColor && current.type === 'H') {
+        const legRow = horseRow + jump[2];
+        const legColumn = horseColumn + jump[3];
+        if (!board[legRow][legColumn]) {
+          return true;
+        }
+      }
+    }
+
+    const forward = byColor === RED ? 1 : -1;
+    const forwardRow = row + forward;
+    if (inBounds(forwardRow, column)) {
+      const current = board[forwardRow][column];
+      if (current && current.color === byColor && current.type === 'P') {
+        return true;
+      }
+    }
+    if (crossedRiver(byColor, row)) {
+      [-1, 1].forEach((dc) => {
+        const sideColumn = column + dc;
+        if (inBounds(row, sideColumn)) {
+          const current = board[row][sideColumn];
+          if (current && current.color === byColor && current.type === 'P') {
+            return true;
+          }
+        }
+      });
+    }
+
+    for (let index = 0; index < directions.length; index += 1) {
+      const dr = directions[index][0];
+      const dc = directions[index][1];
+      const kingRow = row + dr;
+      const kingColumn = column + dc;
+      if (inBounds(kingRow, kingColumn)) {
+        const current = board[kingRow][kingColumn];
+        if (current && current.color === byColor && current.type === 'K') {
+          return true;
+        }
+      }
+    }
+
+    if (inPalace(byColor, row, column)) {
+      [[-1, -1], [-1, 1], [1, -1], [1, 1]].forEach(([dr, dc]) => {
+        const advisorRow = row + dr;
+        const advisorColumn = column + dc;
+        if (inBounds(advisorRow, advisorColumn)) {
+          const current = board[advisorRow][advisorColumn];
+          if (current && current.color === byColor && current.type === 'A') {
+            return true;
+          }
+        }
+      });
+    }
+
+    if (onOwnSide(byColor, row)) {
+      [[-2, -2], [-2, 2], [2, -2], [2, 2]].forEach(([dr, dc]) => {
+        const elephantRow = row + dr;
+        const elephantColumn = column + dc;
+        if (!inBounds(elephantRow, elephantColumn)) {
+          return;
+        }
+        const current = board[elephantRow][elephantColumn];
+        if (current && current.color === byColor && current.type === 'E') {
+          const eyeRow = row + dr / 2;
+          const eyeColumn = column + dc / 2;
+          if (!board[eyeRow][eyeColumn]) {
+            return true;
+          }
+        }
+      });
+    }
+
+    return false;
+  }
+
   function isInCheck(board, color) {
     const general = findGeneral(board, color);
     if (!general) {
@@ -217,22 +337,7 @@
       return true;
     }
 
-    const enemy = otherColor(color);
-    for (let row = 0; row < ROWS; row += 1) {
-      for (let column = 0; column < COLS; column += 1) {
-        const current = board[row][column];
-        if (!current || current.color !== enemy) {
-          continue;
-        }
-        const moves = pseudoMoves(board, row, column);
-        if (moves.some((move) => (
-          move.to.row === general.row && move.to.column === general.column
-        ))) {
-          return true;
-        }
-      }
-    }
-    return false;
+    return isAttacked(board, general.row, general.column, otherColor(color));
   }
 
   function applyMove(board, move) {

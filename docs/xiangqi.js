@@ -18,6 +18,9 @@
   const historyEl = document.getElementById('xiangqi-history');
   const undoButton = document.getElementById('xiangqi-undo');
 
+  const AI_DELAY = 220;
+  const AI_COLOR = Rules.BLACK;
+
   const GLYPHS = {
     red: {
       K: '帥',
@@ -51,7 +54,11 @@
     lastMove: null,
     focus: { row: 9, column: 4 },
     buttons: [],
-    history: []
+    history: [],
+    aiColor: AI_COLOR,
+    aiThinking: false,
+    aiTimer: null,
+    aiRequest: 0
   };
 
   const FILES = 'abcdefghi';
@@ -164,6 +171,13 @@
       ? t('xiangqi.redToMove')
       : t('xiangqi.blackToMove');
 
+    if (state.turn === state.aiColor) {
+      statusText.textContent = state.checkColor === state.turn
+        ? format(t('xiangqi.thinkingCheck'), { color: colorLabel(state.turn) })
+        : format(t('xiangqi.thinking'), { color: colorLabel(state.turn) });
+      return;
+    }
+
     if (state.selected) {
       const piece = state.board[state.selected.row][state.selected.column];
       const name = piece ? pieceName(piece) : '';
@@ -217,7 +231,8 @@
       button.classList.toggle('is-capture', target && Boolean(piece));
       button.classList.toggle('is-last', isLast);
       button.classList.toggle('is-check', isCheck);
-      button.setAttribute('aria-disabled', state.phase === 'won' ? 'true' : 'false');
+      const boardDisabled = state.phase === 'won' || state.turn === state.aiColor;
+      button.setAttribute('aria-disabled', boardDisabled ? 'true' : 'false');
 
       const square = format(t('xiangqi.square'), {
         column: column + 1,
@@ -314,6 +329,50 @@
     render();
   }
 
+  function cancelAI() {
+    state.aiRequest += 1;
+    state.aiThinking = false;
+    if (state.aiTimer !== null) {
+      window.clearTimeout(state.aiTimer);
+      state.aiTimer = null;
+    }
+  }
+
+  function armAI() {
+    if (!window.XiangqiAI) {
+      state.aiThinking = false;
+      render();
+      return;
+    }
+
+    const request = state.aiRequest;
+    state.aiTimer = window.setTimeout(() => {
+      state.aiTimer = null;
+      if (request !== state.aiRequest
+        || state.phase !== 'playing'
+        || state.turn !== state.aiColor) {
+        return;
+      }
+
+      const result = window.XiangqiAI.chooseMove(
+        Rules.cloneBoard(state.board),
+        state.aiColor
+      );
+      if (request !== state.aiRequest
+        || state.phase !== 'playing'
+        || state.turn !== state.aiColor) {
+        return;
+      }
+
+      state.aiThinking = false;
+      if (result && result.move) {
+        makeMove(result.move);
+      } else {
+        render();
+      }
+    }, AI_DELAY);
+  }
+
   function makeMove(move) {
     const mover = state.turn;
     const piece = state.board[move.from.row][move.from.column];
@@ -345,20 +404,20 @@
       state.phase = 'won';
       state.winner = mover;
       state.reason = inCheck ? 'checkmate' : 'stalemate';
+      state.aiThinking = false;
       render();
       newGameButton.focus({ preventScroll: true });
       return;
     }
 
+    state.aiThinking = state.turn === state.aiColor;
     render();
+    if (state.aiThinking) {
+      armAI();
+    }
   }
 
-  function undo() {
-    if (state.history.length === 0) {
-      return;
-    }
-
-    const entry = state.history.pop();
+  function restoreEntry(entry) {
     state.board = Rules.cloneBoard(entry.before.board);
     state.turn = entry.before.turn;
     state.checkColor = entry.before.checkColor;
@@ -366,6 +425,21 @@
     state.phase = 'playing';
     state.winner = null;
     state.reason = null;
+  }
+
+  function undo() {
+    if (state.history.length === 0) {
+      return;
+    }
+
+    cancelAI();
+    let entry = state.history.pop();
+    restoreEntry(entry);
+    if (state.turn === state.aiColor && state.history.length > 0) {
+      entry = state.history.pop();
+      restoreEntry(entry);
+    }
+
     clearSelection();
     render();
     focusPoint(entry.move.from.row, entry.move.from.column);
@@ -373,7 +447,7 @@
 
   function handlePoint(row, column) {
     state.focus = { row, column };
-    if (state.phase === 'won') {
+    if (state.phase === 'won' || state.turn === state.aiColor) {
       return;
     }
 
@@ -403,6 +477,7 @@
   }
 
   function newGame() {
+    cancelAI();
     state.board = Rules.initialBoard();
     state.turn = Rules.RED;
     state.selected = null;
