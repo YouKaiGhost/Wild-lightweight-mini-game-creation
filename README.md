@@ -85,7 +85,7 @@ The short version: only commit assets you have the right to use, add every third
 | Memory | Playable · v0.1 | Turn-based state and accessibility are the whole game |
 | Breakout | Playable · v0.1 | Brick collisions are mostly one question: which axis to flip |
 | Xiangqi | Playable · v0.2 | Depth-three alpha-beta, plus material, mobility, and king safety |
-| International chess | Playable · v0.1 | Castling is three checks; en passant is one ghost move |
+| International chess | Playable · v0.2 | Depth-three alpha-beta, with castling and en passant in the search |
 
 A game stays in the queue until it is playable, not until it is perfect.
 

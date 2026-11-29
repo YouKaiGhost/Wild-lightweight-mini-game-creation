@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#2f6b4f">
-  <meta name="description" content="A local two-player chess board with castling, en passant, promotion, check, checkmate, and stalemate.">
-  <title>Chess, but local — Wild Lightweight Mini-Game Creation</title>
+  <meta name="description" content="Play white against a small chess AI with depth-3 alpha-beta search, castling, en passant, promotion, check, and checkmate.">
+  <title>Chess, but solo — Wild Lightweight Mini-Game Creation</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
 </head>
@@ -38,8 +38,8 @@
       <div class="wrap">
         <div class="section-head">
           <p class="kicker" data-i18n="chess.kicker">Recreation 06</p>
-          <h1 data-i18n="chess.title">Chess, but local</h1>
-          <p class="section-lede" data-i18n="chess.lead">Two players, one board, no engine. White moves first.</p>
+          <h1 data-i18n="chess.title">Chess, but solo</h1>
+          <p class="section-lede" data-i18n="chess.lead">You play white. A small alpha-beta engine plays black.</p>
         </div>
 
         <div class="game-layout chess-layout">
@@ -76,7 +76,7 @@
                 </div>
               </div>
             </div>
-            <p class="game-caption" data-i18n="chess.caption">White moves first. Select a piece, then a highlighted square.</p>
+            <p class="game-caption" data-i18n="chess.caption">White moves first. You are white; the engine answers as black.</p>
           </div>
 
           <aside class="game-panel chess-panel">
@@ -99,9 +99,9 @@
               <button id="chess-new" class="button button-primary" type="button" data-i18n="chess.newGame">New game</button>
             </div>
 
-            <p class="game-hint" data-i18n="chess.controls">Click a piece, then a highlighted square. Arrow keys move focus; Enter or Space activates · U: undo.</p>
+            <p class="game-hint" data-i18n="chess.controls">Click a piece, then a highlighted square. Arrow keys move focus; Enter or Space activates · U: undo your last turn.</p>
             <p class="game-hint" data-i18n="chess.touch">Touch: tap a piece, then a highlighted square.</p>
-            <p class="game-note" data-i18n="chess.note">Local two-player only. No AI, clocks, or draw by repetition.</p>
+            <p class="game-note" data-i18n="chess.note">You play white. A depth-3 alpha-beta engine plays black. No clocks or repetition draws.</p>
           </aside>
         </div>
       </div>
@@ -111,7 +111,7 @@
       <div class="section-head">
         <p class="kicker" data-i18n="chess.notesKicker">Prototype notes</p>
         <h2 data-i18n="chess.notesTitle">What this one is teaching me</h2>
-        <p class="section-lede" data-i18n="chess.notesLead">Two special moves that are mostly edge cases.</p>
+        <p class="section-lede" data-i18n="chess.notesLead">One lesson from the special moves, one from the search.</p>
       </div>
 
       <div class="note-grid">
@@ -122,8 +122,8 @@
         </article>
         <article class="note-card">
           <span class="note-index">02</span>
-          <h3 data-i18n="chess.note2Title">En passant is a ghost</h3>
-          <p data-i18n="chess.note2Text">The target square exists for exactly one ply. The captured pawn is beside the destination, not on it, so it has to be removed explicitly. Clear the target after every move or the ghost survives one turn too long.</p>
+          <h3 data-i18n="chess.note2Title">An engine can be small</h3>
+          <p data-i18n="chess.note2Text">Depth-three alpha-beta with material, mobility, and king safety is enough to answer. Castling and en passant come from the same rules module, so the search sees them too. No opening book, no difficulty menu.</p>
         </article>
       </div>
     </section>
@@ -142,6 +142,7 @@
 
   <script src="i18n.js"></script>
   <script src="chess-rules.js"></script>
+  <script src="chess-ai.js"></script>
   <script src="chess.js"></script>
 </body>
 </html>
