@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en" data-title-key="meta.minesweeperTitle" data-description-key="meta.minesweeperDescription">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#2f6b4f">
+  <meta name="description" content="A tiny 9 × 9 Minesweeper with ten mines, a safe first click, flags, and a timer.">
+  <title>Minesweeper, but tiny — Wild Lightweight Mini-Game Creation</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
+
+  <header class="site-header">
+    <div class="header-inner wrap">
+      <a class="brand" href="index.html" aria-label="Wild Lightweight Mini-Game Creation">
+        <span class="brand-mark" aria-hidden="true">W</span>
+        <span class="brand-name">wild<br><span>mini</span></span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <a href="games.html" class="is-active" data-i18n="nav.games">Games</a>
+        <a href="index.html#log" data-i18n="nav.log">Recreation log</a>
+        <a href="index.html#notes" data-i18n="nav.notes">Design notes</a>
+        <a href="index.html#assets" data-i18n="nav.assets">Assets</a>
+        <a href="index.html#maker" data-i18n="nav.about">About</a>
+      </nav>
+
+      <button id="lang-toggle" class="lang-toggle" type="button" aria-label="Switch to Chinese">
+        <span aria-hidden="true">中文</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="section play-section minesweeper-play" id="play">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker" data-i18n="minesweeper.kicker">Recreation 07</p>
+          <h1 data-i18n="minesweeper.title">Minesweeper, but tiny</h1>
+          <p class="section-lede" data-i18n="minesweeper.lead">Ten mines, eighty-one squares, one safe first click.</p>
+        </div>
+
+        <div class="game-layout minesweeper-layout">
+          <div class="game-board minesweeper-board-shell">
+            <div class="minesweeper-board-wrap">
+              <div id="minesweeper-board" class="minesweeper-board" role="group" aria-label="Minesweeper board" data-i18n-aria-label="minesweeper.boardLabel"></div>
+              <div class="game-overlay minesweeper-overlay is-hidden" id="minesweeper-overlay">
+                <div class="minesweeper-overlay-card">
+                  <span class="overlay-title" data-i18n="minesweeper.overlayTitle">MINESWEEPER</span>
+                  <span class="overlay-text" id="minesweeper-overlay-text" aria-live="polite"></span>
+                </div>
+              </div>
+            </div>
+            <p class="game-caption" data-i18n="minesweeper.caption">9 × 9, ten mines. First click is always safe.</p>
+          </div>
+
+          <aside class="game-panel minesweeper-panel">
+            <div class="score-row">
+              <div class="score-box">
+                <span data-i18n="minesweeper.mines">Mines</span>
+                <strong id="minesweeper-mines">10</strong>
+              </div>
+              <div class="score-box">
+                <span data-i18n="minesweeper.time">Time</span>
+                <strong id="minesweeper-time">0:00</strong>
+              </div>
+            </div>
+
+            <p class="minesweeper-status" id="minesweeper-status" role="status" aria-live="polite">Click any square to start. First click is safe.</p>
+
+            <div class="game-actions">
+              <button id="minesweeper-flag-mode" class="button button-ghost" type="button" aria-pressed="false" data-i18n="minesweeper.flagModeOff">Flag mode: off</button>
+              <button id="minesweeper-new" class="button button-primary" type="button" data-i18n="minesweeper.newGame">New game</button>
+            </div>
+
+            <p class="game-hint" data-i18n="minesweeper.controls">Left click: reveal · Right click: flag · F: flag · R: new game</p>
+            <p class="game-hint" data-i18n="minesweeper.touch">Touch: tap to reveal · use flag mode to mark</p>
+            <p class="game-note" data-i18n="minesweeper.note">First click is always safe. The timer starts on the first reveal.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap minesweeper-notes" id="notes">
+      <div class="section-head">
+        <p class="kicker" data-i18n="minesweeper.notesKicker">Prototype notes</p>
+        <h2 data-i18n="minesweeper.notesTitle">What this one is teaching me</h2>
+        <p class="section-lede" data-i18n="minesweeper.notesLead">Two ways to keep the first ten seconds honest.</p>
+      </div>
+
+      <div class="note-grid">
+        <article class="note-card">
+          <span class="note-index">01</span>
+          <h3 data-i18n="minesweeper.note1Title">First click is a promise</h3>
+          <p data-i18n="minesweeper.note1Text">Mines are placed after the first reveal, with a 3 × 3 safe zone around the click. The opening should be about logic, not luck.</p>
+        </article>
+        <article class="note-card">
+          <span class="note-index">02</span>
+          <h3 data-i18n="minesweeper.note2Title">Flood fill is a stack</h3>
+          <p data-i18n="minesweeper.note2Text">A zero cell opens its neighbors until it hits numbered borders. An explicit stack keeps the reveal order predictable and avoids recursion depth surprises.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p data-i18n="footer.note">This site is built with plain HTML, CSS, and JavaScript. No trackers, no build step. The games can use anything.</p>
+      <p><a href="https://github.com/YouKaiGhost/Wild-lightweight-mini-game-creation" data-i18n="footer.repo">Source on GitHub</a> · <a href="games.html" data-i18n="footer.games">All games</a> · <a id="footer-assets-link" href="https://github.com/YouKaiGhost/Wild-lightweight-mini-game-creation/blob/main/assets/README.md" data-i18n="footer.assets">Assets guide</a> · <span data-i18n="footer.license">MIT licensed. Take what is useful.</span></p>
+    </div>
+  </footer>
+
+  <noscript>
+    <p class="noscript">This demo needs JavaScript for the game and the language toggle. / 本 demo 需要 JavaScript 才能运行游戏和切换语言。</p>
+  </noscript>
+
+  <script src="i18n.js"></script>
+  <script src="minesweeper.js"></script>
+</body>
+</html>
