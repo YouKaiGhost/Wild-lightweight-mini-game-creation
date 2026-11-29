@@ -1,5 +1,5 @@
 (function () {
-  // Chess rules v0.1: pure board logic, no DOM and no engine.
+  // Chess rules v0.2: pure board logic, no DOM and no search.
   // Board rows run top (0, rank 8) to bottom (7, rank 1); white starts at the bottom.
   const SIZE = 8;
   const WHITE = 'white';

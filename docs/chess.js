@@ -20,6 +20,9 @@
   const historyEl = document.getElementById('chess-history');
   const undoButton = document.getElementById('chess-undo');
 
+  const AI_DELAY = 220;
+  const AI_COLOR = Rules.BLACK;
+
   const GLYPHS = {
     K: '♚',
     Q: '♛',
@@ -46,7 +49,11 @@
     pendingFrom: null,
     pendingTo: null,
     promotionColor: null,
-    history: []
+    history: [],
+    aiColor: AI_COLOR,
+    aiThinking: false,
+    aiTimer: null,
+    aiRequest: 0
   };
 
   function t(key) {
@@ -164,6 +171,13 @@
       return;
     }
 
+    if (state.position.turn === state.aiColor) {
+      statusText.textContent = state.checkColor === state.position.turn
+        ? format(t('chess.thinkingCheck'), { color: colorLabel(state.position.turn) })
+        : format(t('chess.thinking'), { color: colorLabel(state.position.turn) });
+      return;
+    }
+
     if (state.selected) {
       const piece = state.position.board[state.selected.row][state.selected.column];
       const name = piece ? pieceName(piece) : '';
@@ -224,7 +238,11 @@
       button.classList.toggle('is-check', isCheck);
       button.setAttribute(
         'aria-disabled',
-        state.phase === 'over' || state.pendingPromotions ? 'true' : 'false'
+        state.phase === 'over'
+          || state.pendingPromotions
+          || state.position.turn === state.aiColor
+          ? 'true'
+          : 'false'
       );
 
       const square = squareName(row, column);
@@ -240,7 +258,10 @@
       button.setAttribute('aria-label', label);
     });
 
-    boardEl.setAttribute('aria-busy', state.pendingPromotions ? 'true' : 'false');
+    boardEl.setAttribute(
+      'aria-busy',
+      state.pendingPromotions || state.aiThinking ? 'true' : 'false'
+    );
     setTabStops();
   }
 
@@ -386,6 +407,50 @@
     }
   }
 
+  function cancelAI() {
+    state.aiRequest += 1;
+    state.aiThinking = false;
+    if (state.aiTimer !== null) {
+      window.clearTimeout(state.aiTimer);
+      state.aiTimer = null;
+    }
+  }
+
+  function armAI() {
+    if (!window.ChessAI) {
+      state.aiThinking = false;
+      render();
+      return;
+    }
+
+    const request = state.aiRequest;
+    state.aiTimer = window.setTimeout(() => {
+      state.aiTimer = null;
+      if (request !== state.aiRequest
+        || state.phase !== 'playing'
+        || state.position.turn !== state.aiColor) {
+        return;
+      }
+
+      const result = window.ChessAI.chooseMove(
+        Rules.clonePosition(state.position),
+        state.aiColor
+      );
+      if (request !== state.aiRequest
+        || state.phase !== 'playing'
+        || state.position.turn !== state.aiColor) {
+        return;
+      }
+
+      state.aiThinking = false;
+      if (result && result.move) {
+        makeMove(result.move);
+      } else {
+        render();
+      }
+    }, AI_DELAY);
+  }
+
   function makeMove(move) {
     const mover = state.position.turn;
     const piece = state.position.board[move.from.row][move.from.column];
@@ -418,13 +483,27 @@
       state.phase = 'over';
       state.winner = inCheck ? mover : null;
       state.reason = inCheck ? 'checkmate' : 'stalemate';
+      state.aiThinking = false;
       render();
       newGameButton.focus({ preventScroll: true });
       return;
     }
 
     state.phase = 'playing';
+    state.aiThinking = state.position.turn === state.aiColor;
     render();
+    if (state.aiThinking) {
+      armAI();
+    }
+  }
+
+  function restoreEntry(entry) {
+    state.position = Rules.clonePosition(entry.before.position);
+    state.phase = entry.before.phase;
+    state.winner = entry.before.winner;
+    state.reason = entry.before.reason;
+    state.checkColor = entry.before.checkColor;
+    state.lastMove = entry.before.lastMove;
   }
 
   function undo() {
@@ -432,13 +511,14 @@
       return;
     }
 
-    const entry = state.history.pop();
-    state.position = Rules.clonePosition(entry.before.position);
-    state.phase = entry.before.phase;
-    state.winner = entry.before.winner;
-    state.reason = entry.before.reason;
-    state.checkColor = entry.before.checkColor;
-    state.lastMove = entry.before.lastMove;
+    cancelAI();
+    let entry = state.history.pop();
+    restoreEntry(entry);
+    if (state.position.turn === state.aiColor && state.history.length > 0) {
+      entry = state.history.pop();
+      restoreEntry(entry);
+    }
+
     clearSelection();
     render();
     focusPoint(entry.move.from.row, entry.move.from.column);
@@ -446,7 +526,9 @@
 
   function handlePoint(row, column) {
     state.focus = { row, column };
-    if (state.phase === 'over' || state.pendingPromotions) {
+    if (state.phase === 'over'
+      || state.pendingPromotions
+      || state.position.turn === state.aiColor) {
       return;
     }
 
@@ -480,6 +562,7 @@
   }
 
   function newGame() {
+    cancelAI();
     closePromotion();
     state.position = Rules.initialPosition();
     state.selected = null;
