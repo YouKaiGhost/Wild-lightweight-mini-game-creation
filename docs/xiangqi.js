@@ -15,6 +15,8 @@
   const turnText = document.getElementById('xiangqi-turn-text');
   const statusText = document.getElementById('xiangqi-status');
   const newGameButton = document.getElementById('xiangqi-new');
+  const historyEl = document.getElementById('xiangqi-history');
+  const undoButton = document.getElementById('xiangqi-undo');
 
   const GLYPHS = {
     red: {
@@ -48,7 +50,19 @@
     checkColor: null,
     lastMove: null,
     focus: { row: 9, column: 4 },
-    buttons: []
+    buttons: [],
+    history: []
+  };
+
+  const FILES = 'abcdefghi';
+  const PIECE_LETTERS = {
+    K: 'K',
+    A: 'A',
+    E: 'E',
+    H: 'H',
+    R: 'R',
+    C: 'C',
+    P: 'P'
   };
 
   function t(key) {
@@ -71,6 +85,16 @@
 
   function pieceName(piece) {
     return t(`xiangqi.name.${piece.color}.${piece.type}`);
+  }
+
+  function squareName(row, column) {
+    return `${FILES[column]}${row + 1}`;
+  }
+
+  function moveNotation(move, piece, captured, inCheck, hasMoves) {
+    const suffix = !hasMoves ? '#' : (inCheck ? '+' : '');
+    const separator = captured ? 'x' : '-';
+    return `${PIECE_LETTERS[piece.type]}${squareName(move.from.row, move.from.column)}${separator}${squareName(move.to.row, move.to.column)}${suffix}`;
   }
 
   function buttonAt(row, column) {
@@ -228,10 +252,48 @@
     overlay.classList.remove('is-hidden');
   }
 
+  function renderHistory() {
+    historyEl.textContent = '';
+    undoButton.disabled = state.history.length === 0;
+
+    if (state.history.length === 0) {
+      const empty = document.createElement('li');
+      empty.className = 'move-empty';
+      empty.textContent = t('common.noMoves');
+      historyEl.appendChild(empty);
+      return;
+    }
+
+    for (let index = 0; index < state.history.length; index += 2) {
+      const row = document.createElement('li');
+      row.className = 'move-row';
+
+      const number = document.createElement('span');
+      number.className = 'move-index';
+      number.textContent = `${index / 2 + 1}.`;
+
+      const first = document.createElement('span');
+      first.className = 'move-first';
+      first.textContent = state.history[index].notation;
+
+      const second = document.createElement('span');
+      second.className = 'move-second';
+      second.textContent = state.history[index + 1]
+        ? state.history[index + 1].notation
+        : '';
+
+      row.append(number, first, second);
+      historyEl.appendChild(row);
+    }
+
+    historyEl.scrollTop = historyEl.scrollHeight;
+  }
+
   function render() {
     renderBoard();
     renderStatus();
     renderOverlay();
+    renderHistory();
   }
 
   function clearSelection() {
@@ -254,6 +316,15 @@
 
   function makeMove(move) {
     const mover = state.turn;
+    const piece = state.board[move.from.row][move.from.column];
+    const captured = state.board[move.to.row][move.to.column];
+    const before = {
+      board: Rules.cloneBoard(state.board),
+      turn: state.turn,
+      checkColor: state.checkColor,
+      lastMove: state.lastMove
+    };
+
     state.board = Rules.applyMove(state.board, move);
     state.lastMove = move;
     clearSelection();
@@ -264,6 +335,11 @@
 
     state.turn = opponent;
     state.checkColor = inCheck ? opponent : null;
+    state.history.push({
+      before,
+      notation: moveNotation(move, piece, captured, inCheck, hasMoves),
+      move
+    });
 
     if (!hasMoves) {
       state.phase = 'won';
@@ -275,6 +351,24 @@
     }
 
     render();
+  }
+
+  function undo() {
+    if (state.history.length === 0) {
+      return;
+    }
+
+    const entry = state.history.pop();
+    state.board = Rules.cloneBoard(entry.before.board);
+    state.turn = entry.before.turn;
+    state.checkColor = entry.before.checkColor;
+    state.lastMove = entry.before.lastMove;
+    state.phase = 'playing';
+    state.winner = null;
+    state.reason = null;
+    clearSelection();
+    render();
+    focusPoint(entry.move.from.row, entry.move.from.column);
   }
 
   function handlePoint(row, column) {
@@ -319,6 +413,7 @@
     state.checkColor = null;
     state.lastMove = null;
     state.focus = { row: 9, column: 4 };
+    state.history = [];
     render();
     focusPoint(9, 4);
   }
@@ -367,6 +462,23 @@
   });
 
   newGameButton.addEventListener('click', newGame);
+  undoButton.addEventListener('click', undo);
+
+  document.addEventListener('keydown', (event) => {
+    if (event.ctrlKey || event.metaKey || event.altKey) {
+      return;
+    }
+    const target = event.target;
+    if (target && ['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName)) {
+      return;
+    }
+    if (event.key.toLowerCase() === 'u') {
+      event.preventDefault();
+      if (!event.repeat) {
+        undo();
+      }
+    }
+  });
 
   document.addEventListener('languagechange', () => {
     render();

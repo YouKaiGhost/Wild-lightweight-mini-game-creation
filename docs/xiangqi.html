@@ -78,13 +78,21 @@
 
             <p class="xiangqi-status" id="xiangqi-status" role="status" aria-live="polite">Select a piece.</p>
 
+            <div class="move-log">
+              <div class="move-log-head">
+                <span data-i18n="common.moves">Moves</span>
+                <button id="xiangqi-undo" class="text-button" type="button" data-i18n="common.undo" disabled>Undo</button>
+              </div>
+              <ol id="xiangqi-history" class="move-list" aria-label="Move history" data-i18n-aria-label="common.historyLabel"></ol>
+            </div>
+
             <div class="game-actions">
               <button id="xiangqi-new" class="button button-primary" type="button" data-i18n="xiangqi.newGame">New game</button>
             </div>
 
-            <p class="game-hint" data-i18n="xiangqi.controls">Click a piece, then a highlighted point. Arrow keys move focus; Enter or Space activates.</p>
+            <p class="game-hint" data-i18n="xiangqi.controls">Click a piece, then a highlighted point. Arrow keys move focus; Enter or Space activates · U: undo.</p>
             <p class="game-hint" data-i18n="xiangqi.touch">Touch: tap a piece, then a highlighted point.</p>
-            <p class="game-note" data-i18n="xiangqi.note">Local two-player only. No AI, clocks, or undo.</p>
+            <p class="game-note" data-i18n="xiangqi.note">Local two-player only. No AI or clocks.</p>
             <p class="game-next"><a class="text-link" href="chess.html" data-i18n="xiangqi.nextChess">Next: Chess, but local →</a></p>
           </aside>
         </div>
