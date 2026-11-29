@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en" data-title-key="meta.tetrisTitle" data-description-key="meta.tetrisDescription">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#2f6b4f">
+  <meta name="description" content="A tiny 10 × 18 Tetris with seven-bag pieces, next-piece preview, line clears, and keyboard or touch controls.">
+  <title>Tetris, but tiny — Wild Lightweight Mini-Game Creation</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
+
+  <header class="site-header">
+    <div class="header-inner wrap">
+      <a class="brand" href="index.html" aria-label="Wild Lightweight Mini-Game Creation">
+        <span class="brand-mark" aria-hidden="true">W</span>
+        <span class="brand-name">wild<br><span>mini</span></span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <a href="games.html" class="is-active" data-i18n="nav.games">Games</a>
+        <a href="index.html#log" data-i18n="nav.log">Recreation log</a>
+        <a href="index.html#notes" data-i18n="nav.notes">Design notes</a>
+        <a href="index.html#assets" data-i18n="nav.assets">Assets</a>
+        <a href="index.html#maker" data-i18n="nav.about">About</a>
+      </nav>
+
+      <button id="lang-toggle" class="lang-toggle" type="button" aria-label="Switch to Chinese">
+        <span aria-hidden="true">中文</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="section play-section tetris-play" id="play">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker" data-i18n="tetris.kicker">Recreation 09</p>
+          <h1 data-i18n="tetris.title">Tetris, but tiny</h1>
+          <p class="section-lede" data-i18n="tetris.lead">Ten columns, eighteen rows, one falling piece at a time.</p>
+        </div>
+
+        <div class="game-layout tetris-layout">
+          <div class="game-board tetris-board-shell">
+            <div class="tetris-board-wrap">
+              <div id="tetris-board" class="tetris-board" role="img" aria-label="Tetris board" data-i18n-aria-label="tetris.boardLabel" tabindex="0"></div>
+              <div id="tetris-overlay" class="tetris-overlay is-hidden" role="dialog" aria-labelledby="tetris-overlay-title">
+                <div class="tetris-overlay-card">
+                  <span class="overlay-title" id="tetris-overlay-title">Game over</span>
+                  <span class="overlay-text" id="tetris-overlay-text"></span>
+                  <div class="tetris-overlay-actions">
+                    <button id="tetris-overlay-new" class="button button-primary" type="button" data-i18n="tetris.newGame">New game</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <p class="game-caption" data-i18n="tetris.caption">10 × 18. Clear lines, don’t top out.</p>
+          </div>
+
+          <aside class="game-panel tetris-panel">
+            <div class="score-row tetris-stats">
+              <div class="score-box">
+                <span data-i18n="tetris.score">Score</span>
+                <strong id="tetris-score">0</strong>
+              </div>
+              <div class="score-box">
+                <span data-i18n="tetris.lines">Lines</span>
+                <strong id="tetris-lines">0</strong>
+              </div>
+              <div class="score-box">
+                <span data-i18n="tetris.level">Level</span>
+                <strong id="tetris-level">1</strong>
+              </div>
+            </div>
+
+            <div class="tetris-next-row">
+              <span class="tetris-next-label" data-i18n="tetris.next">Next</span>
+              <div id="tetris-next" class="tetris-next" role="img" aria-label="Next piece" data-i18n-aria-label="tetris.nextLabel"></div>
+            </div>
+
+            <p class="tetris-status" id="tetris-status" role="status" aria-live="polite">Press Start. Clear lines and keep the stack down.</p>
+
+            <div class="game-actions">
+              <button id="tetris-action" class="button button-primary" type="button">Start</button>
+              <button id="tetris-new" class="button button-ghost" type="button" data-i18n="tetris.newGame">New game</button>
+            </div>
+
+            <div class="tetris-touch" role="group" aria-label="Tetris touch controls" data-i18n-aria-label="tetris.touchLabel">
+              <button id="tetris-left" class="tetris-touch-btn" type="button" aria-label="Move left" data-i18n-aria-label="tetris.left">←</button>
+              <button id="tetris-rotate" class="tetris-touch-btn" type="button" aria-label="Rotate clockwise" data-i18n-aria-label="tetris.rotate">↻</button>
+              <button id="tetris-right" class="tetris-touch-btn" type="button" aria-label="Move right" data-i18n-aria-label="tetris.right">→</button>
+              <button id="tetris-down" class="tetris-touch-btn" type="button" aria-label="Soft drop" data-i18n-aria-label="tetris.down">↓</button>
+              <button id="tetris-drop" class="tetris-touch-btn" type="button" aria-label="Hard drop" data-i18n-aria-label="tetris.drop">⤓</button>
+            </div>
+
+            <p class="game-hint" data-i18n="tetris.controls">← → move · ↑ / X rotate · Z counter-rotate · ↓ soft drop · Space hard drop · P pause · R new game</p>
+            <p class="game-hint" data-i18n="tetris.touch">Touch: use the five buttons above.</p>
+            <p class="game-note" data-i18n="tetris.note">Seven-bag randomizer. Auto-speed every ten lines. No hold piece or next queue.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap tetris-notes" id="notes">
+      <div class="section-head">
+        <p class="kicker" data-i18n="tetris.notesKicker">Prototype notes</p>
+        <h2 data-i18n="tetris.notesTitle">What this one is teaching me</h2>
+        <p class="section-lede" data-i18n="tetris.notesLead">Two rules that keep the stack readable.</p>
+      </div>
+
+      <div class="note-grid">
+        <article class="note-card">
+          <span class="note-index">01</span>
+          <h3 data-i18n="tetris.note1Title">Rotation is a collision test</h3>
+          <p data-i18n="tetris.note1Text">The piece rotates as a matrix, then tries a few horizontal and vertical offsets. Wall and floor kicks are just another collision check, not a special case for every shape.</p>
+        </article>
+        <article class="note-card">
+          <span class="note-index">02</span>
+          <h3 data-i18n="tetris.note2Title">Clear from the bottom</h3>
+          <p data-i18n="tetris.note2Text">Find the full rows, remove them, and prepend empty rows at the top. Score by the number of rows cleared at once; every ten lines raises the level and shortens the gravity interval.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p data-i18n="footer.note">This site is built with plain HTML, CSS, and JavaScript. No trackers, no build step. The games can use anything.</p>
+      <p><a href="https://github.com/YouKaiGhost/Wild-lightweight-mini-game-creation" data-i18n="footer.repo">Source on GitHub</a> · <a href="games.html" data-i18n="footer.games">All games</a> · <a id="footer-assets-link" href="https://github.com/YouKaiGhost/Wild-lightweight-mini-game-creation/blob/main/assets/README.md" data-i18n="footer.assets">Assets guide</a> · <span data-i18n="footer.license">MIT licensed. Take what is useful.</span></p>
+    </div>
+  </footer>
+
+  <noscript>
+    <p class="noscript">This demo needs JavaScript for the game and the language toggle. / 本 demo 需要 JavaScript 才能运行游戏和切换语言。</p>
+  </noscript>
+
+  <script src="i18n.js"></script>
+  <script src="tetris-core.js"></script>
+  <script src="tetris.js"></script>
+</body>
+</html>
