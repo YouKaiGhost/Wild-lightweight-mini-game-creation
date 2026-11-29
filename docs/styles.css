@@ -828,6 +828,98 @@ a:focus-visible {
   border-color: var(--lime);
 }
 
+.move-log {
+  padding: 12px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.move-log-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 7px;
+  color: rgba(247, 241, 227, 0.55);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.text-button {
+  min-height: 32px;
+  padding: 6px 4px;
+  border: 0;
+  background: transparent;
+  color: var(--lime);
+  font: inherit;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.text-button:hover,
+.text-button:focus-visible {
+  color: #fff;
+}
+
+.text-button:focus-visible {
+  outline: 3px solid var(--orange);
+  outline-offset: 2px;
+}
+
+.text-button:disabled {
+  color: rgba(247, 241, 227, 0.28);
+  cursor: default;
+}
+
+.move-list {
+  max-height: 132px;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+  font-family: "DejaVu Sans Mono", "SFMono-Regular", Consolas, monospace;
+  font-size: 0.78rem;
+  line-height: 1.65;
+}
+
+.move-row {
+  display: grid;
+  grid-template-columns: 2.2em minmax(0, 1fr) minmax(0, 1fr);
+  gap: 8px;
+}
+
+.move-index {
+  color: rgba(247, 241, 227, 0.3);
+}
+
+.move-first {
+  overflow: hidden;
+  color: #ffb59f;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.move-second {
+  overflow: hidden;
+  color: var(--paper);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.move-empty {
+  padding: 5px 0;
+  color: rgba(247, 241, 227, 0.38);
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  text-align: center;
+}
+
 /* Pong */
 
 .pong-play {

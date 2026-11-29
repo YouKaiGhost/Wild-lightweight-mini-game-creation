@@ -17,6 +17,8 @@
   const turnText = document.getElementById('chess-turn-text');
   const statusText = document.getElementById('chess-status');
   const newGameButton = document.getElementById('chess-new');
+  const historyEl = document.getElementById('chess-history');
+  const undoButton = document.getElementById('chess-undo');
 
   const GLYPHS = {
     K: '♚',
@@ -43,7 +45,8 @@
     pendingPromotions: null,
     pendingFrom: null,
     pendingTo: null,
-    promotionColor: null
+    promotionColor: null,
+    history: []
   };
 
   function t(key) {
@@ -70,6 +73,24 @@
 
   function squareName(row, column) {
     return `${FILES[column]}${8 - row}`;
+  }
+
+  function moveNotation(move, piece, captured, inCheck, hasMoves) {
+    let notation;
+
+    if (move.castle) {
+      notation = move.castle === 'K' ? 'O-O' : 'O-O-O';
+    } else {
+      const prefix = piece.type === 'P' ? '' : piece.type;
+      const separator = captured || move.enPassant ? 'x' : '-';
+      const promotion = move.promotion ? `=${move.promotion}` : '';
+      notation = `${prefix}${squareName(move.from.row, move.from.column)}${separator}${squareName(move.to.row, move.to.column)}${promotion}`;
+    }
+
+    if (!hasMoves && inCheck) {
+      return `${notation}#`;
+    }
+    return `${notation}${inCheck ? '+' : ''}`;
   }
 
   function buttonAt(row, column) {
@@ -252,11 +273,49 @@
     });
   }
 
+  function renderHistory() {
+    historyEl.textContent = '';
+    undoButton.disabled = state.history.length === 0 || Boolean(state.pendingPromotions);
+
+    if (state.history.length === 0) {
+      const empty = document.createElement('li');
+      empty.className = 'move-empty';
+      empty.textContent = t('common.noMoves');
+      historyEl.appendChild(empty);
+      return;
+    }
+
+    for (let index = 0; index < state.history.length; index += 2) {
+      const row = document.createElement('li');
+      row.className = 'move-row';
+
+      const number = document.createElement('span');
+      number.className = 'move-index';
+      number.textContent = `${index / 2 + 1}.`;
+
+      const first = document.createElement('span');
+      first.className = 'move-first';
+      first.textContent = state.history[index].notation;
+
+      const second = document.createElement('span');
+      second.className = 'move-second';
+      second.textContent = state.history[index + 1]
+        ? state.history[index + 1].notation
+        : '';
+
+      row.append(number, first, second);
+      historyEl.appendChild(row);
+    }
+
+    historyEl.scrollTop = historyEl.scrollHeight;
+  }
+
   function render() {
     renderBoard();
     renderStatus();
     renderOverlay();
     renderPromotion();
+    renderHistory();
   }
 
   function clearSelection() {
@@ -329,6 +388,17 @@
 
   function makeMove(move) {
     const mover = state.position.turn;
+    const piece = state.position.board[move.from.row][move.from.column];
+    const captured = state.position.board[move.to.row][move.to.column];
+    const before = {
+      position: Rules.clonePosition(state.position),
+      phase: state.phase,
+      winner: state.winner,
+      reason: state.reason,
+      checkColor: state.checkColor,
+      lastMove: state.lastMove
+    };
+
     state.position = Rules.applyMove(state.position, move);
     state.lastMove = move;
     clearSelection();
@@ -338,6 +408,11 @@
     const hasMoves = Rules.hasLegalMoves(state.position, opponent);
 
     state.checkColor = inCheck ? opponent : null;
+    state.history.push({
+      before,
+      move,
+      notation: moveNotation(move, piece, captured, inCheck, hasMoves)
+    });
 
     if (!hasMoves) {
       state.phase = 'over';
@@ -350,6 +425,23 @@
 
     state.phase = 'playing';
     render();
+  }
+
+  function undo() {
+    if (state.history.length === 0 || state.pendingPromotions) {
+      return;
+    }
+
+    const entry = state.history.pop();
+    state.position = Rules.clonePosition(entry.before.position);
+    state.phase = entry.before.phase;
+    state.winner = entry.before.winner;
+    state.reason = entry.before.reason;
+    state.checkColor = entry.before.checkColor;
+    state.lastMove = entry.before.lastMove;
+    clearSelection();
+    render();
+    focusPoint(entry.move.from.row, entry.move.from.column);
   }
 
   function handlePoint(row, column) {
@@ -398,6 +490,7 @@
     state.checkColor = null;
     state.lastMove = null;
     state.focus = { row: 7, column: 4 };
+    state.history = [];
     render();
     focusPoint(7, 4);
   }
@@ -475,6 +568,7 @@
   });
 
   newGameButton.addEventListener('click', newGame);
+  undoButton.addEventListener('click', undo);
 
   document.addEventListener('languagechange', () => {
     render();
@@ -487,6 +581,22 @@
     if (state.pendingPromotions && event.key === 'Escape') {
       event.preventDefault();
       cancelPromotion();
+    }
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (state.pendingPromotions || event.ctrlKey || event.metaKey || event.altKey) {
+      return;
+    }
+    const target = event.target;
+    if (target && ['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName)) {
+      return;
+    }
+    if (event.key.toLowerCase() === 'u') {
+      event.preventDefault();
+      if (!event.repeat) {
+        undo();
+      }
     }
   });
 

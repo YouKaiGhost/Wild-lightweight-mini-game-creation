@@ -87,11 +87,19 @@
 
             <p class="chess-status" id="chess-status" role="status" aria-live="polite">Select a piece.</p>
 
+            <div class="move-log">
+              <div class="move-log-head">
+                <span data-i18n="common.moves">Moves</span>
+                <button id="chess-undo" class="text-button" type="button" data-i18n="common.undo" disabled>Undo</button>
+              </div>
+              <ol id="chess-history" class="move-list" aria-label="Move history" data-i18n-aria-label="common.historyLabel"></ol>
+            </div>
+
             <div class="game-actions">
               <button id="chess-new" class="button button-primary" type="button" data-i18n="chess.newGame">New game</button>
             </div>
 
-            <p class="game-hint" data-i18n="chess.controls">Click a piece, then a highlighted square. Arrow keys move focus; Enter or Space activates.</p>
+            <p class="game-hint" data-i18n="chess.controls">Click a piece, then a highlighted square. Arrow keys move focus; Enter or Space activates · U: undo.</p>
             <p class="game-hint" data-i18n="chess.touch">Touch: tap a piece, then a highlighted square.</p>
             <p class="game-note" data-i18n="chess.note">Local two-player only. No AI, clocks, or draw by repetition.</p>
           </aside>
