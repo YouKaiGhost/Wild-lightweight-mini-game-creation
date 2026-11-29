@@ -84,7 +84,7 @@ The short version: only commit assets you have the right to use, add every third
 | Pong | Playable · v0.1 | Continuous collision, and a fair CPU built from limits |
 | Memory | Playable · v0.1 | Turn-based state and accessibility are the whole game |
 | Breakout | Playable · v0.1 | Brick collisions are mostly one question: which axis to flip |
-| Xiangqi | Playable · v0.1 | The board is the rulebook: palace, river, legs, and screens |
+| Xiangqi | Playable · v0.2 | Depth-three alpha-beta, plus material, mobility, and king safety |
 | International chess | Playable · v0.1 | Castling is three checks; en passant is one ghost move |
 
 A game stays in the queue until it is playable, not until it is perfect.
