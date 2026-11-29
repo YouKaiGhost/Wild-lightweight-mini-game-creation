@@ -1163,6 +1163,11 @@ a:focus-visible {
 .game-card-breakout { border-top-color: var(--lime); }
 .game-card-xiangqi { border-top-color: var(--green-dark); }
 .game-card-chess { border-top-color: #7aa95c; }
+.game-card-minesweeper { border-top-color: #c94c4c; }
+
+.games-grid > .game-card:last-child:nth-child(3n + 1) {
+  grid-column: 2;
+}
 
 .game-card.is-planned {
   border-style: dashed;
@@ -1708,6 +1713,179 @@ a:focus-visible {
   margin-bottom: clamp(24px, 3vw, 34px);
 }
 
+/* Minesweeper */
+
+.minesweeper-play {
+  padding-top: clamp(44px, 6vw, 64px);
+}
+
+.minesweeper-layout {
+  grid-template-columns: minmax(0, 480px) minmax(280px, 360px);
+  justify-content: center;
+}
+
+.minesweeper-board-shell {
+  width: 100%;
+  max-width: 480px;
+}
+
+.minesweeper-board-wrap {
+  position: relative;
+  overflow: hidden;
+  border-radius: 22px;
+  background: var(--paper);
+  box-shadow: inset 0 0 0 1px rgba(31, 42, 36, 0.12);
+}
+
+.minesweeper-board {
+  display: grid;
+  grid-template-columns: repeat(9, minmax(0, 1fr));
+  grid-template-rows: repeat(9, minmax(0, 1fr));
+  gap: 4px;
+  width: 100%;
+  aspect-ratio: 1;
+  padding: 8px;
+  background: var(--paper);
+}
+
+.minesweeper-cell {
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  border: 1px solid rgba(31, 42, 36, 0.14);
+  border-radius: 8px;
+  font: inherit;
+  font-size: clamp(0.9rem, 2.9vw, 1.35rem);
+  font-weight: 800;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.12s ease, border-color 0.12s ease, transform 0.12s ease;
+}
+
+.minesweeper-cell.is-covered {
+  background: var(--green);
+  box-shadow: inset 0 -3px 0 rgba(20, 61, 44, 0.28);
+  color: transparent;
+}
+
+.minesweeper-cell.is-covered:hover {
+  background: var(--green-dark);
+  transform: translateY(-1px);
+}
+
+.minesweeper-cell.is-revealed {
+  border-color: rgba(31, 42, 36, 0.08);
+  background: rgba(255, 250, 240, 0.82);
+  color: var(--ink);
+  cursor: default;
+}
+
+.minesweeper-cell.is-flagged {
+  background: var(--green);
+  color: var(--lime);
+}
+
+.minesweeper-cell.is-mine {
+  border-color: rgba(228, 87, 46, 0.3);
+  background: var(--paper-deep);
+  color: var(--orange);
+}
+
+.minesweeper-cell.is-exploded {
+  border-color: var(--orange);
+  background: var(--orange);
+  color: #fff;
+}
+
+.minesweeper-cell.is-wrong {
+  border-color: rgba(228, 87, 46, 0.4);
+  background: rgba(228, 87, 46, 0.14);
+  color: var(--orange);
+}
+
+.minesweeper-cell.n1 { color: #2b5f9e; }
+.minesweeper-cell.n2 { color: var(--green); }
+.minesweeper-cell.n3 { color: #c4452c; }
+.minesweeper-cell.n4 { color: #6a4c93; }
+.minesweeper-cell.n5 { color: #8a3b2e; }
+.minesweeper-cell.n6 { color: #2a6f7a; }
+.minesweeper-cell.n7 { color: var(--ink); }
+.minesweeper-cell.n8 { color: var(--muted); }
+
+.minesweeper-cell:focus-visible {
+  z-index: 2;
+  outline: 3px solid var(--orange);
+  outline-offset: 2px;
+}
+
+.minesweeper-overlay {
+  z-index: 10;
+  justify-content: center;
+  background: transparent;
+  pointer-events: none;
+}
+
+.minesweeper-overlay-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  width: min(340px, 84%);
+  padding: 22px 20px;
+  border: 1px solid rgba(31, 42, 36, 0.12);
+  border-radius: 22px;
+  background: rgba(247, 241, 227, 0.96);
+  box-shadow: var(--shadow-small);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  text-align: center;
+}
+
+.minesweeper-overlay-card .overlay-title {
+  max-width: 100%;
+  font-size: clamp(1.3rem, 3vw, 1.8rem);
+  letter-spacing: 0.12em;
+}
+
+.minesweeper-panel {
+  justify-content: center;
+}
+
+.minesweeper-status {
+  min-height: 4.5em;
+  margin: 0;
+  padding: 14px 16px;
+  border-left: 3px solid var(--lime);
+  border-radius: 0 14px 14px 0;
+  background: rgba(255, 255, 255, 0.04);
+  color: rgba(247, 241, 227, 0.78);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.minesweeper-panel .game-actions .button {
+  flex: 1;
+}
+
+#minesweeper-flag-mode.is-active {
+  border-color: var(--lime);
+  background: var(--lime);
+  color: var(--green-deep);
+  box-shadow: 0 5px 0 #94c83c;
+}
+
+#minesweeper-flag-mode.is-active:hover,
+#minesweeper-flag-mode.is-active:focus-visible {
+  background: var(--lime);
+  color: var(--green-deep);
+}
+
+.minesweeper-notes .section-head {
+  margin-bottom: clamp(24px, 3vw, 34px);
+}
+
 /* Log */
 
 .table-wrap {
@@ -2069,6 +2247,22 @@ a:focus-visible {
     align-items: stretch;
   }
 
+  .minesweeper-board-shell,
+  .minesweeper-panel {
+    width: 100%;
+    max-width: 480px;
+    margin-inline: auto;
+  }
+
+  .minesweeper-panel {
+    display: flex;
+    align-items: stretch;
+  }
+
+  .games-grid > .game-card:last-child:nth-child(3n + 1) {
+    grid-column: auto;
+  }
+
   .games-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -2189,6 +2383,15 @@ a:focus-visible {
     border-radius: 12px;
   }
 
+  .minesweeper-board {
+    gap: 3px;
+    padding: 6px;
+  }
+
+  .minesweeper-cell {
+    border-radius: 6px;
+  }
+
   .game-actions {
     width: 100%;
   }
@@ -2251,6 +2454,15 @@ a:focus-visible {
 
   .chess-promotion-options {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .minesweeper-board {
+    gap: 2px;
+    padding: 5px;
+  }
+
+  .minesweeper-cell {
+    border-radius: 5px;
   }
 
   .game-actions {
