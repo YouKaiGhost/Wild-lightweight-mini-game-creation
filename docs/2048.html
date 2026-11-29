@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en" data-title-key="meta.2048Title" data-description-key="meta.2048Description">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#2f6b4f">
+  <meta name="description" content="A tiny 4 × 4 2048 with keyboard and touch controls, one undo step, and a local best score.">
+  <title>2048, but tiny — Wild Lightweight Mini-Game Creation</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
+
+  <header class="site-header">
+    <div class="header-inner wrap">
+      <a class="brand" href="index.html" aria-label="Wild Lightweight Mini-Game Creation">
+        <span class="brand-mark" aria-hidden="true">W</span>
+        <span class="brand-name">wild<br><span>mini</span></span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <a href="games.html" class="is-active" data-i18n="nav.games">Games</a>
+        <a href="index.html#log" data-i18n="nav.log">Recreation log</a>
+        <a href="index.html#notes" data-i18n="nav.notes">Design notes</a>
+        <a href="index.html#assets" data-i18n="nav.assets">Assets</a>
+        <a href="index.html#maker" data-i18n="nav.about">About</a>
+      </nav>
+
+      <button id="lang-toggle" class="lang-toggle" type="button" aria-label="Switch to Chinese">
+        <span aria-hidden="true">中文</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="section play-section game-2048-play" id="play">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker" data-i18n="game2048.kicker">Recreation 08</p>
+          <h1 data-i18n="game2048.title">2048, but tiny</h1>
+          <p class="section-lede" data-i18n="game2048.lead">Four by four. Slide, merge, and try to make 2048.</p>
+        </div>
+
+        <div class="game-layout game-2048-layout">
+          <div class="game-board game-2048-board-shell">
+            <div class="game-2048-board-wrap">
+              <div id="game-2048-board" class="game-2048-board" role="grid" aria-label="2048 board" data-i18n-aria-label="game2048.boardLabel" tabindex="0"></div>
+              <div id="game-2048-overlay" class="game-2048-overlay is-hidden" role="dialog" aria-labelledby="game-2048-overlay-title">
+                <div class="game-2048-overlay-card">
+                  <span class="overlay-title" id="game-2048-overlay-title">2048!</span>
+                  <span class="overlay-text" id="game-2048-overlay-text"></span>
+                  <div class="game-2048-overlay-actions">
+                    <button id="game-2048-continue" class="button button-primary" type="button" data-i18n="game2048.keepGoing">Keep going</button>
+                    <button id="game-2048-overlay-new" class="button button-ghost" type="button" data-i18n="game2048.newGame">New game</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <p class="game-caption" data-i18n="game2048.caption">4 × 4. Equal tiles merge once per move.</p>
+          </div>
+
+          <aside class="game-panel game-2048-panel">
+            <div class="score-row">
+              <div class="score-box">
+                <span data-i18n="game2048.score">Score</span>
+                <strong id="game-2048-score">0</strong>
+              </div>
+              <div class="score-box">
+                <span data-i18n="game2048.best">Best</span>
+                <strong id="game-2048-best">0</strong>
+              </div>
+            </div>
+
+            <p class="game-2048-status" id="game-2048-status" role="status" aria-live="polite">Join equal tiles to make 2048.</p>
+
+            <div class="game-actions">
+              <button id="game-2048-undo" class="button button-ghost" type="button" data-i18n="common.undo" disabled>Undo</button>
+              <button id="game-2048-new" class="button button-primary" type="button" data-i18n="game2048.newGame">New game</button>
+            </div>
+
+            <p class="game-hint" data-i18n="game2048.controls">Arrow keys or WASD: move · U: undo · R: new game</p>
+            <p class="game-hint" data-i18n="game2048.touch">Touch: swipe to move.</p>
+            <p class="game-note" data-i18n="game2048.note">One undo step. Your best score stays in this browser.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap game-2048-notes" id="notes">
+      <div class="section-head">
+        <p class="kicker" data-i18n="game2048.notesKicker">Prototype notes</p>
+        <h2 data-i18n="game2048.notesTitle">What this one is teaching me</h2>
+        <p class="section-lede" data-i18n="game2048.notesLead">Two rules that keep the board honest.</p>
+      </div>
+
+      <div class="note-grid">
+        <article class="note-card">
+          <span class="note-index">01</span>
+          <h3 data-i18n="game2048.note1Title">Each tile merges once</h3>
+          <p data-i18n="game2048.note1Text">A row of four equal tiles becomes two pairs, not one larger tile. Compacting first, merging left to right, and skipping the newly merged tile keeps every move predictable.</p>
+        </article>
+        <article class="note-card">
+          <span class="note-index">02</span>
+          <h3 data-i18n="game2048.note2Title">The board is the save</h3>
+          <p data-i18n="game2048.note2Text">Undo is one complete snapshot: tiles, score, and win state. A new tile only appears after a move that actually changed the board, so a blocked direction never costs a turn.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p data-i18n="footer.note">This site is built with plain HTML, CSS, and JavaScript. No trackers, no build step. The games can use anything.</p>
+      <p><a href="https://github.com/YouKaiGhost/Wild-lightweight-mini-game-creation" data-i18n="footer.repo">Source on GitHub</a> · <a href="games.html" data-i18n="footer.games">All games</a> · <a id="footer-assets-link" href="https://github.com/YouKaiGhost/Wild-lightweight-mini-game-creation/blob/main/assets/README.md" data-i18n="footer.assets">Assets guide</a> · <span data-i18n="footer.license">MIT licensed. Take what is useful.</span></p>
+    </div>
+  </footer>
+
+  <noscript>
+    <p class="noscript">This demo needs JavaScript for the game and the language toggle. / 本 demo 需要 JavaScript 才能运行游戏和切换语言。</p>
+  </noscript>
+
+  <script src="i18n.js"></script>
+  <script src="2048-core.js"></script>
+  <script src="2048.js"></script>
+</body>
+</html>
