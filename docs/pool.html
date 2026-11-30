@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en" data-title-key="meta.poolTitle" data-description-key="meta.poolDescription">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#2f6b4f">
+  <meta name="description" content="A tiny solo pool table: clear six balls in as few shots as you can, with drag-and-release aiming and real 2D physics.">
+  <title>Pool, but tiny — Wild Lightweight Mini-Game Creation</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
+
+  <header class="site-header">
+    <div class="header-inner wrap">
+      <a class="brand" href="index.html" aria-label="Wild Lightweight Mini-Game Creation">
+        <span class="brand-mark" aria-hidden="true">W</span>
+        <span class="brand-name">wild<br><span>mini</span></span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <a href="games.html" class="is-active" data-i18n="nav.games">Games</a>
+        <a href="index.html#log" data-i18n="nav.log">Recreation log</a>
+        <a href="index.html#notes" data-i18n="nav.notes">Design notes</a>
+        <a href="index.html#assets" data-i18n="nav.assets">Assets</a>
+        <a href="index.html#maker" data-i18n="nav.about">About</a>
+      </nav>
+
+      <button id="lang-toggle" class="lang-toggle" type="button" aria-label="Switch to Chinese">
+        <span aria-hidden="true">中文</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="section play-section pool-play" id="play">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker" data-i18n="pool.kicker">Recreation 11</p>
+          <h1 data-i18n="pool.title">Pool, but tiny</h1>
+          <p class="section-lede" data-i18n="pool.lead">Clear six balls in as few shots as you can. Drag back, release, and let the table do the rest.</p>
+        </div>
+
+        <div class="game-layout pool-layout">
+          <div class="game-board pool-board-shell">
+            <div class="pool-board-wrap">
+              <canvas id="pool-canvas" class="pool-canvas" width="800" height="600" role="img" tabindex="0" aria-label="Pool table" data-i18n-aria-label="pool.boardLabel">Pool table</canvas>
+              <div id="pool-overlay" class="pool-overlay is-hidden" role="dialog" aria-labelledby="pool-overlay-title">
+                <div class="pool-overlay-card">
+                  <span class="overlay-title" id="pool-overlay-title">Table cleared</span>
+                  <span class="overlay-text" id="pool-overlay-text"></span>
+                  <div class="pool-overlay-actions">
+                    <button id="pool-overlay-new" class="button button-primary" type="button" data-i18n="pool.newGame">New game</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <p class="game-caption" data-i18n="pool.caption">6 pockets, 6 balls, one cue. Fewest shots wins.</p>
+          </div>
+
+          <aside class="game-panel pool-panel">
+            <div class="score-row pool-stats">
+              <div class="score-box">
+                <span data-i18n="pool.shots">Shots</span>
+                <strong id="pool-shots">0</strong>
+              </div>
+              <div class="score-box">
+                <span data-i18n="pool.balls">Balls</span>
+                <strong id="pool-balls">6</strong>
+              </div>
+              <div class="score-box">
+                <span data-i18n="pool.best">Best</span>
+                <strong id="pool-best">—</strong>
+              </div>
+            </div>
+
+            <div class="pool-power">
+              <div class="pool-power-head">
+                <span data-i18n="pool.power">Power</span>
+                <span id="pool-power-value">60%</span>
+              </div>
+              <div id="pool-power-track" class="pool-power-track" role="progressbar" aria-label="Power" data-i18n-aria-label="pool.power" aria-valuemin="0" aria-valuemax="100" aria-valuenow="60">
+                <div id="pool-power-fill" class="pool-power-fill"></div>
+              </div>
+            </div>
+
+            <p class="pool-status" id="pool-status" role="status" aria-live="polite">Drag away from the cue ball, then release.</p>
+
+            <div class="game-actions">
+              <button id="pool-new" class="button button-primary" type="button" data-i18n="pool.newGame">New game</button>
+            </div>
+
+            <p class="game-hint" data-i18n="pool.controls">Drag away from the cue ball and release. Farther = more power. Arrow keys aim · Up/Down power · Space shoots · R new game.</p>
+            <p class="game-hint" data-i18n="pool.touch">Touch: drag away from the cue ball, then release.</p>
+            <p class="game-note" data-i18n="pool.note">No spin, no opponents, no clocks. Clear all six balls in as few shots as you can.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap pool-notes" id="notes">
+      <div class="section-head">
+        <p class="kicker" data-i18n="pool.notesKicker">Prototype notes</p>
+        <h2 data-i18n="pool.notesTitle">What this one is teaching me</h2>
+        <p class="section-lede" data-i18n="pool.notesLead">Two rules that make the table feel physical.</p>
+      </div>
+
+      <div class="note-grid">
+        <article class="note-card">
+          <span class="note-index">01</span>
+          <h3 data-i18n="pool.note1Title">Fixed steps, then collisions</h3>
+          <p data-i18n="pool.note1Text">The simulation runs at 240 Hz, independent of the screen. Friction, cushion bounces, and equal-mass ball collisions happen in small steps, so a fast break does not tunnel through a ball.</p>
+        </article>
+        <article class="note-card">
+          <span class="note-index">02</span>
+          <h3 data-i18n="pool.note2Title">Pockets are circles</h3>
+          <p data-i18n="pool.note2Text">A ball is pocketed when its center enters one of six pocket circles before the cushion check. The cue ball respawns at the head spot after a scratch and adds a penalty shot.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p data-i18n="footer.note">This site is built with plain HTML, CSS, and JavaScript. No trackers, no build step. The games can use anything.</p>
+      <p><a href="https://github.com/YouKaiGhost/Wild-lightweight-mini-game-creation" data-i18n="footer.repo">Source on GitHub</a> · <a href="games.html" data-i18n="footer.games">All games</a> · <a id="footer-assets-link" href="https://github.com/YouKaiGhost/Wild-lightweight-mini-game-creation/blob/main/assets/README.md" data-i18n="footer.assets">Assets guide</a> · <span data-i18n="footer.license">MIT licensed. Take what is useful.</span></p>
+    </div>
+  </footer>
+
+  <noscript>
+    <p class="noscript">This demo needs JavaScript for the game and the language toggle. / 本 demo 需要 JavaScript 才能运行游戏和切换语言。</p>
+  </noscript>
+
+  <script src="i18n.js"></script>
+  <script src="pool-core.js"></script>
+  <script src="pool.js"></script>
+</body>
+</html>
