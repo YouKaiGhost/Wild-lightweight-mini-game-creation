@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en" data-title-key="meta.goTitle" data-description-key="meta.goDescription">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#2f6b4f">
+  <meta name="description" content="A small Go game on 9 × 9, 13 × 13, or 19 × 19 boards against a heuristic AI, with captures, ko, passes, and area scoring.">
+  <title>Go, but small — Wild Lightweight Mini-Game Creation</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
+
+  <header class="site-header">
+    <div class="header-inner wrap">
+      <a class="brand" href="index.html" aria-label="Wild Lightweight Mini-Game Creation">
+        <span class="brand-mark" aria-hidden="true">W</span>
+        <span class="brand-name">wild<br><span>mini</span></span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <a href="games.html" class="is-active" data-i18n="nav.games">Games</a>
+        <a href="index.html#log" data-i18n="nav.log">Recreation log</a>
+        <a href="index.html#notes" data-i18n="nav.notes">Design notes</a>
+        <a href="index.html#assets" data-i18n="nav.assets">Assets</a>
+        <a href="index.html#maker" data-i18n="nav.about">About</a>
+      </nav>
+
+      <button id="lang-toggle" class="lang-toggle" type="button" aria-label="Switch to Chinese">
+        <span aria-hidden="true">中文</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="section play-section go-play" id="play">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker" data-i18n="go.kicker">Recreation 12</p>
+          <h1 data-i18n="go.title">Go, but small</h1>
+          <p class="section-lede" data-i18n="go.lead">You play black against a small heuristic engine. Capture, ko, passes, and area scoring are all here.</p>
+        </div>
+
+        <div class="game-layout go-layout">
+          <div class="game-board go-board-shell">
+            <div class="go-board-wrap">
+              <canvas id="go-canvas" class="go-canvas" width="1280" height="1280" tabindex="0" role="application" aria-label="Go board. Click or tap an intersection; arrow keys move the cursor and Enter or Space places a stone." data-i18n-aria-label="go.boardLabel"></canvas>
+              <div id="go-overlay" class="game-overlay go-overlay is-hidden" role="dialog" aria-labelledby="go-overlay-title" aria-hidden="true">
+                <div class="go-overlay-card">
+                  <span class="overlay-title" id="go-overlay-title"></span>
+                  <span class="overlay-text" id="go-overlay-text"></span>
+                  <div class="go-overlay-actions">
+                    <button id="go-overlay-new" class="button button-primary" type="button" data-i18n="go.newGame">New game</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <p class="game-caption" data-i18n="go.caption">Black moves first. You are black; the engine answers as white.</p>
+          </div>
+
+          <aside class="game-panel go-panel">
+            <div class="go-turn-card">
+              <span class="go-turn-dot black" id="go-turn-dot" aria-hidden="true"></span>
+              <span id="go-turn-text" aria-live="polite">Your turn · black</span>
+            </div>
+
+            <p class="go-status" id="go-status" role="status" aria-live="polite">Your move. Black.</p>
+
+            <div class="score-row go-stats">
+              <div class="score-box">
+                <span data-i18n="go.black">Black</span>
+                <strong id="go-black-count">0</strong>
+              </div>
+              <div class="score-box">
+                <span data-i18n="go.white">White</span>
+                <strong id="go-white-count">0</strong>
+              </div>
+              <div class="score-box">
+                <span data-i18n="go.captures">Captures</span>
+                <strong id="go-captures">0 / 0</strong>
+              </div>
+            </div>
+
+            <div class="go-size" role="group" aria-label="Board size" data-i18n-aria-label="go.sizeLabel">
+              <button class="go-size-btn is-active" type="button" data-size="9" aria-pressed="true">9 × 9</button>
+              <button class="go-size-btn" type="button" data-size="13" aria-pressed="false">13 × 13</button>
+              <button class="go-size-btn" type="button" data-size="19" aria-pressed="false">19 × 19</button>
+            </div>
+
+            <div class="move-log">
+              <div class="move-log-head">
+                <span data-i18n="common.moves">Moves</span>
+                <button id="go-undo" class="text-button" type="button" data-i18n="common.undo" disabled>Undo</button>
+              </div>
+              <ol id="go-history" class="move-list" aria-label="Move history" data-i18n-aria-label="common.historyLabel"></ol>
+            </div>
+
+            <div class="game-actions go-actions">
+              <button id="go-pass" class="button button-ghost" type="button" data-i18n="go.pass">Pass</button>
+              <button id="go-new" class="button button-primary" type="button" data-i18n="go.newGame">New game</button>
+            </div>
+
+            <p class="game-hint" data-i18n="go.controls">Click or tap an intersection. Arrow keys move the cursor; Enter or Space places a stone · P: pass · U: undo · R: new game.</p>
+            <p class="game-hint" data-i18n="go.touch">Touch: tap an intersection.</p>
+            <p class="game-note" data-i18n="go.note">9 × 9 is the default. The 13 × 13 and 19 × 19 boards are available, but the AI is a shallow heuristic, not a strong engine.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap go-notes" id="notes">
+      <div class="section-head">
+        <p class="kicker" data-i18n="go.notesKicker">Prototype notes</p>
+        <h2 data-i18n="go.notesTitle">What this one is teaching me</h2>
+        <p class="section-lede" data-i18n="go.notesLead">One lesson from the rules, one from the score.</p>
+      </div>
+
+      <div class="note-grid">
+        <article class="note-card">
+          <span class="note-index">01</span>
+          <h3 data-i18n="go.note1Title">Liberties decide everything</h3>
+          <p data-i18n="go.note1Text">A group lives or dies by its empty neighbors. After every stone, the game removes enemy groups with no liberties, rejects suicide, and remembers a simple ko point.</p>
+        </article>
+        <article class="note-card">
+          <span class="note-index">02</span>
+          <h3 data-i18n="go.note2Title">Area scoring, no dead-stone marking</h3>
+          <p data-i18n="go.note2Text">Two passes end the game. Black counts stones plus empty regions surrounded only by black; White does the same and adds 7.5 komi. Dead stones are not marked, so pass when the position is settled.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p data-i18n="footer.note">This site is built with plain HTML, CSS, and JavaScript. No trackers, no build step. The games can use anything.</p>
+      <p><a href="https://github.com/YouKaiGhost/Wild-lightweight-mini-game-creation" data-i18n="footer.repo">Source on GitHub</a> · <a href="games.html" data-i18n="footer.games">All games</a> · <a id="footer-assets-link" href="https://github.com/YouKaiGhost/Wild-lightweight-mini-game-creation/blob/main/assets/README.md" data-i18n="footer.assets">Assets guide</a> · <span data-i18n="footer.license">MIT licensed. Take what is useful.</span></p>
+    </div>
+  </footer>
+
+  <noscript>
+    <p class="noscript">This demo needs JavaScript for the game and the language toggle. / 本 demo 需要 JavaScript 才能运行游戏和切换语言。</p>
+  </noscript>
+
+  <script src="i18n.js"></script>
+  <script src="go-core.js"></script>
+  <script src="go-ai.js"></script>
+  <script src="go.js"></script>
+</body>
+</html>
