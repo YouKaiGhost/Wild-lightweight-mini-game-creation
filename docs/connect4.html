@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en" data-title-key="meta.connect4Title" data-description-key="meta.connect4Description">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#2f6b4f">
+  <meta name="description" content="A tiny 7 × 6 Connect Four. You play red against a depth-six alpha-beta engine.">
+  <title>Connect Four, but tiny — Wild Lightweight Mini-Game Creation</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
+
+  <header class="site-header">
+    <div class="header-inner wrap">
+      <a class="brand" href="index.html" aria-label="Wild Lightweight Mini-Game Creation">
+        <span class="brand-mark" aria-hidden="true">W</span>
+        <span class="brand-name">wild<br><span>mini</span></span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <a href="games.html" class="is-active" data-i18n="nav.games">Games</a>
+        <a href="index.html#log" data-i18n="nav.log">Recreation log</a>
+        <a href="index.html#notes" data-i18n="nav.notes">Design notes</a>
+        <a href="index.html#assets" data-i18n="nav.assets">Assets</a>
+        <a href="index.html#maker" data-i18n="nav.about">About</a>
+      </nav>
+
+      <button id="lang-toggle" class="lang-toggle" type="button" aria-label="Switch to Chinese">
+        <span aria-hidden="true">中文</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="section play-section connect4-play" id="play">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker" data-i18n="connect4.kicker">Recreation 10</p>
+          <h1 data-i18n="connect4.title">Connect Four, but tiny</h1>
+          <p class="section-lede" data-i18n="connect4.lead">You play red. A small alpha-beta engine plays yellow.</p>
+        </div>
+
+        <div class="game-layout connect4-layout">
+          <div class="game-board connect4-board-shell">
+            <div class="connect4-board-wrap">
+              <div id="connect4-board" class="connect4-board" role="grid" aria-label="Connect Four board" data-i18n-aria-label="connect4.boardLabel"></div>
+              <div id="connect4-overlay" class="connect4-overlay is-hidden" role="dialog" aria-labelledby="connect4-overlay-title">
+                <div class="connect4-overlay-card">
+                  <span class="overlay-title" id="connect4-overlay-title">Red wins!</span>
+                  <span class="overlay-text" id="connect4-overlay-text"></span>
+                  <div class="connect4-overlay-actions">
+                    <button id="connect4-overlay-new" class="button button-primary" type="button" data-i18n="connect4.newGame">New game</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <p class="game-caption" data-i18n="connect4.caption">7 × 6. Four in a row wins.</p>
+          </div>
+
+          <aside class="game-panel connect4-panel">
+            <div class="connect4-turn-card">
+              <span class="connect4-turn-dot red" id="connect4-turn-dot" aria-hidden="true"></span>
+              <span id="connect4-turn-text" aria-live="polite">Red to move</span>
+            </div>
+
+            <p class="connect4-status" id="connect4-status" role="status" aria-live="polite">Drop a red disc in a column.</p>
+
+            <div class="game-actions">
+              <button id="connect4-undo" class="button button-ghost" type="button" data-i18n="common.undo" disabled>Undo</button>
+              <button id="connect4-new" class="button button-primary" type="button" data-i18n="connect4.newGame">New game</button>
+            </div>
+
+            <p class="game-hint" data-i18n="connect4.controls">Click a column to drop. Arrow keys move focus; Enter or Space drops · U: undo · R: new game.</p>
+            <p class="game-hint" data-i18n="connect4.touch">Touch: tap a cell to drop in that column.</p>
+            <p class="game-note" data-i18n="connect4.note">You play red. A depth-six alpha-beta engine plays yellow. No clocks.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap connect4-notes" id="notes">
+      <div class="section-head">
+        <p class="kicker" data-i18n="connect4.notesKicker">Prototype notes</p>
+        <h2 data-i18n="connect4.notesTitle">What this one is teaching me</h2>
+        <p class="section-lede" data-i18n="connect4.notesLead">Two rules that make a simple board feel tight.</p>
+      </div>
+
+      <div class="note-grid">
+        <article class="note-card">
+          <span class="note-index">01</span>
+          <h3 data-i18n="connect4.note1Title">Gravity is the rule</h3>
+          <p data-i18n="connect4.note1Text">A move is a column, not a square. The lowest empty row is the only legal destination, so the board never floats. The same drop function serves the human, the engine, and the tests.</p>
+        </article>
+        <article class="note-card">
+          <span class="note-index">02</span>
+          <h3 data-i18n="connect4.note2Title">The engine looks at windows</h3>
+          <p data-i18n="connect4.note2Text">Every four-cell window is scored by how many discs each side has and how many empty cells remain. Depth-six alpha-beta makes the engine block and extend threats; the center column is worth a little extra.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p data-i18n="footer.note">This site is built with plain HTML, CSS, and JavaScript. No trackers, no build step. The games can use anything.</p>
+      <p><a href="https://github.com/YouKaiGhost/Wild-lightweight-mini-game-creation" data-i18n="footer.repo">Source on GitHub</a> · <a href="games.html" data-i18n="footer.games">All games</a> · <a id="footer-assets-link" href="https://github.com/YouKaiGhost/Wild-lightweight-mini-game-creation/blob/main/assets/README.md" data-i18n="footer.assets">Assets guide</a> · <span data-i18n="footer.license">MIT licensed. Take what is useful.</span></p>
+    </div>
+  </footer>
+
+  <noscript>
+    <p class="noscript">This demo needs JavaScript for the game and the language toggle. / 本 demo 需要 JavaScript 才能运行游戏和切换语言。</p>
+  </noscript>
+
+  <script src="i18n.js"></script>
+  <script src="connect4-core.js"></script>
+  <script src="connect4-ai.js"></script>
+  <script src="connect4.js"></script>
+</body>
+</html>
