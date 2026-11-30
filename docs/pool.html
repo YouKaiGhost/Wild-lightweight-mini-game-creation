@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#2f6b4f">
-  <meta name="description" content="A tiny solo pool table: clear six balls in as few shots as you can, with drag-and-release aiming and real 2D physics.">
+  <meta name="description" content="A tiny pool table with a six-ball practice drill and a 15-ball 8-ball match against an AI, using real 2D physics.">
   <title>Pool, but tiny — Wild Lightweight Mini-Game Creation</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
@@ -39,7 +39,7 @@
         <div class="section-head">
           <p class="kicker" data-i18n="pool.kicker">Recreation 11</p>
           <h1 data-i18n="pool.title">Pool, but tiny</h1>
-          <p class="section-lede" data-i18n="pool.lead">Clear six balls in as few shots as you can. Drag back, release, and let the table do the rest.</p>
+          <p class="section-lede" data-i18n="pool.lead">Practice the six-ball drill, or play a 15-ball 8-ball match against the engine.</p>
         </div>
 
         <div class="game-layout pool-layout">
@@ -56,22 +56,32 @@
                 </div>
               </div>
             </div>
-            <p class="game-caption" data-i18n="pool.caption">6 pockets, 6 balls, one cue. Fewest shots wins.</p>
+            <p class="game-caption" data-i18n="pool.caption">Practice: six balls. VS AI: full 15-ball rack.</p>
           </div>
 
           <aside class="game-panel pool-panel">
+            <div class="pool-mode" role="group" aria-label="Game mode" data-i18n-aria-label="pool.modeLabel">
+              <button id="pool-mode-practice" class="pool-mode-btn" type="button" aria-pressed="false" data-i18n="pool.practice">Practice</button>
+              <button id="pool-mode-ai" class="pool-mode-btn is-active" type="button" aria-pressed="true" data-i18n="pool.vsAI">VS AI</button>
+            </div>
+
+            <div id="pool-turn-card" class="pool-turn-card">
+              <span id="pool-turn-dot" class="pool-turn-dot human" aria-hidden="true"></span>
+              <span id="pool-turn-text" aria-live="polite">Your turn</span>
+            </div>
+
             <div class="score-row pool-stats">
               <div class="score-box">
-                <span data-i18n="pool.shots">Shots</span>
-                <strong id="pool-shots">0</strong>
+                <span id="pool-stat1-label">You</span>
+                <strong id="pool-stat1">7</strong>
               </div>
               <div class="score-box">
-                <span data-i18n="pool.balls">Balls</span>
-                <strong id="pool-balls">6</strong>
+                <span id="pool-stat2-label">AI</span>
+                <strong id="pool-stat2">7</strong>
               </div>
               <div class="score-box">
-                <span data-i18n="pool.best">Best</span>
-                <strong id="pool-best">—</strong>
+                <span id="pool-stat3-label">Shots</span>
+                <strong id="pool-stat3">0</strong>
               </div>
             </div>
 
@@ -93,7 +103,7 @@
 
             <p class="game-hint" data-i18n="pool.controls">Drag away from the cue ball and release. Farther = more power. Arrow keys aim · Up/Down power · Space shoots · R new game.</p>
             <p class="game-hint" data-i18n="pool.touch">Touch: drag away from the cue ball, then release.</p>
-            <p class="game-note" data-i18n="pool.note">No spin, no opponents, no clocks. Clear all six balls in as few shots as you can.</p>
+            <p class="game-note" data-i18n="pool.note">Practice is the six-ball drill. VS AI is a simplified 8-ball match: solids vs stripes, then the 8 ball. No spin or ball-in-hand.</p>
           </aside>
         </div>
       </div>
@@ -134,6 +144,7 @@
 
   <script src="i18n.js"></script>
   <script src="pool-core.js"></script>
+  <script src="pool-ai.js"></script>
   <script src="pool.js"></script>
 </body>
 </html>
