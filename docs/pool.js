@@ -14,9 +14,17 @@
   const overlayTitle = document.getElementById('pool-overlay-title');
   const overlayText = document.getElementById('pool-overlay-text');
   const overlayNewButton = document.getElementById('pool-overlay-new');
-  const shotsEl = document.getElementById('pool-shots');
-  const ballsEl = document.getElementById('pool-balls');
-  const bestEl = document.getElementById('pool-best');
+  const modePractice = document.getElementById('pool-mode-practice');
+  const modeAI = document.getElementById('pool-mode-ai');
+  const turnCard = document.getElementById('pool-turn-card');
+  const turnDot = document.getElementById('pool-turn-dot');
+  const turnText = document.getElementById('pool-turn-text');
+  const stat1Label = document.getElementById('pool-stat1-label');
+  const stat2Label = document.getElementById('pool-stat2-label');
+  const stat3Label = document.getElementById('pool-stat3-label');
+  const stat1 = document.getElementById('pool-stat1');
+  const stat2 = document.getElementById('pool-stat2');
+  const stat3 = document.getElementById('pool-stat3');
   const powerValue = document.getElementById('pool-power-value');
   const powerTrack = document.getElementById('pool-power-track');
   const powerFill = document.getElementById('pool-power-fill');
@@ -27,12 +35,20 @@
   const STEP = 1 / 240;
   const MAX_PULL = 240;
   const DEFAULT_POWER = 0.6;
+  const AI_DELAY = 300;
+  const AI_AIM_DELAY = 420;
+  const SOLIDS = 'solids';
+  const STRIPES = 'stripes';
 
   const state = {
-    balls: Core.createRack(),
+    mode: 'ai',
+    balls: Core.createRack('eightball'),
+    turn: 'human',
+    phase: 'ready',
+    winner: null,
+    resultReason: null,
     shots: 0,
     best: loadBest(),
-    phase: 'ready',
     aim: 0,
     power: DEFAULT_POWER,
     dragging: false,
@@ -40,9 +56,16 @@
     maxDrag: 0,
     aimBeforeDrag: 0,
     powerBeforeDrag: DEFAULT_POWER,
-    scratch: false,
+    shotScratch: false,
+    pottedThisShot: [],
+    shooter: null,
+    beforeGroups: { solids: 7, stripes: 7 },
     message: null,
     newBest: false,
+    aiThinking: false,
+    aiAiming: false,
+    aiTimer: null,
+    aiRequest: 0,
     accumulator: 0,
     lastTime: 0
   };
@@ -78,6 +101,16 @@
     return state.balls.find((current) => current.isCue);
   }
 
+  function isPractice() {
+    return state.mode === 'practice';
+  }
+
+  function canHumanShoot() {
+    return state.phase === 'ready'
+      && !state.aiThinking
+      && (isPractice() || state.turn === 'human');
+  }
+
   function pointFromEvent(event) {
     const rect = canvas.getBoundingClientRect();
     return {
@@ -100,15 +133,89 @@
     state.power = Math.max(0, Math.min(1, (distance - 20) / MAX_PULL));
   }
 
+  function cancelAI() {
+    state.aiRequest += 1;
+    state.aiThinking = false;
+    state.aiAiming = false;
+    if (state.aiTimer !== null) {
+      window.clearTimeout(state.aiTimer);
+      state.aiTimer = null;
+    }
+  }
+
+  function armAI() {
+    if (!window.PoolAI
+      || state.mode !== 'ai'
+      || state.phase !== 'ready'
+      || state.turn !== 'ai'
+      || state.aiThinking
+      || state.aiTimer !== null) {
+      return;
+    }
+
+    const request = state.aiRequest;
+    state.aiThinking = true;
+    state.aiAiming = false;
+    state.message = null;
+    updateUI();
+
+    state.aiTimer = window.setTimeout(() => {
+      state.aiTimer = null;
+      if (request !== state.aiRequest
+        || state.mode !== 'ai'
+        || state.phase !== 'ready'
+        || state.turn !== 'ai') {
+        return;
+      }
+
+      const group = Core.ballsLeft(state.balls, STRIPES) > 0 ? STRIPES : 'eight';
+      const shot = window.PoolAI.chooseShot(state.balls, { group });
+      if (!shot) {
+        state.aiThinking = false;
+        state.aiAiming = false;
+        state.turn = 'human';
+        state.message = t('pool.aiNoShot');
+        updateUI();
+        return;
+      }
+
+      state.aim = shot.angle;
+      state.power = shot.power;
+      state.aiAiming = true;
+      updateUI();
+
+      state.aiTimer = window.setTimeout(() => {
+        state.aiTimer = null;
+        if (request !== state.aiRequest
+          || state.mode !== 'ai'
+          || state.phase !== 'ready'
+          || state.turn !== 'ai') {
+          return;
+        }
+        state.aiThinking = false;
+        state.aiAiming = false;
+        shoot();
+      }, AI_AIM_DELAY);
+    }, AI_DELAY);
+  }
+
   function shoot() {
     const cue = cueBall();
     if (state.phase !== 'ready' || !cue || !cue.active || state.power < 0.06) {
       return;
     }
 
+    state.shooter = state.mode === 'ai' ? state.turn : 'human';
+    state.beforeGroups = {
+      solids: Core.ballsLeft(state.balls, SOLIDS),
+      stripes: Core.ballsLeft(state.balls, STRIPES)
+    };
+    state.pottedThisShot = [];
+    state.shotScratch = false;
+    state.aiThinking = false;
+    state.aiAiming = false;
     state.shots += 1;
     state.phase = 'rolling';
-    state.scratch = false;
     state.message = null;
     state.newBest = false;
     state.accumulator = 0;
@@ -116,21 +223,18 @@
     updateUI();
   }
 
-  function finishShot() {
-    if (state.phase !== 'rolling') {
-      return;
-    }
-
-    state.accumulator = 0;
-    if (state.scratch) {
+  function finishPractice() {
+    if (state.shotScratch) {
       state.shots += 1;
       Core.respawnCue(state.balls);
-      state.scratch = false;
+      state.shotScratch = false;
       state.message = format(t('pool.scratch'), { shots: state.shots });
     }
 
     if (Core.ballsLeft(state.balls) === 0) {
       state.phase = 'won';
+      state.winner = 'human';
+      state.resultReason = 'practice';
       state.newBest = state.best === null || state.shots < state.best;
       if (state.newBest) {
         state.best = state.shots;
@@ -142,30 +246,173 @@
     }
 
     state.phase = 'ready';
+    state.turn = 'human';
     updateUI();
   }
 
-  function newGame() {
-    state.balls = Core.createRack();
-    state.shots = 0;
+  function finishMatch() {
+    const shooter = state.shooter;
+    const opponent = shooter === 'human' ? 'ai' : 'human';
+    const shooterGroup = shooter === 'human' ? SOLIDS : STRIPES;
+    const beforeOwn = shooter === 'human'
+      ? state.beforeGroups.solids
+      : state.beforeGroups.stripes;
+    const potted = state.pottedThisShot;
+    const ownPotted = potted.filter((ball) => (
+      ball.number !== 8 && Core.groupOf(ball.number) === shooterGroup
+    )).length;
+    const opponentPotted = potted.filter((ball) => (
+      ball.number >= 1
+      && ball.number !== 8
+      && Core.groupOf(ball.number)
+      && Core.groupOf(ball.number) !== shooterGroup
+    )).length;
+    const eightPotted = potted.some((ball) => ball.number === 8);
+    const scratch = state.shotScratch;
+    const foul = scratch || opponentPotted > 0;
+
+    if (eightPotted) {
+      const legal = beforeOwn === 0 && !foul;
+      state.phase = 'won';
+      state.winner = legal ? shooter : opponent;
+      state.resultReason = legal ? 'eight' : (beforeOwn === 0 ? 'foul' : 'early');
+      state.aiThinking = false;
+      state.aiAiming = false;
+      updateUI();
+      overlayNewButton.focus({ preventScroll: true });
+      return;
+    }
+
+    if (scratch) {
+      Core.respawnCue(state.balls);
+    }
+    state.shotScratch = false;
+
+    if (!foul && ownPotted > 0) {
+      state.turn = shooter;
+      state.message = shooter === 'human' ? t('pool.shootAgain') : null;
+      state.phase = 'ready';
+      updateUI();
+      if (state.turn === 'ai') {
+        armAI();
+      }
+      return;
+    }
+
+    state.turn = opponent;
     state.phase = 'ready';
+    if (state.turn === 'human') {
+      if (shooter === 'ai') {
+        state.message = foul ? t('pool.aiFouled') : t('pool.aiMissed');
+      } else {
+        state.message = foul
+          ? (scratch ? t('pool.foulScratch') : t('pool.foulOpponent'))
+          : null;
+      }
+    } else {
+      state.message = null;
+    }
+
+    updateUI();
+    if (state.turn === 'ai') {
+      armAI();
+    }
+  }
+
+  function finishShot() {
+    if (state.phase !== 'rolling') {
+      return;
+    }
+    state.accumulator = 0;
+    if (isPractice()) {
+      finishPractice();
+    } else {
+      finishMatch();
+    }
+  }
+
+  function newGame() {
+    cancelAI();
+    state.balls = Core.createRack(state.mode === 'ai' ? 'eightball' : 'practice');
+    state.turn = 'human';
+    state.phase = 'ready';
+    state.winner = null;
+    state.resultReason = null;
+    state.shots = 0;
     state.aim = 0;
     state.power = DEFAULT_POWER;
     state.dragging = false;
     state.dragStart = null;
     state.maxDrag = 0;
-    state.scratch = false;
+    state.shotScratch = false;
+    state.pottedThisShot = [];
+    state.shooter = null;
+    state.beforeGroups = {
+      solids: Core.ballsLeft(state.balls, SOLIDS),
+      stripes: Core.ballsLeft(state.balls, STRIPES)
+    };
     state.message = null;
     state.newBest = false;
+    state.aiThinking = false;
+    state.aiAiming = false;
     state.accumulator = 0;
     updateUI();
     draw();
   }
 
+  function setMode(mode) {
+    if (mode !== 'practice' && mode !== 'ai') {
+      return;
+    }
+    if (state.mode === mode) {
+      return;
+    }
+    state.mode = mode;
+    newGame();
+  }
+
+  function groupTurnText() {
+    if (state.turn === 'human') {
+      return Core.ballsLeft(state.balls, SOLIDS) === 0
+        ? t('pool.yourEight')
+        : t('pool.yourTurn');
+    }
+    return Core.ballsLeft(state.balls, STRIPES) === 0
+      ? t('pool.aiEight')
+      : t('pool.aiTurn');
+  }
+
   function updateUI() {
-    shotsEl.textContent = String(state.shots);
-    ballsEl.textContent = String(Core.ballsLeft(state.balls));
-    bestEl.textContent = state.best === null ? '—' : String(state.best);
+    modePractice.classList.toggle('is-active', state.mode === 'practice');
+    modePractice.setAttribute('aria-pressed', state.mode === 'practice' ? 'true' : 'false');
+    modeAI.classList.toggle('is-active', state.mode === 'ai');
+    modeAI.setAttribute('aria-pressed', state.mode === 'ai' ? 'true' : 'false');
+
+    turnCard.classList.toggle('is-hidden', state.mode !== 'ai');
+    turnDot.className = 'pool-turn-dot';
+    if (state.phase === 'won') {
+      turnDot.classList.add(state.winner === 'ai' ? 'ai' : 'human');
+      turnText.textContent = t('pool.gameOver');
+    } else if (state.mode === 'ai') {
+      turnDot.classList.add(state.turn === 'ai' ? 'ai' : 'human');
+      turnText.textContent = groupTurnText();
+    }
+
+    if (isPractice()) {
+      stat1Label.textContent = t('pool.shots');
+      stat2Label.textContent = t('pool.balls');
+      stat3Label.textContent = t('pool.best');
+      stat1.textContent = String(state.shots);
+      stat2.textContent = String(Core.ballsLeft(state.balls));
+      stat3.textContent = state.best === null ? '—' : String(state.best);
+    } else {
+      stat1Label.textContent = t('pool.you');
+      stat2Label.textContent = t('pool.ai');
+      stat3Label.textContent = t('pool.shots');
+      stat1.textContent = String(Core.ballsLeft(state.balls, SOLIDS));
+      stat2.textContent = String(Core.ballsLeft(state.balls, STRIPES));
+      stat3.textContent = String(state.shots);
+    }
 
     const percent = Math.round(state.power * 100);
     powerFill.style.width = `${percent}%`;
@@ -173,21 +420,45 @@
     powerTrack.setAttribute('aria-valuenow', String(percent));
 
     if (state.phase === 'won') {
-      statusText.textContent = format(t('pool.winStatus'), { shots: state.shots });
+      statusText.textContent = isPractice()
+        ? format(t('pool.winStatus'), { shots: state.shots })
+        : (state.winner === 'human' ? t('pool.youWinStatus') : t('pool.aiWinStatus'));
     } else if (state.phase === 'rolling') {
       statusText.textContent = t('pool.rolling');
-    } else if (state.dragging) {
-      statusText.textContent = t('pool.charging');
+    } else if (state.aiThinking) {
+      statusText.textContent = state.aiAiming ? t('pool.aiAiming') : t('pool.aiThinking');
+    } else if (isPractice()) {
+      statusText.textContent = state.dragging
+        ? t('pool.charging')
+        : (state.message || t('pool.ready'));
+    } else if (state.turn === 'human') {
+      if (state.dragging) {
+        statusText.textContent = t('pool.charging');
+      } else if (state.message) {
+        statusText.textContent = state.message;
+      } else {
+        statusText.textContent = Core.ballsLeft(state.balls, SOLIDS) === 0
+          ? t('pool.yourEightStatus')
+          : t('pool.yourTurnStatus');
+      }
     } else {
-      statusText.textContent = state.message || t('pool.ready');
+      statusText.textContent = t('pool.aiTurnStatus');
     }
 
     if (state.phase === 'won') {
-      overlayTitle.textContent = state.newBest ? t('pool.newBestTitle') : t('pool.winTitle');
-      overlayText.textContent = format(t('pool.winText'), {
-        shots: state.shots,
-        best: state.best
-      });
+      if (isPractice()) {
+        overlayTitle.textContent = state.newBest ? t('pool.newBestTitle') : t('pool.winTitle');
+        overlayText.textContent = format(t('pool.winText'), {
+          shots: state.shots,
+          best: state.best
+        });
+      } else {
+        overlayTitle.textContent = state.winner === 'human' ? t('pool.youWin') : t('pool.aiWins');
+        const key = state.resultReason === 'eight'
+          ? 'pool.matchWinText'
+          : (state.resultReason === 'foul' ? 'pool.matchFoulText' : 'pool.matchEarlyText');
+        overlayText.textContent = format(t(key), { shots: state.shots });
+      }
       overlay.classList.remove('is-hidden');
       overlay.setAttribute('aria-hidden', 'false');
     } else {
@@ -207,9 +478,19 @@
     ctx.shadowOffsetY = 4;
     ctx.beginPath();
     ctx.arc(ball.x, ball.y, radius, 0, Math.PI * 2);
-    ctx.fillStyle = ball.color;
+    ctx.fillStyle = ball.stripe ? '#f7f1e3' : ball.color;
     ctx.fill();
     ctx.restore();
+
+    if (ball.stripe) {
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(ball.x, ball.y, radius, 0, Math.PI * 2);
+      ctx.clip();
+      ctx.fillStyle = ball.color;
+      ctx.fillRect(ball.x - radius, ball.y - radius * 0.36, radius * 2, radius * 0.72);
+      ctx.restore();
+    }
 
     ctx.beginPath();
     ctx.arc(ball.x, ball.y, radius, 0, Math.PI * 2);
@@ -236,7 +517,7 @@
     ctx.fill();
 
     ctx.fillStyle = '#1f2a24';
-    ctx.font = '800 18px "DejaVu Sans", sans-serif';
+    ctx.font = `800 ${ball.number >= 10 ? 15 : 18}px "DejaVu Sans", sans-serif`;
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     ctx.fillText(String(ball.number), ball.x, ball.y + 1);
@@ -330,7 +611,7 @@
     });
 
     const cue = cueBall();
-    if (state.phase === 'ready' && cue && cue.active) {
+    if (state.phase === 'ready' && cue && cue.active && (isPractice() || state.turn === 'human' || state.aiAiming)) {
       drawAim(cue);
     }
 
@@ -353,8 +634,9 @@
         const events = Core.step(state.balls, STEP);
         events.pocketed.forEach((ball) => {
           pocketed = true;
+          state.pottedThisShot.push(ball);
           if (ball.isCue) {
-            state.scratch = true;
+            state.shotScratch = true;
           }
         });
         state.accumulator -= STEP;
@@ -376,7 +658,7 @@
   }
 
   canvas.addEventListener('pointerdown', (event) => {
-    if (state.phase !== 'ready') {
+    if (!canHumanShoot()) {
       return;
     }
     const cue = cueBall();
@@ -464,7 +746,7 @@
       return;
     }
 
-    if (state.phase !== 'ready') {
+    if (!canHumanShoot()) {
       return;
     }
 
@@ -507,6 +789,8 @@
     updateUI();
   });
 
+  modePractice.addEventListener('click', () => setMode('practice'));
+  modeAI.addEventListener('click', () => setMode('ai'));
   overlayNewButton.addEventListener('click', () => newGame());
   newGameButton.addEventListener('click', () => newGame());
 

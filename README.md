@@ -95,7 +95,7 @@ The short version: only commit assets you have the right to use, add every third
 | 2048 | Playable · v0.1 | Compress, merge once, then spawn only after a real move |
 | Tetris | Playable · v0.1 | Rotate by collision test; clear full rows from the bottom |
 | Connect Four | Playable · v0.1 | Gravity picks the row; four directions check the win |
-| Pool | Playable · v0.1 | Fixed-step friction, equal-mass collisions, and six pocket circles |
+| Pool | Playable · v0.2 | Six-ball practice plus a 15-ball 8-ball AI match on one physics table |
 
 A game stays in the queue until it is playable, not until it is perfect.
 

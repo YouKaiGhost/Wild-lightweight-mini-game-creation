@@ -1,5 +1,5 @@
 (function () {
-  // Pool physics v0.1: pure table, ball, and collision logic. No DOM.
+  // Pool physics v0.2: pure table, ball, group, and collision logic. No DOM.
   const TABLE = {
     width: 800,
     height: 600,
@@ -25,7 +25,16 @@
     3: '#e4572e',
     4: '#a06bd6',
     5: '#ef9a45',
-    6: '#68c978'
+    6: '#68c978',
+    7: '#9c3d3d',
+    8: '#1f2a24',
+    9: '#e8c547',
+    10: '#5b8def',
+    11: '#e4572e',
+    12: '#a06bd6',
+    13: '#ef9a45',
+    14: '#68c978',
+    15: '#9c3d3d'
   };
 
   const CUE_COLOR = '#f7f1e3';
@@ -36,13 +45,31 @@
   const SHOT_MIN = 180;
   const SHOT_MAX = 1150;
 
-  const RACK = [
+  const PRACTICE_RACK = [
     { number: 1, x: 560, y: 300 },
     { number: 2, x: 602, y: 279 },
     { number: 3, x: 602, y: 321 },
     { number: 4, x: 644, y: 258 },
     { number: 5, x: 644, y: 300 },
     { number: 6, x: 644, y: 342 }
+  ];
+
+  const EIGHT_BALL_RACK = [
+    { number: 1, x: 560, y: 300 },
+    { number: 9, x: 596, y: 280 },
+    { number: 2, x: 596, y: 320 },
+    { number: 3, x: 632, y: 260 },
+    { number: 8, x: 632, y: 300 },
+    { number: 10, x: 632, y: 340 },
+    { number: 11, x: 668, y: 240 },
+    { number: 4, x: 668, y: 280 },
+    { number: 12, x: 668, y: 320 },
+    { number: 5, x: 668, y: 360 },
+    { number: 6, x: 704, y: 220 },
+    { number: 13, x: 704, y: 260 },
+    { number: 7, x: 704, y: 300 },
+    { number: 14, x: 704, y: 340 },
+    { number: 15, x: 704, y: 380 }
   ];
 
   function ball(number, x, y, color, isCue) {
@@ -54,16 +81,28 @@
       vy: 0,
       color,
       isCue: Boolean(isCue),
+      stripe: !isCue && number >= 9 && number <= 15,
       active: true
     };
   }
 
-  function createRack() {
+  function createRack(kind) {
     const balls = [ball(0, 220, 300, CUE_COLOR, true)];
-    RACK.forEach((entry) => {
+    const rack = kind === 'eightball' ? EIGHT_BALL_RACK : PRACTICE_RACK;
+    rack.forEach((entry) => {
       balls.push(ball(entry.number, entry.x, entry.y, COLORS[entry.number], false));
     });
     return balls;
+  }
+
+  function groupOf(number) {
+    if (number >= 1 && number <= 7) {
+      return 'solids';
+    }
+    if (number >= 9 && number <= 15) {
+      return 'stripes';
+    }
+    return number === 8 ? 'eight' : null;
   }
 
   function shoot(cue, angle, power) {
@@ -190,8 +229,12 @@
     ));
   }
 
-  function ballsLeft(balls) {
-    return balls.filter((current) => current.active && !current.isCue).length;
+  function ballsLeft(balls, group) {
+    return balls.filter((current) => (
+      current.active
+      && !current.isCue
+      && (!group || groupOf(current.number) === group)
+    )).length;
   }
 
   function findCueSpot(balls) {
@@ -299,6 +342,7 @@
     SHOT_MIN,
     SHOT_MAX,
     createRack,
+    groupOf,
     shoot,
     step,
     allStopped,
