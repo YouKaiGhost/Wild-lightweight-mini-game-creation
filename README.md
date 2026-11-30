@@ -6,7 +6,7 @@
 
 A beginner's public workshop for tiny games and classic recreation attempts — in any language, on any engine. Everything is intentionally small: one screen, one mechanic, one sitting.
 
-[All games](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/games.html) · [Play Snake](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/) · [Play Pong](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/pong.html) · [Play Memory](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/memory.html) · [Play Breakout](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/breakout.html) · [Play Xiangqi](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/xiangqi.html) · [Play Chess](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/chess.html) · [Play Minesweeper](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/minesweeper.html) · [Play 2048](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/2048.html) · [Play Tetris](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/tetris.html) · [Play Connect Four](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/connect4.html) · [Play Pool](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/pool.html) · [Read the design notes](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/#notes) · [Asset guide](assets/README.md)
+[All games](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/games.html) · [Play Snake](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/) · [Play Pong](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/pong.html) · [Play Memory](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/memory.html) · [Play Breakout](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/breakout.html) · [Play Xiangqi](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/xiangqi.html) · [Play Chess](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/chess.html) · [Play Minesweeper](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/minesweeper.html) · [Play 2048](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/2048.html) · [Play Tetris](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/tetris.html) · [Play Connect Four](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/connect4.html) · [Play Pool](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/pool.html) · [Read the design notes](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/#notes) · [Asset guide](assets/README.md) · [Feedback log](FEEDBACK.md)
 
 ---
 
@@ -98,6 +98,13 @@ The short version: only commit assets you have the right to use, add every third
 | Pool | Playable · v0.2 | Six-ball practice plus a 15-ball 8-ball AI match on one physics table |
 
 A game stays in the queue until it is playable, not until it is perfect.
+
+## Feedback and fixes
+
+Playtest feedback and the changes that came from it live in the feedback log. The latest entry explains why empty Chess ranks collapsed into rectangles, and the CSS fix that keeps all 64 squares equal.
+
+- [Feedback and fixes (English)](FEEDBACK.md)
+- [反馈与修改（中文）](FEEDBACK.zh-CN.md)
 
 ## Tiny design rules
 

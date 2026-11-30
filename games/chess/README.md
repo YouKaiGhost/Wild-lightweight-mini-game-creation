@@ -13,6 +13,7 @@
 
 - **Controls:** You play white. Click or tap a piece, then a highlighted square. Arrow keys move focus; Enter or Space selects or moves. U undoes your last turn: your move and the engine's reply are removed together. New game resets the board.
 - **Rules:** Chess with castling, en passant, promotion (queen/rook/bishop/knight), check, checkmate, and stalemate. White moves first.
+- **Board layout:** The board always uses eight explicit rows and columns, so all 64 cells stay square even when a rank is empty. See the [feedback log](../../FEEDBACK.md) for the 2026-11-30 fix.
 - **AI:** Black is driven by a depth-three minimax search with alpha-beta pruning. The evaluation combines material, mobility, pawn advancement, piece centralization, and king safety (castling rights, pawn shield, and king position). Castling, en passant, and all four promotion choices come from the same rules module, so they are part of the search. There is no opening book and no difficulty menu. The board locks while the engine thinks.
 - **Move log:** Coordinate notation such as `Ng1-f3`, `O-O`, or `e7-e8=Q+`; the panel lists moves by pair and Undo (or U) restores the position before your last turn.
 - **Not in v0.2:** Clocks, threefold repetition, the fifty-move rule, insufficient-material draws, opening books, difficulty levels, and local two-player mode.
