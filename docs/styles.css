@@ -1261,6 +1261,7 @@ a:focus-visible {
 .game-card-connect4 { border-top-color: #e05c5c; }
 .game-card-pool { border-top-color: #3d8b6a; }
 .game-card-go { border-top-color: #b07d3e; }
+.game-card-gomoku { border-top-color: #6f8f5b; }
 
 .games-grid > .game-card:last-child:nth-child(3n + 1) {
   grid-column: 2;
@@ -3273,9 +3274,7 @@ a:focus-visible {
 .go-overlay {
   align-items: center;
   justify-content: center;
-  background: rgba(247, 241, 227, 0.76);
-  backdrop-filter: blur(3px);
-  -webkit-backdrop-filter: blur(3px);
+  background: rgba(247, 241, 227, 0.62);
   transition: opacity 0.18s ease;
 }
 
@@ -3312,6 +3311,160 @@ a:focus-visible {
 }
 
 .go-notes .section-head {
+  margin-bottom: clamp(24px, 3vw, 34px);
+}
+
+/* Gomoku */
+
+.gomoku-play {
+  padding-top: clamp(44px, 6vw, 64px);
+}
+
+.gomoku-layout {
+  grid-template-columns: minmax(0, 560px) minmax(280px, 360px);
+  justify-content: center;
+}
+
+.gomoku-board-shell {
+  width: 100%;
+  max-width: 560px;
+}
+
+.gomoku-board-wrap {
+  position: relative;
+  overflow: hidden;
+  border-radius: 22px;
+  background: #b7c9a2;
+  box-shadow: inset 0 0 0 1px rgba(31, 42, 36, 0.18);
+}
+
+.gomoku-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  background: #d5dfc3;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.gomoku-canvas:focus-visible {
+  outline: 3px solid var(--orange);
+  outline-offset: -3px;
+}
+
+.gomoku-panel {
+  justify-content: center;
+}
+
+.gomoku-turn-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.gomoku-turn-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--lime);
+  box-shadow: 0 0 0 5px rgba(199, 243, 107, 0.14);
+}
+
+.gomoku-turn-dot.black {
+  border: 1px solid rgba(247, 241, 227, 0.5);
+  background: #1f2a24;
+  box-shadow: 0 0 0 5px rgba(31, 42, 36, 0.28);
+}
+
+.gomoku-turn-dot.white {
+  border: 1px solid rgba(31, 42, 36, 0.18);
+  background: #f7f1e3;
+  box-shadow: 0 0 0 5px rgba(247, 241, 227, 0.16);
+}
+
+.gomoku-turn-dot.over {
+  background: var(--orange);
+  box-shadow: 0 0 0 5px rgba(228, 87, 46, 0.18);
+}
+
+.gomoku-turn-card span:last-child {
+  color: var(--paper);
+  font-size: 1.2rem;
+  font-weight: 800;
+}
+
+.gomoku-status {
+  min-height: 4.5em;
+  margin: 0;
+  padding: 14px 16px;
+  border-left: 3px solid var(--lime);
+  border-radius: 0 14px 14px 0;
+  background: rgba(255, 255, 255, 0.04);
+  color: rgba(247, 241, 227, 0.78);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.gomoku-stats {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.gomoku-stats .score-box {
+  padding: 12px 10px 10px;
+}
+
+.gomoku-stats .score-box strong {
+  font-size: 1.35rem;
+  letter-spacing: -0.02em;
+}
+
+.gomoku-overlay {
+  align-items: center;
+  justify-content: flex-end;
+  padding: 18px;
+  background: rgba(247, 241, 227, 0.3);
+  transition: opacity 0.18s ease;
+}
+
+.gomoku-overlay-card {
+  width: min(360px, 88%);
+  padding: 22px;
+  border: 1px solid rgba(31, 42, 36, 0.14);
+  border-radius: 22px;
+  background: rgba(247, 241, 227, 0.97);
+  box-shadow: var(--shadow);
+  text-align: center;
+}
+
+.gomoku-overlay-card .overlay-title {
+  display: block;
+  font-size: clamp(1.6rem, 3vw, 2.1rem);
+  letter-spacing: 0.04em;
+}
+
+.gomoku-overlay-card .overlay-text {
+  display: block;
+  max-width: none;
+  margin-top: 8px;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.gomoku-overlay-actions {
+  margin-top: 16px;
+}
+
+.gomoku-overlay-actions .button {
+  width: 100%;
+}
+
+.gomoku-notes .section-head {
   margin-bottom: clamp(24px, 3vw, 34px);
 }
 
@@ -3460,13 +3613,16 @@ a:focus-visible {
   }
 
   .go-board-shell,
-  .go-panel {
+  .go-panel,
+  .gomoku-board-shell,
+  .gomoku-panel {
     width: 100%;
     max-width: 560px;
     margin-inline: auto;
   }
 
-  .go-panel {
+  .go-panel,
+  .gomoku-panel {
     display: flex;
     align-items: stretch;
   }
@@ -3636,6 +3792,10 @@ a:focus-visible {
   }
 
   .go-stats .score-box strong {
+    font-size: 1.25rem;
+  }
+
+  .gomoku-stats .score-box strong {
     font-size: 1.25rem;
   }
 
@@ -3835,6 +3995,35 @@ a:focus-visible {
   }
 
   .go-overlay-actions {
+    margin-top: 10px;
+  }
+
+  .gomoku-stats .score-box {
+    padding: 8px 7px 6px;
+  }
+
+  .gomoku-stats .score-box strong {
+    font-size: 1.15rem;
+  }
+
+  .gomoku-overlay {
+    padding: 10px;
+  }
+
+  .gomoku-overlay-card {
+    width: 94%;
+    padding: 16px 13px;
+  }
+
+  .gomoku-overlay-card .overlay-title {
+    font-size: 1.4rem;
+  }
+
+  .gomoku-overlay-card .overlay-text {
+    font-size: 0.82rem;
+  }
+
+  .gomoku-overlay-actions {
     margin-top: 10px;
   }
 
