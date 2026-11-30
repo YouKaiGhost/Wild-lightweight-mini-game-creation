@@ -6,7 +6,7 @@
 
 一个新手用来练习小游戏和经典复刻的公开工坊——不限语言，不限引擎。这里的一切都刻意保持轻量：一屏、一个机制、一口气能玩完。
 
-[全部游戏](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/games.html) · [试玩贪吃蛇](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/) · [试玩乒乓](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/pong.html) · [试玩记忆翻牌](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/memory.html) · [试玩打砖块](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/breakout.html) · [试玩中国象棋](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/xiangqi.html) · [试玩国际象棋](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/chess.html) · [试玩扫雷](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/minesweeper.html) · [试玩 2048](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/2048.html) · [试玩俄罗斯方块](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/tetris.html) · [试玩四子棋](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/connect4.html) · [试玩台球](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/pool.html) · [设计笔记](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/#notes) · [资源说明](assets/README.zh-CN.md)
+[全部游戏](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/games.html) · [试玩贪吃蛇](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/) · [试玩乒乓](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/pong.html) · [试玩记忆翻牌](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/memory.html) · [试玩打砖块](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/breakout.html) · [试玩中国象棋](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/xiangqi.html) · [试玩国际象棋](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/chess.html) · [试玩扫雷](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/minesweeper.html) · [试玩 2048](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/2048.html) · [试玩俄罗斯方块](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/tetris.html) · [试玩四子棋](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/connect4.html) · [试玩台球](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/pool.html) · [设计笔记](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/#notes) · [资源说明](assets/README.zh-CN.md) · [反馈笔记](FEEDBACK.zh-CN.md)
 
 ---
 
@@ -98,6 +98,13 @@ python3 -m http.server 8000 --directory docs
 | 台球 | 可玩 · v0.2 | 六球练习和 15 球 8 球 AI 对战共用一套物理球台 |
 
 游戏会一直留在队列里，直到能玩，而不是直到完美。
+
+## 反馈与修改
+
+试玩反馈和由此产生的改动都记在反馈笔记里。最新一条解释了国际象棋空行为什么会被压成矩形，以及让 64 个格子保持等大的 CSS 修复。
+
+- [Feedback and fixes（英文）](FEEDBACK.md)
+- [反馈与修改（中文）](FEEDBACK.zh-CN.md)
 
 ## 轻量设计规则
 

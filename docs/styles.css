@@ -1539,6 +1539,7 @@ a:focus-visible {
 .chess-board {
   display: grid;
   grid-template-columns: repeat(8, minmax(0, 1fr));
+  grid-template-rows: repeat(8, minmax(0, 1fr));
   width: 100%;
   aspect-ratio: 1;
   background: var(--paper);
@@ -1549,6 +1550,7 @@ a:focus-visible {
   display: grid;
   place-items: center;
   min-width: 0;
+  min-height: 0;
   padding: 0;
   border: 0;
   background: transparent;
