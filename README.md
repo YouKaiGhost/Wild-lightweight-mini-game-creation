@@ -6,7 +6,7 @@
 
 A beginner's public workshop for tiny games and classic recreation attempts — in any language, on any engine. Everything is intentionally small: one screen, one mechanic, one sitting.
 
-[All games](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/games.html) · [Play Snake](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/) · [Play Pong](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/pong.html) · [Play Memory](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/memory.html) · [Play Breakout](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/breakout.html) · [Play Xiangqi](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/xiangqi.html) · [Play Chess](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/chess.html) · [Play Minesweeper](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/minesweeper.html) · [Play 2048](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/2048.html) · [Play Tetris](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/tetris.html) · [Play Connect Four](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/connect4.html) · [Play Pool](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/pool.html) · [Play Go](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/go.html) · [Play Gomoku](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/gomoku.html) · [Play Jump Jump](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/jump.html) · [Play Dino Run](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/dino.html) · [Read the design notes](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/#notes) · [Asset guide](assets/README.md) · [Feedback log](FEEDBACK.md)
+[All games](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/games.html) · [Play Snake](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/) · [Play Pong](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/pong.html) · [Play Memory](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/memory.html) · [Play Breakout](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/breakout.html) · [Play Xiangqi](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/xiangqi.html) · [Play Chess](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/chess.html) · [Play Minesweeper](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/minesweeper.html) · [Play 2048](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/2048.html) · [Play Tetris](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/tetris.html) · [Play Connect Four](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/connect4.html) · [Play Pool](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/pool.html) · [Play Go](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/go.html) · [Play Gomoku](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/gomoku.html) · [Play Jump Jump](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/jump.html) · [Play Dino Run](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/dino.html) · [Play Pac-Man](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/pacman.html) · [Read the design notes](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/#notes) · [Asset guide](assets/README.md) · [Feedback log](FEEDBACK.md)
 
 ---
 
@@ -24,9 +24,9 @@ The rule is not "use this stack." The rule is "finish something small." If a gam
 
 ## Any language, any engine
 
-The workshop is deliberately engine-agnostic. The current Snake, Pong, Memory, Breakout, Xiangqi, Chess, Minesweeper, 2048, Tetris, Connect Four, Pool, Go, Gomoku, Jump Jump, and Dino Run demos are vanilla web because they run anywhere, but that is an example, not a requirement. Godot, Unity, Unreal, Pygame, LÖVE, Raylib, a terminal, or something strange you found on itch.io — if it helps you ship one screen, it belongs here.
+The workshop is deliberately engine-agnostic. The current Snake, Pong, Memory, Breakout, Xiangqi, Chess, Minesweeper, 2048, Tetris, Connect Four, Pool, Go, Gomoku, Jump Jump, Dino Run, and Pac-Man demos are vanilla web because they run anywhere, but that is an example, not a requirement. Godot, Unity, Unreal, Pygame, LÖVE, Raylib, a terminal, or something strange you found on itch.io — if it helps you ship one screen, it belongs here.
 
-- **Current demos:** `docs/` — a bilingual page, a games index, and playable Snake, Pong, Memory, Breakout, Xiangqi, Chess, Minesweeper, 2048, Tetris, Connect Four, Pool, Go, Gomoku, Jump Jump, and Dino Run recreations.
+- **Current demos:** `docs/` — a bilingual page, a games index, and playable Snake, Pong, Memory, Breakout, Xiangqi, Chess, Minesweeper, 2048, Tetris, Connect Four, Pool, Go, Gomoku, Jump Jump, Dino Run, and Pac-Man recreations.
 - **Future prototypes:** one folder per game under [`games/`](games/), with a README that explains the language, engine, run steps, controls, and credits.
 - **Shared resources:** [`assets/`](assets/) — images, audio, fonts, models, references, and license records.
 
@@ -34,7 +34,7 @@ There is no required language, engine, or build system.
 
 ## Play the current demos
 
-The demos are small Snake, Pong, Memory, Breakout, Xiangqi, Chess, Minesweeper, 2048, Tetris, Connect Four, Pool, Go, Gomoku, Jump Jump, and Dino Run recreations with keyboard and touch controls.
+The demos are small Snake, Pong, Memory, Breakout, Xiangqi, Chess, Minesweeper, 2048, Tetris, Connect Four, Pool, Go, Gomoku, Jump Jump, Dino Run, and Pac-Man recreations with keyboard and touch controls.
 
 - **Games index:** <https://youkaighost.github.io/Wild-lightweight-mini-game-creation/games.html>
 - **Live site:** <https://youkaighost.github.io/Wild-lightweight-mini-game-creation/>
@@ -52,6 +52,7 @@ The demos are small Snake, Pong, Memory, Breakout, Xiangqi, Chess, Minesweeper, 
 - **Gomoku:** <https://youkaighost.github.io/Wild-lightweight-mini-game-creation/gomoku.html>
 - **Jump Jump:** <https://youkaighost.github.io/Wild-lightweight-mini-game-creation/jump.html>
 - **Dino Run:** <https://youkaighost.github.io/Wild-lightweight-mini-game-creation/dino.html>
+- **Pac-Man:** <https://youkaighost.github.io/Wild-lightweight-mini-game-creation/pacman.html>
 - **Local:** open `docs/index.html`, `docs/games.html`, or any game page directly, or run a tiny server:
 
 ```bash
@@ -104,6 +105,7 @@ The short version: only commit assets you have the right to use, add every third
 | Gomoku | Playable · v0.1 | One-ply pattern scoring, immediate wins and blocks, and five-in-a-row detection |
 | Jump Jump | Playable · v0.1 | Charge, release, isometric camera movement, and a local best |
 | Dino Run | Playable · v0.1 | Jump, duck, timed spawn gaps, and an endless speed curve |
+| Pac-Man | Playable · v0.1 | Four ghost targets, power-pellet timing, lives, and level progression |
 
 A game stays in the queue until it is playable, not until it is perfect.
 
