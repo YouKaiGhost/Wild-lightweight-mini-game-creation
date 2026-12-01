@@ -2,7 +2,7 @@
 
 One folder per game. Any language, any engine.
 
-The current playable demos are the Snake, Pong, Memory, Breakout, Xiangqi, Chess, Minesweeper, 2048, Tetris, Connect Four, Pool, Go, and Gomoku recreations in [`docs/`](../docs/) because they also serve as the bilingual showcase site. That is an example, not a rule. A future prototype can be a Godot project, a Unity scene, a Pygame script, a LÖVE cartridge, a Raylib executable, a terminal game, or something stranger.
+The current playable demos are the Snake, Pong, Memory, Breakout, Xiangqi, Chess, Minesweeper, 2048, Tetris, Connect Four, Pool, Go, Gomoku, and Jump Jump recreations in [`docs/`](../docs/) because they also serve as the bilingual showcase site. That is an example, not a rule. A future prototype can be a Godot project, a Unity scene, a Pygame script, a LÖVE cartridge, a Raylib executable, a terminal game, or something stranger.
 
 ## Suggested layout
 
