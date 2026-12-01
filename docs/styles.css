@@ -1271,6 +1271,7 @@ a:focus-visible {
 .game-card-cutrope { border-top-color: #e8a33d; }
 .game-card-mastermind { border-top-color: #9b5de5; }
 .game-card-asteroids { border-top-color: #ff9dce; }
+.game-card-qbert { border-top-color: #f3c24f; }
 
 .games-grid > .game-card:last-child:nth-child(3n + 1) {
   grid-column: 2;
@@ -5703,6 +5704,203 @@ a:focus-visible {
   margin-bottom: clamp(24px, 3vw, 34px);
 }
 
+/* Q*bert */
+
+.qbert-play {
+  padding-top: clamp(44px, 6vw, 64px);
+}
+
+.qbert-layout {
+  grid-template-columns: minmax(0, 560px) minmax(280px, 340px);
+  align-items: start;
+  justify-content: center;
+}
+
+.qbert-board-shell {
+  width: 100%;
+  max-width: 560px;
+}
+
+.qbert-board-wrap {
+  position: relative;
+  overflow: hidden;
+  border-radius: 22px;
+  background: #0b0a22;
+  box-shadow: inset 0 0 0 1px rgba(195, 155, 255, 0.16), 0 18px 40px rgba(7, 5, 24, 0.24);
+}
+
+.qbert-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  background: #0b0a22;
+  cursor: pointer;
+  touch-action: none;
+}
+
+.qbert-canvas:focus-visible {
+  outline: 3px solid var(--orange);
+  outline-offset: -3px;
+}
+
+.qbert-panel {
+  justify-content: center;
+}
+
+.qbert-status-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.qbert-status-dot {
+  width: 14px;
+  height: 14px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: var(--yellow);
+  box-shadow: 0 0 0 5px rgba(246, 211, 101, 0.16);
+}
+
+.qbert-status-dot.playing {
+  background: var(--lime);
+  box-shadow: 0 0 0 5px rgba(199, 243, 107, 0.14);
+}
+
+.qbert-status-dot.roundclear,
+.qbert-status-dot.paused {
+  background: #65e5ef;
+  box-shadow: 0 0 0 5px rgba(101, 229, 239, 0.16);
+}
+
+.qbert-status-dot.won {
+  background: #f3c24f;
+  box-shadow: 0 0 0 5px rgba(243, 194, 79, 0.18);
+}
+
+.qbert-status-dot.over {
+  background: var(--orange);
+  box-shadow: 0 0 0 5px rgba(228, 87, 46, 0.18);
+}
+
+.qbert-status-card span:last-child {
+  color: var(--paper);
+  font-size: 1.03rem;
+  font-weight: 800;
+  line-height: 1.35;
+}
+
+.qbert-best {
+  margin: -8px 0 0;
+  color: rgba(247, 241, 227, 0.52);
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.qbert-stats {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.qbert-stats .score-box {
+  padding: 12px 10px 10px;
+}
+
+.qbert-stats .score-box strong {
+  font-size: 1.22rem;
+  letter-spacing: -0.02em;
+}
+
+.qbert-dpad {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  width: min(210px, 100%);
+  margin-inline: auto;
+}
+
+.qbert-hop {
+  display: grid;
+  place-items: center;
+  min-height: 58px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--paper);
+  font: inherit;
+  font-size: 1.35rem;
+  font-weight: 800;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background 0.12s ease, transform 0.12s ease;
+}
+
+.qbert-hop:hover,
+.qbert-hop:active {
+  background: rgba(243, 194, 79, 0.2);
+  transform: translateY(-1px);
+}
+
+.qbert-hop:focus-visible {
+  outline: 3px solid var(--orange);
+  outline-offset: 2px;
+}
+
+.qbert-panel .button:disabled {
+  opacity: 0.42;
+  cursor: default;
+}
+
+.qbert-overlay {
+  z-index: 10;
+  align-items: center;
+  justify-content: center;
+  background: rgba(9, 8, 30, 0.74);
+  transition: opacity 0.18s ease;
+}
+
+.qbert-overlay-card {
+  width: min(340px, 88%);
+  padding: 22px;
+  border: 1px solid rgba(31, 42, 36, 0.14);
+  border-radius: 22px;
+  background: rgba(247, 241, 227, 0.98);
+  box-shadow: var(--shadow);
+  text-align: center;
+}
+
+.qbert-overlay-card .overlay-title {
+  display: block;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  letter-spacing: 0.03em;
+}
+
+.qbert-overlay-card .overlay-text {
+  display: block;
+  max-width: none;
+  margin-top: 8px;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.qbert-overlay-actions {
+  margin-top: 16px;
+}
+
+.qbert-overlay-actions .button {
+  width: 100%;
+}
+
+.qbert-notes .section-head {
+  margin-bottom: clamp(24px, 3vw, 34px);
+}
+
 @media (max-width: 980px) {
   .site-nav {
     gap: 18px;
@@ -5986,6 +6184,20 @@ a:focus-visible {
     margin-inline: auto;
   }
 
+  .qbert-board-shell {
+    width: 100%;
+    max-width: 560px;
+    margin-inline: auto;
+  }
+
+  .qbert-panel {
+    display: flex;
+    align-items: stretch;
+    width: 100%;
+    max-width: 480px;
+    margin-inline: auto;
+  }
+
   .pacman-future-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -6199,6 +6411,10 @@ a:focus-visible {
   }
 
   .asteroids-stats .score-box strong {
+    font-size: 1.25rem;
+  }
+
+  .qbert-stats .score-box strong {
     font-size: 1.25rem;
   }
 
@@ -6713,6 +6929,50 @@ a:focus-visible {
   }
 
   .asteroids-overlay-actions {
+    margin-top: 10px;
+  }
+
+  .qbert-best {
+    margin-top: -6px;
+  }
+
+  .qbert-stats .score-box {
+    padding: 8px 7px 6px;
+  }
+
+  .qbert-stats .score-box strong {
+    font-size: 1.15rem;
+  }
+
+  .qbert-dpad {
+    width: 180px;
+    gap: 6px;
+  }
+
+  .qbert-hop {
+    min-height: 48px;
+    border-radius: 13px;
+    font-size: 1.2rem;
+  }
+
+  .qbert-overlay {
+    padding: 10px;
+  }
+
+  .qbert-overlay-card {
+    width: 94%;
+    padding: 16px 13px;
+  }
+
+  .qbert-overlay-card .overlay-title {
+    font-size: 1.35rem;
+  }
+
+  .qbert-overlay-card .overlay-text {
+    font-size: 0.82rem;
+  }
+
+  .qbert-overlay-actions {
     margin-top: 10px;
   }
 
