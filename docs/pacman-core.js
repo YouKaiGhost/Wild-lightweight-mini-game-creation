@@ -10,7 +10,10 @@
     { row: 9, col: 9, type: 'red' },
     { row: 9, col: 11, type: 'pink' },
     { row: 11, col: 9, type: 'cyan' },
-    { row: 11, col: 11, type: 'orange' }
+    { row: 11, col: 11, type: 'orange' },
+    { row: 9, col: 7, type: 'green' },
+    { row: 9, col: 13, type: 'purple' },
+    { row: 11, col: 7, type: 'silver' }
   ];
   const DIRS = {
     up: { r: -1, c: 0 },
@@ -44,7 +47,10 @@
     red: '#ff5b5b',
     pink: '#ff9dce',
     cyan: '#65e5ef',
-    orange: '#ffb45c'
+    orange: '#ffb45c',
+    green: '#7ef29a',
+    purple: '#c48cff',
+    silver: '#d9e6f2'
   };
 
   function createEntity(row, col, dir) {
@@ -53,6 +59,8 @@
       col,
       dir: dir ? { ...dir } : null,
       desiredDir: dir ? { ...dir } : null,
+      stepDir: null,
+      stepPending: false,
       progress: 0,
       moving: false
     };
@@ -94,7 +102,7 @@
   function resetPositions(state) {
     state.player = createEntity(PLAYER_START.row, PLAYER_START.col, DIRS.left);
     state.player.desiredDir = { ...DIRS.left };
-    state.ghosts = GHOST_STARTS.map((start) => ({
+    state.ghosts = GHOST_STARTS.slice(0, state.ghostCount).map((start) => ({
       ...createEntity(start.row, start.col, null),
       type: start.type,
       startRow: start.row,
@@ -106,7 +114,13 @@
     state.ghostChain = 0;
   }
 
-  function create() {
+  function create(options) {
+    const settings = options || {};
+    const ghostCount = Math.max(
+      0,
+      Math.min(GHOST_STARTS.length, Number.isInteger(settings.ghostCount) ? settings.ghostCount : 4)
+    );
+    const controlMode = settings.controlMode === 'step' ? 'step' : 'continuous';
     const grid = makeGrid();
     if (grid[PLAYER_START.row][PLAYER_START.col] === '.'
       || grid[PLAYER_START.row][PLAYER_START.col] === 'o') {
@@ -118,6 +132,8 @@
       level: 1,
       score: 0,
       lives: 3,
+      ghostCount,
+      controlMode,
       grid,
       pelletCount: countPellets(grid),
       player: null,
@@ -153,8 +169,20 @@
       return;
     }
     const dir = DIRS[name];
-    if (dir) {
-      state.player.desiredDir = { ...dir };
+    if (!dir) {
+      return;
+    }
+    state.player.desiredDir = { ...dir };
+    if (state.controlMode === 'step') {
+      state.player.stepDir = { ...dir };
+      state.player.stepPending = true;
+    }
+  }
+
+  function setControlMode(state, mode) {
+    state.controlMode = mode === 'step' ? 'step' : 'continuous';
+    if (state.controlMode !== 'step') {
+      state.player.stepPending = false;
     }
   }
 
@@ -206,6 +234,12 @@
       target = { row: player.row + pd.r * 3, col: player.col + pd.c * 3 };
     } else if (ghost.type === 'cyan') {
       target = { row: player.row + pd.r * 2 + 2, col: player.col + pd.c * 2 - 2 };
+    } else if (ghost.type === 'green') {
+      target = { row: player.row + pd.c * 3, col: player.col - pd.r * 3 };
+    } else if (ghost.type === 'purple') {
+      target = { row: player.row - pd.r * 3, col: player.col - pd.c * 3 };
+    } else if (ghost.type === 'silver') {
+      target = { row: player.row + pd.r * 5, col: player.col + pd.c * 5 };
     } else {
       const distance = Math.abs(ghost.row - player.row) + Math.abs(ghost.col - player.col);
       target = distance > 8 ? { row: player.row, col: player.col } : { row: ROWS - 2, col: 1 };
@@ -255,10 +289,24 @@
     let remaining = speed * dt;
     let guard = 0;
 
+    const stepMode = state.controlMode === 'step';
     while (remaining > 0 && guard < 24) {
       guard += 1;
       if (player.progress === 0) {
-        if (!choosePlayerDir(state)) {
+        if (stepMode) {
+          if (!player.stepPending) {
+            player.moving = false;
+            break;
+          }
+          const dir = player.stepDir || player.desiredDir;
+          player.stepPending = false;
+          if (!dir || !canMove(state, player, dir)) {
+            player.moving = false;
+            break;
+          }
+          player.dir = { ...dir };
+          player.moving = true;
+        } else if (!choosePlayerDir(state)) {
           break;
         }
       }
@@ -271,6 +319,10 @@
         player.progress = 0;
         consumePellet(state, player.row, player.col);
         if (state.phase !== 'running') {
+          break;
+        }
+        if (stepMode) {
+          player.moving = false;
           break;
         }
       }
@@ -442,6 +494,7 @@
     create,
     start,
     setDirection,
+    setControlMode,
     update,
     isWall,
     entityPosition
