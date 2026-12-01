@@ -28,6 +28,7 @@ The workshop is deliberately engine-agnostic. The current Snake, Pong, Memory, B
 
 - **Current demos:** `docs/` — a bilingual page, a games index, and playable Snake, Pong, Memory, Breakout, Xiangqi, Chess, Minesweeper, 2048, Tetris, Connect Four, Pool, Go, Gomoku, Jump Jump, Dino Run, Pac-Man, Space Invaders, Sokoban, Sudoku, and Cut the Rope recreations.
 - **Future prototypes:** one folder per game under [`games/`](games/), with a README that explains the language, engine, run steps, controls, and credits.
+- **Classic shortlist:** [`CLASSIC-GAMES.md`](CLASSIC-GAMES.md) — 46 old, small games to mine for the next one-screen prototype.
 - **Shared resources:** [`assets/`](assets/) — images, audio, fonts, models, references, and license records.
 
 There is no required language, engine, or build system.
