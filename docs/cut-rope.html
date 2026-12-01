@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en" data-title-key="meta.cutropeTitle" data-description-key="meta.cutropeDescription">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#2f6b4f">
+  <meta name="description" content="A tiny Cut the Rope experiment: cut the ropes, collect stars, and feed the candy to the monster across three trial levels.">
+  <title>Cut the Rope, but tiny — Wild Lightweight Mini-Game Creation</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
+
+  <header class="site-header">
+    <div class="header-inner wrap">
+      <a class="brand" href="index.html" aria-label="Wild Lightweight Mini-Game Creation">
+        <span class="brand-mark" aria-hidden="true">W</span>
+        <span class="brand-name">wild<br><span>mini</span></span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <a href="games.html" class="is-active" data-i18n="nav.games">Games</a>
+        <a href="index.html#log" data-i18n="nav.log">Recreation log</a>
+        <a href="index.html#notes" data-i18n="nav.notes">Design notes</a>
+        <a href="index.html#assets" data-i18n="nav.assets">Assets</a>
+        <a href="index.html#maker" data-i18n="nav.about">About</a>
+      </nav>
+
+      <button id="lang-toggle" class="lang-toggle" type="button" aria-label="Switch to Chinese">
+        <span aria-hidden="true">中文</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="section play-section cutrope-play" id="play">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker" data-i18n="cutrope.kicker">Recreation 20</p>
+          <h1 data-i18n="cutrope.title">Cut the Rope, but tiny</h1>
+          <p class="section-lede" data-i18n="cutrope.lead">Cut the ropes, collect stars, and feed the candy to the monster.</p>
+        </div>
+
+        <div class="game-layout cutrope-layout">
+          <div class="game-board cutrope-board-shell">
+            <div class="cutrope-board-wrap">
+              <canvas id="cutrope-canvas" class="cutrope-canvas" width="720" height="720" tabindex="0" role="application" aria-label="Cut the Rope board. Swipe across a rope, or use the arrow keys and Space." data-i18n-aria-label="cutrope.boardLabel"></canvas>
+              <div id="cutrope-overlay" class="game-overlay cutrope-overlay is-hidden" role="dialog" aria-labelledby="cutrope-overlay-title" aria-hidden="true">
+                <div class="cutrope-overlay-card">
+                  <span class="overlay-title" id="cutrope-overlay-title"></span>
+                  <span class="overlay-text" id="cutrope-overlay-text"></span>
+                  <div class="cutrope-overlay-actions">
+                    <button id="cutrope-overlay-next" class="button button-primary" type="button" data-i18n="cutrope.nextLevel">Next level</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <p class="game-caption" data-i18n="cutrope.caption">Swipe across a rope to cut · Arrow keys move the cutter · Space cuts · R reset · [ ] level.</p>
+          </div>
+
+          <aside class="game-panel cutrope-panel">
+            <div class="cutrope-status-card">
+              <span class="cutrope-status-dot" id="cutrope-status-dot" aria-hidden="true"></span>
+              <span id="cutrope-status-text" aria-live="polite">Swipe across a rope to cut it.</span>
+            </div>
+
+            <div class="cutrope-level-bar">
+              <button id="cutrope-prev" class="cutrope-level-btn" type="button" aria-label="Previous level" data-i18n-aria-label="cutrope.previousLevel">←</button>
+              <span id="cutrope-level">Level 1 / 3</span>
+              <button id="cutrope-level-next" class="cutrope-level-btn" type="button" aria-label="Next level" data-i18n-aria-label="cutrope.nextLevel">→</button>
+            </div>
+
+            <div class="score-row cutrope-stats">
+              <div class="score-box">
+                <span data-i18n="cutrope.stars">Stars</span>
+                <strong id="cutrope-stars">0 / 3</strong>
+              </div>
+              <div class="score-box">
+                <span data-i18n="cutrope.cuts">Cuts</span>
+                <strong id="cutrope-cuts">0</strong>
+              </div>
+              <div class="score-box">
+                <span data-i18n="cutrope.ropes">Ropes</span>
+                <strong id="cutrope-ropes">1</strong>
+              </div>
+            </div>
+
+            <div class="game-actions">
+              <button id="cutrope-reset" class="button button-primary" type="button" data-i18n="cutrope.reset">Reset level</button>
+            </div>
+
+            <p class="game-hint" data-i18n="cutrope.controls">Swipe across a rope to cut it. Arrow keys move the cutter; Space cuts · R reset · [ / ] switch level.</p>
+            <p class="game-hint" data-i18n="cutrope.touch">Touch: swipe across a rope.</p>
+            <p class="game-note" data-i18n="cutrope.note">Stars are optional. Feed the candy to the monster to clear the level.</p>
+            <p class="game-next"><a class="text-link" href="sudoku.html" data-i18n="cutrope.nextSudoku">Also try Sudoku →</a></p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap cutrope-notes" id="notes">
+      <div class="section-head">
+        <p class="kicker" data-i18n="cutrope.notesKicker">Prototype notes</p>
+        <h2 data-i18n="cutrope.notesTitle">What this one is teaching me</h2>
+        <p class="section-lede" data-i18n="cutrope.notesLead">Two lessons from a candy on a string.</p>
+      </div>
+
+      <div class="note-grid">
+        <article class="note-card">
+          <span class="note-index">01</span>
+          <h3 data-i18n="cutrope.note1Title">A rope is a distance constraint</h3>
+          <p data-i18n="cutrope.note1Text">The candy is one moving point. Each active rope pulls the point back onto a circle around its anchor; cutting the rope removes that constraint. Multiple ropes are just multiple circles solved in small steps.</p>
+        </article>
+        <article class="note-card">
+          <span class="note-index">02</span>
+          <h3 data-i18n="cutrope.note2Title">A swipe is a line intersection</h3>
+          <p data-i18n="cutrope.note2Text">The pointer path is a segment, and each rope is another segment from its anchor to the candy. If the two segments cross, that rope is cut. The keyboard cutter asks a simpler question: is this point close enough to the rope?</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p data-i18n="footer.note">This site is built with plain HTML, CSS, and JavaScript. No trackers, no build step. The games can use anything.</p>
+      <p><a href="https://github.com/YouKaiGhost/Wild-lightweight-mini-game-creation" data-i18n="footer.repo">Source on GitHub</a> · <a href="games.html" data-i18n="footer.games">All games</a> · <a id="footer-assets-link" href="https://github.com/YouKaiGhost/Wild-lightweight-mini-game-creation/blob/main/assets/README.md" data-i18n="footer.assets">Assets guide</a> · <span data-i18n="footer.license">MIT licensed. Take what is useful.</span></p>
+    </div>
+  </footer>
+
+  <noscript>
+    <p class="noscript">This demo needs JavaScript for the game and the language toggle. / 本 demo 需要 JavaScript 才能运行游戏和切换语言。</p>
+  </noscript>
+
+  <script src="i18n.js"></script>
+  <script src="cut-rope-core.js"></script>
+  <script src="cut-rope.js"></script>
+</body>
+</html>
