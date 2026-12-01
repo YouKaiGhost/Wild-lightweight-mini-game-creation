@@ -20,9 +20,16 @@
   const bestEl = document.getElementById('pacman-best');
   const livesEl = document.getElementById('pacman-lives');
   const newGameButton = document.getElementById('pacman-new');
+  const pauseButton = document.getElementById('pacman-pause');
+  const modeRunButton = document.getElementById('pacman-mode-run');
+  const modeStepButton = document.getElementById('pacman-mode-step');
+  const ghostMinusButton = document.getElementById('pacman-ghost-minus');
+  const ghostPlusButton = document.getElementById('pacman-ghost-plus');
+  const ghostCountEl = document.getElementById('pacman-ghost-count');
   const dpadButtons = Array.from(document.querySelectorAll('.pacman-dpad [data-dir]'));
 
   const STORAGE_KEY = 'wlmg-pacman-best';
+  const SETTINGS_KEY = 'wlmg-pacman-settings';
   const W = Core.W;
   const H = Core.H;
   const CELL = Core.CELL;
@@ -32,12 +39,15 @@
   const mazeCtx = mazeLayer.getContext('2d');
 
   const state = {
-    core: Core.create(),
+    core: null,
+    settings: loadSettings(),
     best: loadBest(),
     newBest: false,
     overlayShown: false,
+    paused: false,
     swipe: null
   };
+  state.core = Core.create(state.settings);
 
   function t(key) {
     return window.I18N ? window.I18N.t(key) : key;
@@ -64,6 +74,72 @@
     } catch (error) {
       // The game still runs if storage is unavailable.
     }
+  }
+
+  function loadSettings() {
+    const defaults = { ghostCount: 4, controlMode: 'continuous' };
+    try {
+      const raw = localStorage.getItem(SETTINGS_KEY);
+      const parsed = raw ? JSON.parse(raw) : null;
+      if (!parsed) {
+        return defaults;
+      }
+      const count = Number(parsed.ghostCount);
+      return {
+        ghostCount: Number.isInteger(count) ? Math.max(0, Math.min(Core.GHOST_STARTS.length, count)) : 4,
+        controlMode: parsed.controlMode === 'step' ? 'step' : 'continuous'
+      };
+    } catch (error) {
+      return defaults;
+    }
+  }
+
+  function saveSettings() {
+    try {
+      localStorage.setItem(SETTINGS_KEY, JSON.stringify(state.settings));
+    } catch (error) {
+      // The game still runs if storage is unavailable.
+    }
+  }
+
+  function renderSettings() {
+    const count = state.settings.ghostCount;
+    ghostCountEl.textContent = String(count);
+    ghostMinusButton.disabled = count <= 0;
+    ghostPlusButton.disabled = count >= Core.GHOST_STARTS.length;
+    [modeRunButton, modeStepButton].forEach((button) => {
+      const active = button.dataset.mode === state.settings.controlMode;
+      button.classList.toggle('is-active', active);
+      button.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+  }
+
+  function setControlMode(mode) {
+    state.settings.controlMode = mode === 'step' ? 'step' : 'continuous';
+    saveSettings();
+    Core.setControlMode(state.core, state.settings.controlMode);
+    renderSettings();
+    updateHUD();
+  }
+
+  function changeGhosts(delta) {
+    const next = Math.max(0, Math.min(Core.GHOST_STARTS.length, state.settings.ghostCount + delta));
+    if (next === state.settings.ghostCount) {
+      return;
+    }
+    state.settings.ghostCount = next;
+    saveSettings();
+    newGame();
+  }
+
+  function togglePause() {
+    if (state.core.phase !== 'running' && !state.paused) {
+      return;
+    }
+    state.paused = !state.paused;
+    state.swipe = null;
+    updateHUD();
+    draw();
   }
 
   function isWallCell(row, col) {
@@ -285,7 +361,9 @@
 
   function drawBanner() {
     let text = '';
-    if (state.core.phase === 'respawning') {
+    if (state.paused) {
+      text = t('pacman.paused');
+    } else if (state.core.phase === 'respawning') {
       text = t('pacman.respawning');
     } else if (state.core.phase === 'levelclear') {
       text = t('pacman.levelclear');
@@ -335,6 +413,9 @@
   }
 
   function statusMessage() {
+    if (state.paused) {
+      return t('pacman.paused');
+    }
     if (state.core.phase === 'over') {
       return t('pacman.gameOverStatus');
     }
@@ -359,11 +440,16 @@
     scoreEl.textContent = String(score);
     bestEl.textContent = shownBest > 0 ? String(shownBest) : '—';
     livesEl.textContent = String(state.core.lives);
-    statusDot.className = `pacman-status-dot ${state.core.phase}`;
+    statusDot.className = `pacman-status-dot ${state.paused ? 'paused' : state.core.phase}`;
     statusText.textContent = statusMessage();
+    pauseButton.textContent = state.paused ? t('pacman.resume') : t('pacman.pause');
+    pauseButton.setAttribute('aria-pressed', state.paused ? 'true' : 'false');
+    pauseButton.disabled = !(state.core.phase === 'running' || state.paused);
     canvas.setAttribute(
       'aria-busy',
-      state.core.phase === 'respawning' || state.core.phase === 'levelclear' ? 'true' : 'false'
+      state.paused || state.core.phase === 'respawning' || state.core.phase === 'levelclear'
+        ? 'true'
+        : 'false'
     );
   }
 
@@ -393,10 +479,9 @@
     if (state.core.phase !== 'over' || state.overlayShown) {
       return;
     }
-    state.newBest = state.core.score > 0
-      && (state.best === null || state.core.score > state.best);
-    if (state.newBest) {
+    if (state.core.score > (state.best === null ? 0 : state.best)) {
       state.best = state.core.score;
+      state.newBest = true;
       saveBest();
     }
     state.overlayShown = false;
@@ -405,9 +490,11 @@
   }
 
   function newGame() {
-    state.core = Core.create();
+    state.core = Core.create(state.settings);
     state.newBest = false;
     state.overlayShown = false;
+    state.paused = false;
+    renderSettings();
     updateHUD();
     renderOverlay();
     draw();
@@ -415,7 +502,7 @@
   }
 
   function setDirection(name) {
-    if (state.core.phase === 'over') {
+    if (state.core.phase === 'over' || state.paused) {
       return;
     }
     Core.setDirection(state.core, name);
@@ -423,7 +510,16 @@
   }
 
   function update(dt) {
+    if (state.paused) {
+      updateHUD();
+      return;
+    }
     const result = Core.update(state.core, dt);
+    if (state.core.score > (state.best === null ? 0 : state.best)) {
+      state.best = state.core.score;
+      state.newBest = true;
+      saveBest();
+    }
     if (result.gameOver || (state.core.phase === 'over' && !state.overlayShown)) {
       endGame();
     }
@@ -458,7 +554,9 @@
     };
     if (map[key]) {
       event.preventDefault();
-      setDirection(map[key]);
+      if (!event.repeat) {
+        setDirection(map[key]);
+      }
       return;
     }
     if (event.code === 'Space' || key === 'enter') {
@@ -469,6 +567,11 @@
       if (state.core.phase === 'ready') {
         setDirection('left');
       }
+      return;
+    }
+    if (key === 'p' && !event.repeat) {
+      event.preventDefault();
+      togglePause();
       return;
     }
     if (key === 'r' && !event.repeat) {
@@ -483,8 +586,10 @@
       event.preventDefault();
       setDirection(direction);
     });
-    button.addEventListener('click', () => {
-      setDirection(direction);
+    button.addEventListener('click', (event) => {
+      if (event.detail === 0) {
+        setDirection(direction);
+      }
     });
   });
 
@@ -531,12 +636,25 @@
     draw();
   });
 
-  window.addEventListener('resize', setupCanvas);
+  modeRunButton.addEventListener('click', () => setControlMode('continuous'));
+  modeStepButton.addEventListener('click', () => setControlMode('step'));
+  ghostMinusButton.addEventListener('click', () => changeGhosts(-1));
+  ghostPlusButton.addEventListener('click', () => changeGhosts(1));
+  pauseButton.addEventListener('click', togglePause);
   newGameButton.addEventListener('click', newGame);
   overlayNew.addEventListener('click', newGame);
 
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden && state.core.phase === 'running' && !state.paused) {
+      state.paused = true;
+      updateHUD();
+      draw();
+    }
+  });
+
   paintMaze();
   setupCanvas();
+  renderSettings();
   updateHUD();
   renderOverlay();
   window.requestAnimationFrame(frame);

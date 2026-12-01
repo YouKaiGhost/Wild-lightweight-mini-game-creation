@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#2f6b4f">
-  <meta name="description" content="A small Pac-Man maze with four ghosts, pellets, power pellets, three lives, and a local best score.">
+  <meta name="description" content="A small Pac-Man maze with pellets, power pellets, up to seven ghosts, three lives, and a local best score.">
   <title>Pac-Man, but small — Wild Lightweight Mini-Game Creation</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
@@ -39,7 +39,7 @@
         <div class="section-head">
           <p class="kicker" data-i18n="pacman.kicker">Recreation 16</p>
           <h1 data-i18n="pacman.title">Pac-Man, but small</h1>
-          <p class="section-lede" data-i18n="pacman.lead">Clear the maze, dodge four ghosts, and save a power pellet for a crowded corner.</p>
+          <p class="section-lede" data-i18n="pacman.lead">Clear the maze, dodge the ghosts, and save a power pellet for a crowded corner.</p>
         </div>
 
         <div class="game-layout pacman-layout">
@@ -80,6 +80,25 @@
               </div>
             </div>
 
+            <div class="pacman-settings">
+              <div class="pacman-setting">
+                <span class="pacman-setting-label" data-i18n="pacman.controlLabel">Control</span>
+                <div class="pacman-segment" role="group" aria-label="Control mode" data-i18n-aria-label="pacman.controlLabel">
+                  <button id="pacman-mode-run" class="pacman-segment-btn is-active" type="button" data-mode="continuous" aria-pressed="true" data-i18n="pacman.modeRun">To wall</button>
+                  <button id="pacman-mode-step" class="pacman-segment-btn" type="button" data-mode="step" aria-pressed="false" data-i18n="pacman.modeStep">One tile</button>
+                </div>
+              </div>
+              <div class="pacman-setting">
+                <span class="pacman-setting-label" data-i18n="pacman.ghostLabel">Ghosts</span>
+                <div class="pacman-stepper">
+                  <button id="pacman-ghost-minus" class="pacman-step-btn" type="button" aria-label="Fewer ghosts" data-i18n-aria-label="pacman.fewerGhosts">−</button>
+                  <strong id="pacman-ghost-count">4</strong>
+                  <button id="pacman-ghost-plus" class="pacman-step-btn" type="button" aria-label="More ghosts" data-i18n-aria-label="pacman.moreGhosts">+</button>
+                </div>
+              </div>
+            </div>
+            <p class="pacman-settings-hint" data-i18n="pacman.ghostHint">Changing the ghost count starts a new game.</p>
+
             <div class="dpad pacman-dpad" role="group" aria-label="Movement controls" data-i18n-aria-label="pacman.padLabel">
               <button class="dpad-btn dpad-up" type="button" data-dir="up" aria-label="Up" data-i18n-aria-label="game.up">↑</button>
               <button class="dpad-btn dpad-left" type="button" data-dir="left" aria-label="Left" data-i18n-aria-label="game.left">←</button>
@@ -88,10 +107,12 @@
             </div>
 
             <div class="game-actions">
+              <button id="pacman-pause" class="button button-ghost" type="button" data-i18n="pacman.pause">Pause</button>
               <button id="pacman-new" class="button button-primary" type="button" data-i18n="pacman.newGame">New game</button>
             </div>
 
-            <p class="game-hint" data-i18n="pacman.controls">Arrow keys / WASD: move · R: new game.</p>
+            <p class="game-hint" data-i18n="pacman.controls">Arrow keys / WASD: move · P: pause · R: new game.</p>
+            <p class="game-hint" data-i18n="pacman.modeHint">To wall keeps moving until a wall; One tile moves one tile per press.</p>
             <p class="game-hint" data-i18n="pacman.touch">Touch: use the pad below, or swipe on the board.</p>
             <p class="game-note" data-i18n="pacman.note">The best score is stored only in your browser.</p>
             <p class="game-next"><a class="text-link" href="dino.html" data-i18n="pacman.nextDino">Also try Dino Run →</a></p>
@@ -104,19 +125,45 @@
       <div class="section-head">
         <p class="kicker" data-i18n="pacman.notesKicker">Prototype notes</p>
         <h2 data-i18n="pacman.notesTitle">What this one is teaching me</h2>
-        <p class="section-lede" data-i18n="pacman.notesLead">Two lessons from four ghosts and one maze.</p>
+        <p class="section-lede" data-i18n="pacman.notesLead">Two lessons from ghosts and one maze.</p>
       </div>
 
       <div class="note-grid">
         <article class="note-card">
           <span class="note-index">01</span>
-          <h3 data-i18n="pacman.note1Title">Four ghosts, four targets</h3>
+          <h3 data-i18n="pacman.note1Title">Ghosts with different targets</h3>
           <p data-i18n="pacman.note1Text">Each ghost chases a different point: the player, a spot ahead, a flank, or a corner when it is far away. The variety makes a small maze feel less predictable.</p>
         </article>
         <article class="note-card">
           <span class="note-index">02</span>
           <h3 data-i18n="pacman.note2Title">Power is a timer, not a button</h3>
           <p data-i18n="pacman.note2Text">A power pellet turns all four ghosts blue for seven seconds. Eat them for 200, 400, 800, then 1600 points before the timer runs out.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section wrap pacman-future" id="future">
+      <div class="section-head">
+        <p class="kicker" data-i18n="pacman.futureKicker">On the bench</p>
+        <h2 data-i18n="pacman.futureTitle">Design ideas for the next version</h2>
+        <p class="section-lede" data-i18n="pacman.futureLead">Already in v0.1: two control modes, pause, and a 0–7 ghost count. Below are directions worth exploring next — not promises.</p>
+      </div>
+
+      <div class="note-grid pacman-future-grid">
+        <article class="note-card">
+          <span class="note-index">01</span>
+          <h3 data-i18n="pacman.future1Title">Random maze survival</h3>
+          <p data-i18n="pacman.future1Text">Generate maze variants from a seed, keep the pellet clock, and turn one clear into a survival run. A daily seed and a few visual themes could make the same rules feel different without changing the score.</p>
+        </article>
+        <article class="note-card">
+          <span class="note-index">02</span>
+          <h3 data-i18n="pacman.future2Title">Personal ghosts</h3>
+          <p data-i18n="pacman.future2Text">Each ghost could expose a name, colour, speed, and target rule. The current four targets become presets, while the 0–7 ghost count stays a free knob for difficulty and experiments.</p>
+        </article>
+        <article class="note-card">
+          <span class="note-index">03</span>
+          <h3 data-i18n="pacman.future3Title">A ghost design tool</h3>
+          <p data-i18n="pacman.future3Text">A small editor could let you pick a target (player, ahead, flank, corner), speed, colour, and a patrol or pulse rule, then test the ghost in a sandbox. Export/import as JSON would keep the experiments shareable.</p>
         </article>
       </div>
     </section>
