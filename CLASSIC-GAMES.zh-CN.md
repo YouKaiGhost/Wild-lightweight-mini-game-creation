@@ -8,7 +8,7 @@
 - **工期标记：** `XS` = 一个下午；`S` = 一两天；`M` = 三到五天；`L` = 先别碰。
 - **年份：** 发行年或最早可考年份的近似值，只用来标记年代，不是发行数据库。
 - **这份清单之前已经做过：** 贪吃蛇、乒乓、记忆翻牌、打砖块、中国象棋、国际象棋、扫雷、2048、俄罗斯方块、四子棋、台球、围棋、五子棋、跳一跳、小恐龙、吃豆人、太空侵略者、推箱子、数独、割绳子。
-- **从这份清单里做出来的：** [珠玑妙算](docs/mastermind.html)、[小行星](docs/asteroids.html)、[Q*bert](docs/qbert.html)、[管道梦](docs/pipe-dream.html)、[柠檬水摊](docs/lemonade.html)。下面表格里对应的行标了**已做**；快速推荐只列还没做的。
+- **从这份清单里做出来的：** [珠玑妙算](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/mastermind.html)、[小行星](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/asteroids.html)、[Q*bert](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/qbert.html)、[管道梦](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/pipe-dream.html)、[柠檬水摊](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/lemonade.html)。下面表格里对应的行标了**已做**；快速推荐只列还没做的。
 
 ## 快速推荐：最值得先做的十个
 
