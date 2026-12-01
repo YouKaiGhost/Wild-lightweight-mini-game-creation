@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en" data-title-key="meta.invadersTitle" data-description-key="meta.invadersDescription">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#2f6b4f">
+  <meta name="description" content="A tiny Space Invaders grid: move, shoot, dodge falling shots, and clear each wave before it reaches you.">
+  <title>Space Invaders, but small — Wild Lightweight Mini-Game Creation</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
+
+  <header class="site-header">
+    <div class="header-inner wrap">
+      <a class="brand" href="index.html" aria-label="Wild Lightweight Mini-Game Creation">
+        <span class="brand-mark" aria-hidden="true">W</span>
+        <span class="brand-name">wild<br><span>mini</span></span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <a href="games.html" class="is-active" data-i18n="nav.games">Games</a>
+        <a href="index.html#log" data-i18n="nav.log">Recreation log</a>
+        <a href="index.html#notes" data-i18n="nav.notes">Design notes</a>
+        <a href="index.html#assets" data-i18n="nav.assets">Assets</a>
+        <a href="index.html#maker" data-i18n="nav.about">About</a>
+      </nav>
+
+      <button id="lang-toggle" class="lang-toggle" type="button" aria-label="Switch to Chinese">
+        <span aria-hidden="true">中文</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="section play-section invaders-play" id="play">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker" data-i18n="invaders.kicker">Recreation 17</p>
+          <h1 data-i18n="invaders.title">Space Invaders, but small</h1>
+          <p class="section-lede" data-i18n="invaders.lead">Move, shoot, and clear the grid before it reaches you.</p>
+        </div>
+
+        <div class="game-layout invaders-layout">
+          <div class="game-board invaders-board-shell">
+            <div class="invaders-board-wrap">
+              <canvas id="invaders-canvas" class="invaders-canvas" width="800" height="600" tabindex="0" role="application" aria-label="Space Invaders game. Left and right move, Space fires." data-i18n-aria-label="invaders.boardLabel"></canvas>
+              <div id="invaders-overlay" class="game-overlay invaders-overlay is-hidden" role="dialog" aria-labelledby="invaders-overlay-title" aria-hidden="true">
+                <div class="invaders-overlay-card">
+                  <span class="overlay-title" id="invaders-overlay-title"></span>
+                  <span class="overlay-text" id="invaders-overlay-text"></span>
+                  <div class="invaders-overlay-actions">
+                    <button id="invaders-overlay-new" class="button button-primary" type="button" data-i18n="invaders.newGame">New game</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <p class="game-caption" data-i18n="invaders.caption">← → / A D move · Space fire · P pause · R new game.</p>
+          </div>
+
+          <aside class="game-panel invaders-panel">
+            <div class="invaders-status-card">
+              <span class="invaders-status-dot" id="invaders-status-dot" aria-hidden="true"></span>
+              <span id="invaders-status-text" aria-live="polite">Press Space or tap Fire to start.</span>
+            </div>
+
+            <div class="score-row invaders-stats">
+              <div class="score-box">
+                <span data-i18n="invaders.score">Score</span>
+                <strong id="invaders-score">0</strong>
+              </div>
+              <div class="score-box">
+                <span data-i18n="invaders.best">Best</span>
+                <strong id="invaders-best">—</strong>
+              </div>
+              <div class="score-box">
+                <span data-i18n="invaders.lives">Lives</span>
+                <strong id="invaders-lives">3</strong>
+              </div>
+            </div>
+
+            <div class="invaders-touch">
+              <button id="invaders-left" class="invaders-touch-btn" type="button" aria-label="Move left" data-i18n-aria-label="invaders.left">←</button>
+              <button id="invaders-fire" class="invaders-touch-btn invaders-fire" type="button" data-i18n="invaders.fire">Fire</button>
+              <button id="invaders-right" class="invaders-touch-btn" type="button" aria-label="Move right" data-i18n-aria-label="invaders.right">→</button>
+            </div>
+
+            <div class="game-actions">
+              <button id="invaders-pause" class="button button-ghost" type="button" data-i18n="invaders.pause">Pause</button>
+              <button id="invaders-new" class="button button-primary" type="button" data-i18n="invaders.newGame">New game</button>
+            </div>
+
+            <p class="game-hint" data-i18n="invaders.controls">← / → or A / D: move · Space: fire · P: pause · R: new game.</p>
+            <p class="game-hint" data-i18n="invaders.touch">Touch: hold ← / → and tap Fire.</p>
+            <p class="game-note" data-i18n="invaders.note">The best score is stored only in your browser.</p>
+            <p class="game-next"><a class="text-link" href="pacman.html" data-i18n="invaders.nextPacman">Also try Pac-Man →</a></p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap invaders-notes" id="notes">
+      <div class="section-head">
+        <p class="kicker" data-i18n="invaders.notesKicker">Prototype notes</p>
+        <h2 data-i18n="invaders.notesTitle">What this one is teaching me</h2>
+        <p class="section-lede" data-i18n="invaders.notesLead">Two lessons from a moving firing squad.</p>
+      </div>
+
+      <div class="note-grid">
+        <article class="note-card">
+          <span class="note-index">01</span>
+          <h3 data-i18n="invaders.note1Title">The grid is the clock</h3>
+          <p data-i18n="invaders.note1Text">The aliens share one step timer. As the formation thins out, the step interval gets shorter, so the last few invaders become the fastest part of the wave.</p>
+        </article>
+        <article class="note-card">
+          <span class="note-index">02</span>
+          <h3 data-i18n="invaders.note2Title">One shot at a time</h3>
+          <p data-i18n="invaders.note2Text">A short cooldown and at most two player shots keep firing readable. The enemy bombs matter as much as the aliens: moving is how you survive the gaps.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p data-i18n="footer.note">This site is built with plain HTML, CSS, and JavaScript. No trackers, no build step. The games can use anything.</p>
+      <p><a href="https://github.com/YouKaiGhost/Wild-lightweight-mini-game-creation" data-i18n="footer.repo">Source on GitHub</a> · <a href="games.html" data-i18n="footer.games">All games</a> · <a id="footer-assets-link" href="https://github.com/YouKaiGhost/Wild-lightweight-mini-game-creation/blob/main/assets/README.md" data-i18n="footer.assets">Assets guide</a> · <span data-i18n="footer.license">MIT licensed. Take what is useful.</span></p>
+    </div>
+  </footer>
+
+  <noscript>
+    <p class="noscript">This demo needs JavaScript for the game and the language toggle. / 本 demo 需要 JavaScript 才能运行游戏和切换语言。</p>
+  </noscript>
+
+  <script src="i18n.js"></script>
+  <script src="invaders-core.js"></script>
+  <script src="invaders.js"></script>
+</body>
+</html>
