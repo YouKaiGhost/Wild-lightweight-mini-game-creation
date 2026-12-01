@@ -1265,6 +1265,7 @@ a:focus-visible {
 .game-card-jump { border-top-color: #d8a12a; }
 .game-card-dino { border-top-color: #5f8f3e; }
 .game-card-pacman { border-top-color: #f2c14e; }
+.game-card-invaders { border-top-color: #4ec9d9; }
 
 .games-grid > .game-card:last-child:nth-child(3n + 1) {
   grid-column: 2;
@@ -4151,6 +4152,200 @@ a:focus-visible {
   margin-bottom: clamp(24px, 3vw, 34px);
 }
 
+/* Space Invaders */
+
+.invaders-play {
+  padding-top: clamp(44px, 6vw, 64px);
+}
+
+.invaders-layout {
+  grid-template-columns: minmax(0, 640px) minmax(280px, 340px);
+  align-items: start;
+  justify-content: center;
+}
+
+.invaders-board-shell {
+  width: 100%;
+  max-width: 640px;
+}
+
+.invaders-board-wrap {
+  position: relative;
+  overflow: hidden;
+  border-radius: 22px;
+  background: #061522;
+  box-shadow: inset 0 0 0 1px rgba(101, 229, 239, 0.14), 0 0 34px rgba(27, 107, 180, 0.12);
+}
+
+.invaders-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  background: #061522;
+  cursor: crosshair;
+  touch-action: none;
+}
+
+.invaders-canvas:focus-visible {
+  outline: 2px solid rgba(101, 229, 239, 0.72);
+  outline-offset: -2px;
+}
+
+.invaders-panel {
+  justify-content: center;
+}
+
+.invaders-status-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.invaders-status-dot {
+  width: 14px;
+  height: 14px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: var(--yellow);
+  box-shadow: 0 0 0 5px rgba(246, 211, 101, 0.16);
+}
+
+.invaders-status-dot.running {
+  background: var(--lime);
+  box-shadow: 0 0 0 5px rgba(199, 243, 107, 0.14);
+}
+
+.invaders-status-dot.waveclear,
+.invaders-status-dot.paused {
+  background: #65e5ef;
+  box-shadow: 0 0 0 5px rgba(101, 229, 239, 0.16);
+}
+
+.invaders-status-dot.over {
+  background: var(--orange);
+  box-shadow: 0 0 0 5px rgba(228, 87, 46, 0.18);
+}
+
+.invaders-status-card span:last-child {
+  color: var(--paper);
+  font-size: 1.1rem;
+  font-weight: 800;
+  line-height: 1.35;
+}
+
+.invaders-stats {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.invaders-stats .score-box {
+  padding: 12px 10px 10px;
+}
+
+.invaders-stats .score-box strong {
+  font-size: 1.35rem;
+  letter-spacing: -0.02em;
+}
+
+.invaders-touch {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 9px;
+}
+
+.invaders-touch-btn {
+  display: grid;
+  place-items: center;
+  min-height: 54px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.09);
+  color: var(--paper);
+  font: inherit;
+  font-size: 1.2rem;
+  font-weight: 800;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background 0.12s ease, transform 0.12s ease;
+}
+
+.invaders-touch-btn:hover,
+.invaders-touch-btn:active {
+  background: rgba(101, 229, 239, 0.18);
+  transform: translateY(-1px);
+}
+
+.invaders-touch-btn:focus-visible {
+  outline: 3px solid var(--orange);
+  outline-offset: 2px;
+}
+
+.invaders-fire {
+  color: var(--green-deep);
+  background: var(--lime);
+  font-size: 0.88rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.invaders-fire:hover,
+.invaders-fire:active {
+  background: #d8ff8f;
+}
+
+.invaders-panel .button:disabled {
+  opacity: 0.42;
+  cursor: default;
+}
+
+.invaders-overlay {
+  align-items: center;
+  justify-content: center;
+  background: rgba(6, 21, 34, 0.74);
+  transition: opacity 0.18s ease;
+}
+
+.invaders-overlay-card {
+  width: min(340px, 88%);
+  padding: 22px;
+  border: 1px solid rgba(31, 42, 36, 0.14);
+  border-radius: 22px;
+  background: rgba(247, 241, 227, 0.98);
+  box-shadow: var(--shadow);
+  text-align: center;
+}
+
+.invaders-overlay-card .overlay-title {
+  display: block;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  letter-spacing: 0.03em;
+}
+
+.invaders-overlay-card .overlay-text {
+  display: block;
+  max-width: none;
+  margin-top: 8px;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.invaders-overlay-actions {
+  margin-top: 16px;
+}
+
+.invaders-overlay-actions .button {
+  width: 100%;
+}
+
+.invaders-notes .section-head {
+  margin-bottom: clamp(24px, 3vw, 34px);
+}
+
 @media (max-width: 980px) {
   .site-nav {
     gap: 18px;
@@ -4350,6 +4545,20 @@ a:focus-visible {
     margin-inline: auto;
   }
 
+  .invaders-board-shell {
+    width: 100%;
+    max-width: 640px;
+    margin-inline: auto;
+  }
+
+  .invaders-panel {
+    display: flex;
+    align-items: stretch;
+    width: 100%;
+    max-width: 480px;
+    margin-inline: auto;
+  }
+
   .pacman-future-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -4539,6 +4748,10 @@ a:focus-visible {
   }
 
   .pacman-stats .score-box strong {
+    font-size: 1.25rem;
+  }
+
+  .invaders-stats .score-box strong {
     font-size: 1.25rem;
   }
 
@@ -4859,6 +5072,35 @@ a:focus-visible {
 
   .pacman-future-grid {
     grid-template-columns: 1fr;
+  }
+
+  .invaders-stats .score-box {
+    padding: 8px 7px 6px;
+  }
+
+  .invaders-stats .score-box strong {
+    font-size: 1.15rem;
+  }
+
+  .invaders-overlay {
+    padding: 10px;
+  }
+
+  .invaders-overlay-card {
+    width: 94%;
+    padding: 16px 13px;
+  }
+
+  .invaders-overlay-card .overlay-title {
+    font-size: 1.35rem;
+  }
+
+  .invaders-overlay-card .overlay-text {
+    font-size: 0.82rem;
+  }
+
+  .invaders-overlay-actions {
+    margin-top: 10px;
   }
 
   .game-2048-overlay {
