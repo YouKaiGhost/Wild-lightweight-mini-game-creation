@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en" data-title-key="meta.jumpTitle" data-description-key="meta.jumpDescription">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#2f6b4f">
+  <meta name="description" content="A tiny one-tap jump game. Hold to charge, release to jump, and land on the next isometric block.">
+  <title>Jump, but one tap — Wild Lightweight Mini-Game Creation</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
+
+  <header class="site-header">
+    <div class="header-inner wrap">
+      <a class="brand" href="index.html" aria-label="Wild Lightweight Mini-Game Creation">
+        <span class="brand-mark" aria-hidden="true">W</span>
+        <span class="brand-name">wild<br><span>mini</span></span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <a href="games.html" class="is-active" data-i18n="nav.games">Games</a>
+        <a href="index.html#log" data-i18n="nav.log">Recreation log</a>
+        <a href="index.html#notes" data-i18n="nav.notes">Design notes</a>
+        <a href="index.html#assets" data-i18n="nav.assets">Assets</a>
+        <a href="index.html#maker" data-i18n="nav.about">About</a>
+      </nav>
+
+      <button id="lang-toggle" class="lang-toggle" type="button" aria-label="Switch to Chinese">
+        <span aria-hidden="true">中文</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="section play-section jump-play" id="play">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker" data-i18n="jump.kicker">Recreation 14</p>
+          <h1 data-i18n="jump.title">Jump, but one tap</h1>
+          <p class="section-lede" data-i18n="jump.lead">Hold to charge, release to jump, and land on the next block.</p>
+        </div>
+
+        <div class="game-layout jump-layout">
+          <div class="game-board jump-board-shell">
+            <div class="jump-board-wrap">
+              <canvas id="jump-canvas" class="jump-canvas" width="720" height="900" tabindex="0" role="application" aria-label="Jump game board. Hold pointer or Space to charge, then release to jump." data-i18n-aria-label="jump.boardLabel"></canvas>
+              <div class="jump-canvas-power" aria-hidden="true">
+                <span data-i18n="jump.power">Power</span>
+                <div class="jump-canvas-power-track">
+                  <div id="jump-canvas-power-fill" class="jump-canvas-power-fill"></div>
+                </div>
+                <strong id="jump-canvas-power-value">0%</strong>
+              </div>
+              <div id="jump-overlay" class="game-overlay jump-overlay is-hidden" role="dialog" aria-labelledby="jump-overlay-title" aria-hidden="true">
+                <div class="jump-overlay-card">
+                  <span class="overlay-title" id="jump-overlay-title"></span>
+                  <span class="overlay-text" id="jump-overlay-text"></span>
+                  <div class="jump-overlay-actions">
+                    <button id="jump-overlay-new" class="button button-primary" type="button" data-i18n="jump.newGame">New game</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <p class="game-caption" data-i18n="jump.caption">One tap. Endless blocks. A perfect landing is worth two.</p>
+          </div>
+
+          <aside class="game-panel jump-panel">
+            <div class="jump-status-card">
+              <span class="jump-status-dot" id="jump-status-dot" aria-hidden="true"></span>
+              <span id="jump-status-text" aria-live="polite">Hold to charge. Release to jump.</span>
+            </div>
+
+            <div class="score-row jump-stats">
+              <div class="score-box">
+                <span data-i18n="jump.score">Score</span>
+                <strong id="jump-score">0</strong>
+              </div>
+              <div class="score-box">
+                <span data-i18n="jump.best">Best</span>
+                <strong id="jump-best">—</strong>
+              </div>
+              <div class="score-box">
+                <span data-i18n="jump.perfectLabel">Perfect</span>
+                <strong id="jump-perfect">0</strong>
+              </div>
+            </div>
+
+            <div class="jump-power">
+              <div class="jump-power-head">
+                <span data-i18n="jump.power">Power</span>
+                <strong id="jump-power-value">0%</strong>
+              </div>
+              <div id="jump-power-track" class="jump-power-track" role="progressbar" aria-label="Jump power" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                <div id="jump-power-fill" class="jump-power-fill"></div>
+              </div>
+            </div>
+
+            <div class="game-actions">
+              <button id="jump-new" class="button button-primary" type="button" data-i18n="jump.newGame">New game</button>
+            </div>
+
+            <p class="game-hint" data-i18n="jump.controls">Hold the pointer or Space to charge; release to jump · R: new game.</p>
+            <p class="game-hint" data-i18n="jump.touch">Touch: hold, then release.</p>
+            <p class="game-note" data-i18n="jump.note">The best score is stored only in your browser.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap jump-notes" id="notes">
+      <div class="section-head">
+        <p class="kicker" data-i18n="jump.notesKicker">Prototype notes</p>
+        <h2 data-i18n="jump.notesTitle">What this one is teaching me</h2>
+        <p class="section-lede" data-i18n="jump.notesLead">Two lessons from a one-button game.</p>
+      </div>
+
+      <div class="note-grid">
+        <article class="note-card">
+          <span class="note-index">01</span>
+          <h3 data-i18n="jump.note1Title">One input, two states</h3>
+          <p data-i18n="jump.note1Text">Holding is a charge state; releasing is the action. The player never chooses a direction, so the whole game lives in the timing of one press.</p>
+        </article>
+        <article class="note-card">
+          <span class="note-index">02</span>
+          <h3 data-i18n="jump.note2Title">The camera does the hiding</h3>
+          <p data-i18n="jump.note2Text">Every block lives on one long isometric line. When a jump lands, the camera glides to the new centre, so the board can keep growing without ever moving the player off the screen.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p data-i18n="footer.note">This site is built with plain HTML, CSS, and JavaScript. No trackers, no build step. The games can use anything.</p>
+      <p><a href="https://github.com/YouKaiGhost/Wild-lightweight-mini-game-creation" data-i18n="footer.repo">Source on GitHub</a> · <a href="games.html" data-i18n="footer.games">All games</a> · <a id="footer-assets-link" href="https://github.com/YouKaiGhost/Wild-lightweight-mini-game-creation/blob/main/assets/README.md" data-i18n="footer.assets">Assets guide</a> · <span data-i18n="footer.license">MIT licensed. Take what is useful.</span></p>
+    </div>
+  </footer>
+
+  <noscript>
+    <p class="noscript">This demo needs JavaScript for the game and the language toggle. / 本 demo 需要 JavaScript 才能运行游戏和切换语言。</p>
+  </noscript>
+
+  <script src="i18n.js"></script>
+  <script src="jump-core.js"></script>
+  <script src="jump.js"></script>
+</body>
+</html>
