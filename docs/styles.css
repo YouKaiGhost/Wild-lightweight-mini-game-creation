@@ -1273,6 +1273,7 @@ a:focus-visible {
 .game-card-asteroids { border-top-color: #ff9dce; }
 .game-card-qbert { border-top-color: #f3c24f; }
 .game-card-pipe { border-top-color: #54a7d9; }
+.game-card-lemonade { border-top-color: #f6d365; }
 
 .games-grid > .game-card:last-child:nth-child(3n + 1) {
   grid-column: 2;
@@ -6111,6 +6112,571 @@ a:focus-visible {
   margin-bottom: clamp(24px, 3vw, 34px);
 }
 
+/* Lemonade Stand */
+
+.lemonade-play {
+  padding-top: clamp(44px, 6vw, 64px);
+}
+
+.lemonade-layout {
+  grid-template-columns: minmax(0, 560px) minmax(280px, 340px);
+  align-items: start;
+  justify-content: center;
+}
+
+.lemonade-board-shell {
+  width: 100%;
+  max-width: 560px;
+}
+
+.lemonade-board-wrap {
+  position: relative;
+  overflow: hidden;
+  border-radius: 22px;
+  background: #dff4e7;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.25), 0 18px 40px rgba(20, 48, 32, 0.18);
+}
+
+.lemonade-scene {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+}
+
+.lemonade-scene.weather-sunny {
+  background: linear-gradient(180deg, #86d7f7 0%, #c8f0fa 58%, #eff8d9 100%);
+}
+
+.lemonade-scene.weather-hot {
+  background: linear-gradient(180deg, #ffad45 0%, #ffd88b 58%, #fff0bc 100%);
+}
+
+.lemonade-scene.weather-cloudy {
+  background: linear-gradient(180deg, #9db6be 0%, #d4e5e6 58%, #e7f0dc 100%);
+}
+
+.lemonade-scene.weather-rainy {
+  background: linear-gradient(180deg, #657f8e 0%, #9db4bc 58%, #c7d8d0 100%);
+}
+
+.lemonade-sky {
+  position: absolute;
+  inset: 0;
+}
+
+.lemonade-sun {
+  position: absolute;
+  top: 12%;
+  right: 24%;
+  width: 16%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 34% 30%, #fffbd1 0 18%, #ffd75a 55%, #f2a33a 100%);
+  box-shadow: 0 0 44px rgba(255, 211, 90, 0.7);
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+.lemonade-scene.weather-hot .lemonade-sun {
+  transform: scale(1.2);
+  box-shadow: 0 0 60px rgba(255, 190, 58, 0.8);
+}
+
+.lemonade-scene.weather-cloudy .lemonade-sun,
+.lemonade-scene.weather-rainy .lemonade-sun {
+  opacity: 0;
+  transform: scale(0.7);
+}
+
+.lemonade-cloud {
+  position: absolute;
+  display: none;
+  width: 22%;
+  height: 8%;
+  border-radius: 999px;
+  background: #f7f1e3;
+  box-shadow: 7px -9px 0 5px #f7f1e3, 20px -4px 0 2px #f7f1e3;
+  opacity: 0.9;
+}
+
+.lemonade-cloud::before,
+.lemonade-cloud::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  background: inherit;
+}
+
+.lemonade-cloud::before {
+  width: 38%;
+  height: 170%;
+  left: 16%;
+  bottom: 12%;
+}
+
+.lemonade-cloud::after {
+  width: 48%;
+  height: 200%;
+  right: 12%;
+  bottom: 10%;
+}
+
+.lemonade-cloud.cloud-one {
+  top: 15%;
+  left: 9%;
+}
+
+.lemonade-cloud.cloud-two {
+  top: 27%;
+  right: 17%;
+  width: 17%;
+  height: 6%;
+  opacity: 0.7;
+}
+
+.lemonade-scene.weather-cloudy .lemonade-cloud,
+.lemonade-scene.weather-rainy .lemonade-cloud {
+  display: block;
+}
+
+.lemonade-scene.weather-rainy .lemonade-cloud {
+  background: #d9e4e2;
+  box-shadow: 7px -9px 0 5px #d9e4e2, 20px -4px 0 2px #d9e4e2;
+}
+
+.lemonade-rain {
+  position: absolute;
+  inset: 0;
+  display: none;
+  background-image: repeating-linear-gradient(
+    108deg,
+    transparent 0 22px,
+    rgba(236, 249, 255, 0.42) 23px 25px,
+    transparent 26px 48px
+  );
+  animation: lemonade-rain 0.55s linear infinite;
+}
+
+.lemonade-scene.weather-rainy .lemonade-rain {
+  display: block;
+  opacity: 0.7;
+}
+
+@keyframes lemonade-rain {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 24px 30px;
+  }
+}
+
+.lemonade-ground {
+  position: absolute;
+  left: -2%;
+  right: -2%;
+  bottom: -4%;
+  height: 34%;
+  border-radius: 50% 50% 0 0 / 12% 12% 0 0;
+  background: linear-gradient(180deg, #8abb58 0%, #5d9143 55%, #3c7435 100%);
+}
+
+.lemonade-stand {
+  position: absolute;
+  left: 50%;
+  bottom: 10%;
+  width: 56%;
+  height: 58%;
+  transform: translateX(-50%);
+  filter: drop-shadow(0 14px 12px rgba(31, 42, 36, 0.2));
+}
+
+.lemonade-awning {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 23%;
+  border-radius: 10px 10px 3px 3px;
+  background: repeating-linear-gradient(
+    90deg,
+    #f7f1e3 0 18%,
+    #e4572e 18% 36%
+  );
+  box-shadow: inset 0 -5px 0 rgba(123, 53, 30, 0.16);
+}
+
+.lemonade-sign {
+  position: absolute;
+  top: 18%;
+  left: 9%;
+  display: grid;
+  place-items: center;
+  width: 82%;
+  min-height: 18%;
+  padding: 2% 4%;
+  border: 2px solid #8f5d12;
+  border-radius: 7px;
+  background: #fff5cf;
+  color: #2f6b4f;
+  font-size: clamp(0.46rem, 1.8vw, 0.85rem);
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  text-align: center;
+  line-height: 1;
+  box-shadow: 0 3px 0 rgba(143, 93, 18, 0.22);
+}
+
+.lemonade-counter {
+  position: absolute;
+  left: 2%;
+  bottom: 22%;
+  width: 96%;
+  height: 17%;
+  border: 2px solid #8f5d12;
+  border-radius: 4px;
+  background: linear-gradient(180deg, #d9a354, #a86e28);
+  box-shadow: inset 0 4px 0 rgba(255, 241, 194, 0.35), 0 5px 0 rgba(92, 49, 18, 0.18);
+}
+
+.lemonade-pitcher {
+  position: absolute;
+  left: 13%;
+  bottom: 100%;
+  width: 12%;
+  height: 92%;
+  border: 2px solid #8f5d12;
+  border-radius: 16% 16% 20% 20%;
+  background: linear-gradient(180deg, #fff1a9, #f6c935);
+  box-shadow: inset 0 4px 0 rgba(255, 255, 255, 0.5);
+}
+
+.lemonade-pitcher::after {
+  content: "";
+  position: absolute;
+  top: 20%;
+  right: -32%;
+  width: 32%;
+  height: 42%;
+  border: 2px solid #8f5d12;
+  border-left: 0;
+  border-radius: 0 50% 50% 0;
+}
+
+.lemonade-cup {
+  position: absolute;
+  bottom: 100%;
+  width: 9%;
+  height: 46%;
+  border: 2px solid #8f5d12;
+  border-radius: 2px 2px 5px 5px;
+  background: linear-gradient(180deg, #fff5cf 0 38%, #f6d35b 39% 100%);
+  box-shadow: inset 3px 0 0 rgba(255, 255, 255, 0.45);
+}
+
+.lemonade-cup.cup-one {
+  left: 51%;
+}
+
+.lemonade-cup.cup-two {
+  left: 65%;
+  transform: scale(0.88);
+  transform-origin: bottom center;
+}
+
+.lemonade-legs {
+  position: absolute;
+  left: 7%;
+  bottom: 0;
+  width: 86%;
+  height: 24%;
+  background: linear-gradient(90deg, #8f5d12 0 9%, transparent 9% 91%, #8f5d12 91% 100%);
+}
+
+.lemonade-scene-day,
+.lemonade-scene-price {
+  position: absolute;
+  z-index: 3;
+  top: 5%;
+  min-width: 16%;
+  padding: 3% 4%;
+  border: 1px solid rgba(143, 93, 18, 0.32);
+  border-radius: 10px;
+  background: rgba(255, 248, 224, 0.92);
+  color: #2f6b4f;
+  box-shadow: 0 4px 10px rgba(31, 42, 36, 0.12);
+}
+
+.lemonade-scene-day {
+  left: 4%;
+}
+
+.lemonade-scene-price {
+  right: 4%;
+}
+
+.lemonade-scene-day span,
+.lemonade-scene-price span {
+  display: block;
+  color: rgba(47, 107, 79, 0.66);
+  font-size: clamp(0.42rem, 1.2vw, 0.62rem);
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.lemonade-scene-day strong,
+.lemonade-scene-price strong {
+  display: block;
+  color: #2f6b4f;
+  font-size: clamp(0.86rem, 2.4vw, 1.2rem);
+  line-height: 1.05;
+}
+
+.lemonade-panel {
+  justify-content: center;
+}
+
+.lemonade-status-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.lemonade-status-dot {
+  width: 14px;
+  height: 14px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: var(--lime);
+  box-shadow: 0 0 0 5px rgba(199, 243, 107, 0.14);
+}
+
+.lemonade-status-dot.over {
+  background: var(--orange);
+  box-shadow: 0 0 0 5px rgba(228, 87, 46, 0.18);
+}
+
+.lemonade-status-card span:last-child {
+  color: var(--paper);
+  font-size: 1.03rem;
+  font-weight: 800;
+  line-height: 1.35;
+}
+
+.lemonade-best {
+  margin: -8px 0 0;
+  color: rgba(247, 241, 227, 0.52);
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.lemonade-stats {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.lemonade-stats .score-box {
+  padding: 12px 10px 10px;
+}
+
+.lemonade-stats .score-box strong {
+  font-size: 1.03rem;
+  letter-spacing: -0.02em;
+}
+
+.lemonade-weather-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.lemonade-weather-icon {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  flex: 0 0 auto;
+  border-radius: 12px;
+  background: rgba(246, 211, 101, 0.16);
+  color: var(--yellow);
+  font-size: 1.45rem;
+}
+
+.lemonade-weather-card.weather-rainy .lemonade-weather-icon {
+  background: rgba(101, 229, 239, 0.14);
+  color: #65e5ef;
+}
+
+.lemonade-weather-card.weather-cloudy .lemonade-weather-icon {
+  background: rgba(247, 241, 227, 0.12);
+  color: var(--paper);
+}
+
+.lemonade-weather-card strong {
+  display: block;
+  color: var(--paper);
+  font-size: 0.98rem;
+}
+
+.lemonade-weather-card span + div span,
+.lemonade-weather-card div span {
+  display: block;
+  margin-top: 1px;
+  color: rgba(247, 241, 227, 0.56);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.lemonade-controls {
+  display: grid;
+  gap: 7px;
+}
+
+.lemonade-control-label {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 2px;
+  color: rgba(247, 241, 227, 0.7);
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.lemonade-control-label strong {
+  color: var(--lime);
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.lemonade-range {
+  width: 100%;
+  height: 24px;
+  margin: 0;
+  accent-color: var(--lime);
+  cursor: pointer;
+}
+
+.lemonade-range:focus-visible {
+  outline: 2px solid var(--orange);
+  outline-offset: 3px;
+}
+
+.lemonade-range:disabled {
+  opacity: 0.38;
+  cursor: default;
+}
+
+.lemonade-cost-line {
+  margin: 0 0 2px;
+  color: rgba(247, 241, 227, 0.5);
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+.lemonade-sell {
+  width: 100%;
+  background: var(--lime);
+  color: var(--green-deep);
+  box-shadow: 0 5px 0 #94c83c;
+}
+
+.lemonade-sell:hover,
+.lemonade-sell:focus-visible {
+  background: #d8ff8f;
+  box-shadow: 0 7px 0 #94c83c;
+}
+
+.lemonade-result.is-hidden {
+  display: none;
+}
+
+.lemonade-result {
+  display: grid;
+  gap: 3px;
+  padding: 11px 13px;
+  border: 1px solid rgba(199, 243, 107, 0.28);
+  border-radius: 13px;
+  background: rgba(199, 243, 107, 0.08);
+}
+
+.lemonade-result-title {
+  color: var(--lime);
+  font-size: 0.74rem;
+  font-weight: 900;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.lemonade-result-text {
+  color: rgba(247, 241, 227, 0.74);
+  font-size: 0.76rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.lemonade-new {
+  width: 100%;
+}
+
+.lemonade-panel .button:disabled {
+  opacity: 0.42;
+  cursor: default;
+}
+
+.lemonade-overlay {
+  z-index: 10;
+  align-items: center;
+  justify-content: center;
+  background: rgba(20, 48, 32, 0.7);
+  transition: opacity 0.18s ease;
+}
+
+.lemonade-overlay-card {
+  width: min(340px, 88%);
+  padding: 22px;
+  border: 1px solid rgba(31, 42, 36, 0.14);
+  border-radius: 22px;
+  background: rgba(247, 241, 227, 0.98);
+  box-shadow: var(--shadow);
+  text-align: center;
+}
+
+.lemonade-overlay-card .overlay-title {
+  display: block;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  letter-spacing: 0.03em;
+}
+
+.lemonade-overlay-card .overlay-text {
+  display: block;
+  max-width: none;
+  margin-top: 8px;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.lemonade-overlay-actions {
+  margin-top: 16px;
+}
+
+.lemonade-overlay-actions .button {
+  width: 100%;
+}
+
+.lemonade-notes .section-head {
+  margin-bottom: clamp(24px, 3vw, 34px);
+}
+
 @media (max-width: 980px) {
   .site-nav {
     gap: 18px;
@@ -6422,6 +6988,20 @@ a:focus-visible {
     margin-inline: auto;
   }
 
+  .lemonade-board-shell {
+    width: 100%;
+    max-width: 560px;
+    margin-inline: auto;
+  }
+
+  .lemonade-panel {
+    display: flex;
+    align-items: stretch;
+    width: 100%;
+    max-width: 480px;
+    margin-inline: auto;
+  }
+
   .pacman-future-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -6644,6 +7224,10 @@ a:focus-visible {
 
   .pipe-stats .score-box strong {
     font-size: 1.15rem;
+  }
+
+  .lemonade-stats .score-box strong {
+    font-size: 1.05rem;
   }
 
   .game-actions {
@@ -7240,6 +7824,52 @@ a:focus-visible {
   }
 
   .pipe-overlay-actions {
+    margin-top: 10px;
+  }
+
+  .lemonade-scene-day,
+  .lemonade-scene-price {
+    padding: 2.5% 3.5%;
+  }
+
+  .lemonade-scene-day {
+    left: 3%;
+  }
+
+  .lemonade-scene-price {
+    right: 3%;
+  }
+
+  .lemonade-stats .score-box {
+    padding: 8px 7px 6px;
+  }
+
+  .lemonade-stats .score-box strong {
+    font-size: 0.95rem;
+  }
+
+  .lemonade-control-label {
+    font-size: 0.73rem;
+  }
+
+  .lemonade-overlay {
+    padding: 10px;
+  }
+
+  .lemonade-overlay-card {
+    width: 94%;
+    padding: 16px 13px;
+  }
+
+  .lemonade-overlay-card .overlay-title {
+    font-size: 1.35rem;
+  }
+
+  .lemonade-overlay-card .overlay-text {
+    font-size: 0.82rem;
+  }
+
+  .lemonade-overlay-actions {
     margin-top: 10px;
   }
 

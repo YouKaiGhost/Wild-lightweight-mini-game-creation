@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en" data-title-key="meta.lemonadeTitle" data-description-key="meta.lemonadeDescription">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#2f6b4f">
+  <meta name="description" content="A tiny Lemonade Stand game: set a price, make cups, read the weather, and survive ten days.">
+  <title>Lemonade Stand, but small — Wild Lightweight Mini-Game Creation</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
+
+  <header class="site-header">
+    <div class="header-inner wrap">
+      <a class="brand" href="index.html" aria-label="Wild Lightweight Mini-Game Creation">
+        <span class="brand-mark" aria-hidden="true">W</span>
+        <span class="brand-name">wild<br><span>mini</span></span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <a href="games.html" class="is-active" data-i18n="nav.games">Games</a>
+        <a href="index.html#log" data-i18n="nav.log">Recreation log</a>
+        <a href="index.html#notes" data-i18n="nav.notes">Design notes</a>
+        <a href="index.html#assets" data-i18n="nav.assets">Assets</a>
+        <a href="index.html#maker" data-i18n="nav.about">About</a>
+      </nav>
+
+      <button id="lang-toggle" class="lang-toggle" type="button" aria-label="Switch to Chinese">
+        <span aria-hidden="true">中文</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="section play-section lemonade-play" id="play">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker" data-i18n="lemonade.kicker">Recreation 25</p>
+          <h1 data-i18n="lemonade.title">Lemonade Stand, but small</h1>
+          <p class="section-lede" data-i18n="lemonade.lead">Set a price, make cups, read the weather, and survive ten days.</p>
+        </div>
+
+        <div class="game-layout lemonade-layout">
+          <div class="game-board lemonade-board-shell">
+            <div class="lemonade-board-wrap">
+              <div id="lemonade-scene" class="lemonade-scene weather-sunny" aria-hidden="true">
+                <div class="lemonade-sky">
+                  <span class="lemonade-sun"></span>
+                  <span class="lemonade-cloud cloud-one"></span>
+                  <span class="lemonade-cloud cloud-two"></span>
+                  <span class="lemonade-rain"></span>
+                </div>
+                <div class="lemonade-ground"></div>
+                <div class="lemonade-stand">
+                  <div class="lemonade-awning"></div>
+                  <div class="lemonade-sign" data-i18n="lemonade.sign">LEMONADE</div>
+                  <div class="lemonade-counter">
+                    <div class="lemonade-pitcher"></div>
+                    <div class="lemonade-cup cup-one"></div>
+                    <div class="lemonade-cup cup-two"></div>
+                  </div>
+                  <div class="lemonade-legs"></div>
+                </div>
+                <div class="lemonade-scene-day">
+                  <span data-i18n="lemonade.dayShort">Day</span>
+                  <strong id="lemonade-scene-day">1</strong>
+                </div>
+                <div class="lemonade-scene-price">
+                  <span data-i18n="lemonade.priceShort">Price</span>
+                  <strong id="lemonade-scene-price">$0.75</strong>
+                </div>
+              </div>
+              <div id="lemonade-overlay" class="game-overlay lemonade-overlay is-hidden" role="dialog" aria-labelledby="lemonade-overlay-title" aria-hidden="true">
+                <div class="lemonade-overlay-card">
+                  <span class="overlay-title" id="lemonade-overlay-title"></span>
+                  <span class="overlay-text" id="lemonade-overlay-text"></span>
+                  <div class="lemonade-overlay-actions">
+                    <button id="lemonade-overlay-new" class="button button-primary" type="button" data-i18n="lemonade.playAgain">Play again</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <p class="game-caption" data-i18n="lemonade.caption">Set a price and stock, then sell one day at a time.</p>
+          </div>
+
+          <aside class="game-panel lemonade-panel">
+            <div class="lemonade-status-card">
+              <span class="lemonade-status-dot" id="lemonade-status-dot" aria-hidden="true"></span>
+              <span id="lemonade-status-text" aria-live="polite">Day 1. Set a price and make some cups.</span>
+            </div>
+
+            <p class="lemonade-best" id="lemonade-best">Best —</p>
+
+            <div class="score-row lemonade-stats">
+              <div class="score-box">
+                <span data-i18n="lemonade.cash">Cash</span>
+                <strong id="lemonade-cash">$20.00</strong>
+              </div>
+              <div class="score-box">
+                <span data-i18n="lemonade.day">Day</span>
+                <strong id="lemonade-day">1 / 10</strong>
+              </div>
+              <div class="score-box">
+                <span data-i18n="lemonade.sold">Sold</span>
+                <strong id="lemonade-sold">0</strong>
+              </div>
+            </div>
+
+            <div id="lemonade-weather-card" class="lemonade-weather-card weather-sunny">
+              <span id="lemonade-weather-icon" class="lemonade-weather-icon" aria-hidden="true">☀</span>
+              <div>
+                <strong id="lemonade-weather">Sunny</strong>
+                <span id="lemonade-demand">Good demand</span>
+              </div>
+            </div>
+
+            <div class="lemonade-controls">
+              <label class="lemonade-control-label" for="lemonade-price">
+                <span data-i18n="lemonade.price">Price per cup</span>
+                <strong id="lemonade-price-value">$0.75</strong>
+              </label>
+              <input id="lemonade-price" class="lemonade-range" type="range" min="25" max="200" step="5" value="75">
+
+              <label class="lemonade-control-label" for="lemonade-cups">
+                <span data-i18n="lemonade.cups">Cups to make</span>
+                <strong id="lemonade-cups-value">30</strong>
+              </label>
+              <input id="lemonade-cups" class="lemonade-range" type="range" min="0" max="100" step="1" value="30">
+              <p class="lemonade-cost-line"><span id="lemonade-cost">Supplies: $3.60</span> · <span id="lemonade-max">Max 100 cups</span></p>
+            </div>
+
+            <button id="lemonade-sell" class="button button-primary lemonade-sell" type="button" data-i18n="lemonade.sell">Sell this day</button>
+
+            <div id="lemonade-result" class="lemonade-result is-hidden" aria-live="polite">
+              <span id="lemonade-result-title" class="lemonade-result-title"></span>
+              <span id="lemonade-result-text" class="lemonade-result-text"></span>
+            </div>
+
+            <button id="lemonade-new" class="button button-ghost lemonade-new" type="button" data-i18n="lemonade.newGame">New game</button>
+
+            <p class="game-hint" data-i18n="lemonade.controls">Use the sliders to set a price and cups, then sell. Weather changes demand; unsold cups are lost.</p>
+            <p class="game-hint" data-i18n="lemonade.touch">Touch: drag the sliders, then tap Sell.</p>
+            <p class="game-note" data-i18n="lemonade.note">The best final cash is stored only in your browser.</p>
+            <p class="game-next"><a class="text-link" href="pipe-dream.html" data-i18n="lemonade.nextPipe">Also try Pipe Dream →</a></p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap lemonade-notes" id="notes">
+      <div class="section-head">
+        <p class="kicker" data-i18n="lemonade.notesKicker">Prototype notes</p>
+        <h2 data-i18n="lemonade.notesTitle">What this one is teaching me</h2>
+        <p class="section-lede" data-i18n="lemonade.notesLead">Two lessons from a game with no physics at all.</p>
+      </div>
+
+      <div class="note-grid">
+        <article class="note-card">
+          <span class="note-index">01</span>
+          <h3 data-i18n="lemonade.note1Title">Demand is a product</h3>
+          <p data-i18n="lemonade.note1Text">Weather, price, and a little noise multiply into demand. There is no hidden simulation; the interest comes from seeing a forecast and guessing what the next day will do.</p>
+        </article>
+        <article class="note-card">
+          <span class="note-index">02</span>
+          <h3 data-i18n="lemonade.note2Title">A day is one transaction</h3>
+          <p data-i18n="lemonade.note2Text">The whole loop is before, sell, after. No animation loop, no physics step, and no enemy AI. The interface has to carry the feel: readable numbers, a clear weather state, and one honest daily report.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p data-i18n="footer.note">This site is built with plain HTML, CSS, and JavaScript. No trackers, no build step. The games can use anything.</p>
+      <p><a href="https://github.com/YouKaiGhost/Wild-lightweight-mini-game-creation" data-i18n="footer.repo">Source on GitHub</a> · <a href="games.html" data-i18n="footer.games">All games</a> · <a id="footer-assets-link" href="https://github.com/YouKaiGhost/Wild-lightweight-mini-game-creation/blob/main/assets/README.md" data-i18n="footer.assets">Assets guide</a> · <span data-i18n="footer.license">MIT licensed. Take what is useful.</span></p>
+    </div>
+  </footer>
+
+  <noscript>
+    <p class="noscript">This demo needs JavaScript for the game and the language toggle. / 本 demo 需要 JavaScript 才能运行游戏和切换语言。</p>
+  </noscript>
+
+  <script src="i18n.js"></script>
+  <script src="lemonade-core.js"></script>
+  <script src="lemonade.js"></script>
+</body>
+</html>
