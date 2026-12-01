@@ -1,0 +1,164 @@
+# Classic mini-game shortlist
+
+**English** · [中文](CLASSIC-GAMES.zh-CN.md)
+
+A collection of old, small games worth mining for the next one-screen prototype. This is not a plan to remake all of them. It is a menu: pick one new verb, add one new system, and keep the rest familiar.
+
+- **Scope filter:** one screen or one short loop, rules explainable in a sentence, no content pipeline, no emulator-level accuracy, no 3D.
+- **Size labels:** `XS` = one sitting; `S` = one or two days; `M` = three to five days; `L` = not now.
+- **Dates:** approximate release or earliest-known year. The point is to place a game in its era, not to write a release database.
+- **Already built:** Snake, Pong, Memory, Breakout, Xiangqi, Chess, Minesweeper, 2048, Tetris, Connect Four, Pool, Go, Gomoku, Jump Jump, Dino Run, Pac-Man, Space Invaders, Sokoban, Sudoku, and Cut the Rope. The table below is for games that are not done yet.
+
+## Quick picks: the ten strongest next steps
+
+| Pick | Year | New thing to learn | Size |
+| --- | --- | --- | --- |
+| **Asteroids** | 1979 | Rotate, thrust, wrap the screen, and split rocks. Reuses fixed-step physics and shooting. | S/M |
+| **Frogger** | 1981 | Moving lanes, safe zones, and timing. A small hop can carry a whole level. | S |
+| **Q*bert** | 1982 | Isometric hops and a tile grid that changes under the player. | M |
+| **Mastermind** | 1970 | Secret state, feedback, and a simple deduction AI. No real-time loop. | XS |
+| **Pipe Dream / Pipe Mania** | 1989 | Path connectivity and a timer. A natural cousin of Sudoku and Sokoban. | S |
+| **Lode Runner** | 1983 | Ladders, dug holes, and one guard. Reuses the Sokoban tile map. | M |
+| **Bomberman** | 1983 | Bombs, chain reactions, breakable walls, and a small chaser. | M |
+| **Lunar Lander** | 1979 | Gravity, rotation, fuel, and a soft landing. Pure tuning. | S |
+| **Lemonade Stand** | 1973 | Price, inventory, weather, and a daily result. A non-action genre. | S |
+| **Hunt the Wumpus** | 1973 | A hidden map and a command loop. A different interface challenge. | S |
+
+If you only build one: **Asteroids**. If you want a break from action: **Mastermind** or **Lemonade Stand**. If you want a new kind of puzzle: **Q*bert** or **Pipe Dream**.
+
+## 1. Arcade action on one screen
+
+| Game | Hook | New lesson | Size |
+| --- | --- | --- | --- |
+| **Spacewar!** (1962) | Two ships, a gravity star, wrap-around space. | Inertial thrust and two-body gravity. | M |
+| **Tank** (1974) | Two tanks in a maze; shells bounce off walls. | Grid maze plus ricochet projectiles. | S |
+| **Asteroids** (1979) | Turn, thrust, shoot, wrap, and break rocks into smaller rocks. | Rotation, momentum, and splitting entities. | S/M |
+| **Lunar Lander** (1979) | Rotate and burn fuel to touch down gently. | Gravity, fuel, and a landing tolerance that feels fair. | S |
+| **Missile Command** (1980) | Click intercept points while trails fall toward cities. | Target selection under pressure and limited ammo. | S |
+| **Centipede** (1980) | Shoot a segmented crawler through a mushroom field. | A body that follows a path and a field that changes. | M |
+| **Frogger** (1981) | Hop across traffic lanes, then ride logs across water. | Moving lanes, safe zones, and collision windows. | S |
+| **Q*bert** (1982) | Hop diagonally on an isometric pyramid and flip every tile. | Isometric movement and per-tile state. | M |
+| **Joust** (1982) | Flap, collide from above, and clear waves of riders. | Flap physics and above/below collision rules. | M |
+| **Robotron 2084** (1982) | Move and shoot in different directions while rescuing people. | Twin-stick input and crowd pressure. | M |
+| **Bomberman** (1983) | Place bombs, break walls, and catch enemies in a chain. | Grid explosions and chain reactions. | M |
+| **Marble Madness** (1984) | Roll a marble across isometric ramps and drops. | Friction, slopes, and rolling momentum. | M |
+| **Bubble Bobble** (1986) | Blow bubbles, trap enemies, and pop them. | Projectile capture and room-clear loops. | M |
+
+## 2. Grid, falling, and path puzzles
+
+| Game | Hook | New lesson | Size |
+| --- | --- | --- | --- |
+| **15-puzzle** (1880) | Slide numbered tiles into order through one empty space. | Shuffle parity and solvability checks. | XS |
+| **Mastermind** (1970) | Guess a hidden color code from exact and near matches. | Feedback, deduction, and a code-making AI. | XS |
+| **Mahjong solitaire** (c. 1981) | Remove matching tiles from a layered layout. | Layered matching and solvability. | M |
+| **Boulder Dash** (1984) | Dig through dirt, collect diamonds, and avoid falling rocks. | Falling terrain and resource routing. | M |
+| **Lode Runner** (1983) | Run, climb, dig holes, and trap guards. | Ladders, temporary terrain, and one simple guard. | M |
+| **SameGame** (1985) | Remove connected color groups and let the board collapse. | Flood fill, gravity, and score planning. | S |
+| **Pipe Dream / Pipe Mania** (1989) | Place pipe pieces before the flow reaches the end. | Path connectivity and a live timer. | S |
+| **Chip's Challenge** (1989) | Solve one-screen tile puzzles with keys, doors, and hazards. | Tile flags, keys, and hazard rules. | M |
+| **Klax** (1989) | Catch falling tiles and build lines on a rack. | Catch, stack, and line detection. | M |
+| **Dr. Mario** (1990) | Drop two-color capsules and clear viruses. | Falling color matching with a fixed board. | S |
+| **Puyo Puyo** (1991) | Build chains of colored blobs and counter the other side. | Chain reactions and combo scoring. | M |
+| **Puzzle Bobble** (1994) | Aim bubbles, match three, and drop whole clusters. | Aiming, hex grids, and cluster removal. | M |
+| **Lights Out** (1995) | Toggle a cross of lights until the board goes dark. | Toggle puzzles and parity, not reflexes. | XS |
+
+## 3. Board, card, and deduction games
+
+| Game | Hook | New lesson | Size |
+| --- | --- | --- | --- |
+| **Tic-tac-toe / OXO** (1952) | Three in a row on a 3 × 3 board. | Minimax, and how quickly a perfect player draws. | XS |
+| **Othello / Reversi** (1883) | Place a disc and flip every trapped line. | Flipping rules and a small heuristic AI. | S |
+| **Checkers** (ancient) | Diagonal moves, forced jumps, and kings. | Move generation and search with forced captures. | S |
+| **Dots and Boxes** (1889/1890s) | Claim lines and close boxes without giving away chains. | Board claims and chain-sacrifice strategy. | S |
+| **Battleship** (1931) | Hide a fleet, then hunt and sink the other fleet. | Hidden state and a hunt/target AI. | S |
+| **Klondike solitaire** (1990) | Build descending alternating-color columns and four suits. | Card stacks and a drag/drop legal-move UI. | M |
+| **Nim** (ancient) | Remove objects from piles; take the last one to win or lose. | XOR strategy and misère rules. | XS |
+
+## 4. Text, simulation, and early computer games
+
+| Game | Hook | New lesson | Size |
+| --- | --- | --- | --- |
+| **Hammurabi** (1968) | Allocate grain and land, then survive the harvest. | Resource allocation and random events. | S |
+| **Game of Life** (1970) | Draw cells and watch a cellular automaton evolve. | Neighbor rules and a toy instead of a win state. | XS |
+| **Oregon Trail** (1971) | Travel west while managing food, health, and delays. | Status resources and event content. | M |
+| **Hunt the Wumpus** (1973) | Explore dark rooms, read warnings, and fire one arrow. | Hidden map, deduction, and command parsing. | S |
+| **Lemonade Stand** (1973) | Set a price, buy stock, and react to the weather. | Economy, inventory, and a daily report. | S |
+| **Colossal Cave / Zork** (1976–77) | Explore rooms, collect items, and solve parser puzzles. | Rooms, inventory, and a tiny command parser. | M |
+| **Rogue** (1980) | Explore a generated dungeon one turn at a time. | Procedural rooms and turn-based combat. | M/L |
+
+## 5. Sports, racing, and timing
+
+| Game | Hook | New lesson | Size |
+| --- | --- | --- | --- |
+| **Track & Field** (1983) | Alternate keys to run, then time a jump or throw. | Mashing, timing windows, and a score table. | S |
+| **Excitebike** (1984) | Race side-on, land jumps, and manage engine heat. | Side-view racing, slopes, and a heat meter. | M |
+| **Punch-Out!!** (1984) | Read tells, dodge, and counter at the right moment. | Pattern reading and counter windows. | M |
+| **Duck Hunt** (1984) | Aim at moving targets before they leave. | Target acquisition and a short round. | S |
+| **Choplifter** (1982) | Land, rescue people, and escape under fire. | Rescue loops, landing, and enemy pressure. | M |
+| **Spy Hunter** (1983) | Drive a scrolling road and use limited weapons. | Scrolling roads, pickups, and weapon state. | M |
+
+## Low-risk variants of things already built
+
+These are not full new genres, but they are useful when you want to finish something quickly and still learn one new trick.
+
+- **Arkanoid** (1986): Breakout plus power-ups and a boss. **S.**
+- **Columns** (1990): Tetris plus color matching. **S.**
+- **Othello** (1883): Connect Four-level AI plus flipping. **S.**
+- **Battleship** (1931): Minesweeper-style deduction plus a hidden fleet. **S.**
+
+## Pick by mood
+
+- **I want motion:** Asteroids, Frogger, Joust, Marble Madness.
+- **I want a puzzle:** Mastermind, Pipe Dream, Lights Out, Q*bert.
+- **I want AI:** Othello, Checkers, Battleship, Tic-tac-toe.
+- **I want a new interface:** Hunt the Wumpus, Klondike solitaire, Lemonade Stand.
+- **I want a non-action game:** Lemonade Stand, Hammurabi, Oregon Trail.
+- **I want to finish tonight:** 15-puzzle, Nim, Mastermind, Lights Out.
+
+## Build map: what already exists
+
+| Existing system | Built in | Can support |
+| --- | --- | --- |
+| Fixed-step physics | Pong, Breakout, Space Invaders, Cut the Rope | Asteroids, Lunar Lander, Joust, Marble Madness |
+| Grid and tile maps | Minesweeper, Sokoban, 2048, Tetris | Q*bert, Lode Runner, Pipe Dream, Bomberman |
+| Turn-based AI | Chess, Xiangqi, Go, Gomoku, Connect Four | Othello, Checkers, Battleship, Tic-tac-toe |
+| Falling and stacking | Tetris, 2048 | Dr. Mario, Klax, Puyo Puyo, Puzzle Bobble |
+| Canvas pointer play | Pool, Cut the Rope | Missile Command, Duck Hunt, Puzzle Bobble |
+| Data-heavy UI | Sudoku, Memory, Minesweeper | Mastermind, Klondike solitaire, Hunt the Wumpus |
+| Endless spawning | Dino Run | Frogger lanes, Excitebike traffic, Centipede waves |
+
+The fastest build is usually **one new system plus two recycled systems**. For example: Asteroids is fixed-step physics plus shooting plus splitting rocks; Lode Runner is a Sokoban-style tile map plus ladders plus one guard.
+
+## A suggested five-game sequence
+
+1. **Mastermind** — XS. Get a finished game back on the board without a big art pass.
+2. **Asteroids** — S/M. Reuse physics, but add rotation, wrap, and splitting.
+3. **Q*bert** — M. Learn an isometric grid and tile state.
+4. **Pipe Dream** — S. Learn path connectivity and a live timer.
+5. **Lemonade Stand** — S. Change genre completely with an economy game.
+
+This sequence alternates fast/slow, action/thinking, and old/new skills. It also avoids doing two falling-block games or two board games in a row.
+
+## Do not start with these yet
+
+Not because they are bad. Because they need weeks before the first playable loop, and that is the opposite of this workshop.
+
+- **Elite** (1984): 3D, economy, combat, and a huge manual.
+- **SimCity** (1989): simulation depth and a content pipeline.
+- **Lemmings** (1991): many levels, pathfinding, and animation.
+- **Prince of Persia** (1989): skeletal animation and level design.
+- **Doom** (1993): a 3D engine and a content pipeline.
+- **The Legend of Zelda** (1986): a large adventure with content volume.
+- **Myst** (1993): art and puzzle content, not a small mechanic.
+- **Dune II** (1992): RTS units, AI, and economy.
+- **Super Mario Bros.** (1985): scrolling levels and a lot of hand-built content.
+
+## How to use this list
+
+1. Pick one game whose **verb** is different from the last game you built.
+2. Write the one-sentence rule before writing code.
+3. Decide what is **not** in v0.1: no editor, no extra levels, no online score, no sound if it delays the loop.
+4. Reuse two systems from the build map above.
+5. Ship one screen. Add the second idea only after the first one is playable.
+
+Dates are approximate; game names and trademarks belong to their owners. This is an idea index, not an asset pack.
