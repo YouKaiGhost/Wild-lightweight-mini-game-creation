@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en" data-title-key="meta.dotsTitle" data-description-key="meta.dotsDescription">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#2f6b4f">
+  <meta name="description" content="A small Dots and Boxes game: claim edges, close boxes, and keep your turn.">
+  <title>Dots and Boxes, but small — Wild Lightweight Mini-Game Creation</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
+
+  <header class="site-header">
+    <div class="header-inner wrap">
+      <a class="brand" href="index.html" aria-label="Wild Lightweight Mini-Game Creation">
+        <span class="brand-mark" aria-hidden="true">W</span>
+        <span class="brand-name">wild<br><span>mini</span></span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <a href="games.html" class="is-active" data-i18n="nav.games">Games</a>
+        <a href="index.html#log" data-i18n="nav.log">Recreation log</a>
+        <a href="index.html#notes" data-i18n="nav.notes">Design notes</a>
+        <a href="index.html#assets" data-i18n="nav.assets">Assets</a>
+        <a href="index.html#maker" data-i18n="nav.about">About</a>
+      </nav>
+
+      <button id="lang-toggle" class="lang-toggle" type="button" aria-label="Switch to Chinese">
+        <span aria-hidden="true">中文</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="section play-section dots-play" id="play">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker" data-i18n="dots.kicker">Recreation 36</p>
+          <h1 data-i18n="dots.title">Dots and Boxes, but small</h1>
+          <p class="section-lede" data-i18n="dots.lead">Claim edges, close boxes, and keep your turn.</p>
+        </div>
+
+        <div class="game-layout dots-layout">
+          <div class="game-board dots-board-shell">
+            <div class="dots-board-wrap">
+              <canvas id="dots-canvas" class="dots-canvas" width="600" height="600" tabindex="0" role="application" aria-label="Dots and Boxes board. Click an open line between two dots." data-i18n-aria-label="dots.boardLabel"></canvas>
+              <div id="dots-overlay" class="game-overlay dots-overlay is-hidden" role="dialog" aria-labelledby="dots-overlay-title" aria-hidden="true">
+                <div class="dots-overlay-card">
+                  <span class="overlay-title" id="dots-overlay-title"></span>
+                  <span class="overlay-text" id="dots-overlay-text"></span>
+                  <div class="dots-overlay-actions">
+                    <button id="dots-overlay-next" class="button button-primary" type="button" data-i18n="dots.playAgain">Play again</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <p class="game-caption" data-i18n="dots.caption">Click an open edge · close a box to go again · R new game.</p>
+          </div>
+
+          <aside class="game-panel dots-panel">
+            <div class="dots-status-card">
+              <span class="dots-status-dot" id="dots-status-dot" aria-hidden="true"></span>
+              <span id="dots-status-text" aria-live="polite">Your turn. You 0 · AI 0.</span>
+            </div>
+
+            <p class="dots-best" id="dots-best">Best —</p>
+
+            <div class="score-row dots-stats">
+              <div class="score-box">
+                <span data-i18n="dots.you">You</span>
+                <strong id="dots-player">0</strong>
+              </div>
+              <div class="score-box">
+                <span data-i18n="dots.ai">AI</span>
+                <strong id="dots-ai">0</strong>
+              </div>
+              <div class="score-box">
+                <span data-i18n="dots.left">Boxes left</span>
+                <strong id="dots-left">16</strong>
+              </div>
+            </div>
+
+            <div class="dots-legend" aria-hidden="true">
+              <span class="dots-legend-item"><span class="dots-dot is-player"></span><span data-i18n="dots.you">You</span></span>
+              <span class="dots-legend-item"><span class="dots-dot is-ai"></span><span data-i18n="dots.ai">AI</span></span>
+            </div>
+
+            <div class="game-actions">
+              <button id="dots-new" class="button button-primary" type="button" data-i18n="dots.newGame">New game</button>
+            </div>
+
+            <p class="game-hint" data-i18n="dots.controls">Click or tap an open line between two dots. Closing a box scores it and gives you another turn. The AI does the same.</p>
+            <p class="game-hint" data-i18n="dots.touch">Touch: tap the middle of an open line.</p>
+            <p class="game-note" data-i18n="dots.note">The best score is the most boxes you have finished with; it is stored only in your browser.</p>
+            <p class="game-next"><a class="text-link" href="boulder.html" data-i18n="dots.nextBoulder">Also try Boulder Dash →</a></p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap dots-notes" id="notes">
+      <div class="section-head">
+        <p class="kicker" data-i18n="dots.notesKicker">Prototype notes</p>
+        <h2 data-i18n="dots.notesTitle">What this one is teaching me</h2>
+        <p class="section-lede" data-i18n="dots.notesLead">Two lessons from a board made of edges.</p>
+      </div>
+
+      <div class="note-grid">
+        <article class="note-card">
+          <span class="note-index">01</span>
+          <h3 data-i18n="dots.note1Title">A box is four edges</h3>
+          <p data-i18n="dots.note1Text">The board stores horizontal and vertical claims separately. A closed box is just four lookups, and a claimed edge can only affect the one or two boxes beside it.</p>
+        </article>
+        <article class="note-card">
+          <span class="note-index">02</span>
+          <h3 data-i18n="dots.note2Title">The third side is a gift</h3>
+          <p data-i18n="dots.note2Text">The AI first takes any box it can close. Otherwise it prefers a move that does not hand over a box with three sides, which is the whole chain-sacrifice game in one sentence.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p data-i18n="footer.note">This site is built with plain HTML, CSS, and JavaScript. No trackers, no build step. The games can use anything.</p>
+      <p><a href="https://github.com/YouKaiGhost/Wild-lightweight-mini-game-creation" data-i18n="footer.repo">Source on GitHub</a> · <a href="games.html" data-i18n="footer.games">All games</a> · <a id="footer-assets-link" href="https://github.com/YouKaiGhost/Wild-lightweight-mini-game-creation/blob/main/assets/README.md" data-i18n="footer.assets">Assets guide</a> · <span data-i18n="footer.license">MIT licensed. Take what is useful.</span></p>
+    </div>
+  </footer>
+
+  <noscript>
+    <p class="noscript">This demo needs JavaScript for the game and the language toggle. / 本 demo 需要 JavaScript 才能运行游戏和切换语言。</p>
+  </noscript>
+
+  <script src="i18n.js"></script>
+  <script src="dots-core.js"></script>
+  <script src="dots.js"></script>
+</body>
+</html>
