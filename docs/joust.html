@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en" data-title-key="meta.joustTitle" data-description-key="meta.joustDescription">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#2f6b4f">
+  <meta name="description" content="A small Joust: flap, climb above the other rider, and knock them from the sky.">
+  <title>Joust, but small — Wild Lightweight Mini-Game Creation</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
+
+  <header class="site-header">
+    <div class="header-inner wrap">
+      <a class="brand" href="index.html" aria-label="Wild Lightweight Mini-Game Creation">
+        <span class="brand-mark" aria-hidden="true">W</span>
+        <span class="brand-name">wild<br><span>mini</span></span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <a href="games.html" class="is-active" data-i18n="nav.games">Games</a>
+        <a href="index.html#log" data-i18n="nav.log">Recreation log</a>
+        <a href="index.html#notes" data-i18n="nav.notes">Design notes</a>
+        <a href="index.html#assets" data-i18n="nav.assets">Assets</a>
+        <a href="index.html#maker" data-i18n="nav.about">About</a>
+      </nav>
+
+      <button id="lang-toggle" class="lang-toggle" type="button" aria-label="Switch to Chinese">
+        <span aria-hidden="true">中文</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="section play-section joust-play" id="play">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker" data-i18n="joust.kicker">Recreation 39</p>
+          <h1 data-i18n="joust.title">Joust, but small</h1>
+          <p class="section-lede" data-i18n="joust.lead">Flap, climb above the other rider, and knock them from the sky.</p>
+        </div>
+
+        <div class="game-layout joust-layout">
+          <div class="game-board joust-board-shell">
+            <div class="joust-board-wrap">
+              <canvas id="joust-canvas" class="joust-canvas" width="800" height="600" tabindex="0" role="application" aria-label="Joust arena. Arrow keys move; up or space flaps." data-i18n-aria-label="joust.boardLabel"></canvas>
+              <div id="joust-overlay" class="game-overlay joust-overlay is-hidden" role="dialog" aria-labelledby="joust-overlay-title" aria-hidden="true">
+                <div class="joust-overlay-card">
+                  <span class="overlay-title" id="joust-overlay-title"></span>
+                  <span class="overlay-text" id="joust-overlay-text"></span>
+                  <div class="joust-overlay-actions">
+                    <button id="joust-overlay-next" class="button button-primary" type="button" data-i18n="joust.nextWave">Next wave</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <p class="game-caption" data-i18n="joust.caption">← / → move · ↑ / Space flap · land on platforms · R new game.</p>
+          </div>
+
+          <aside class="game-panel joust-panel">
+            <div class="joust-status-card">
+              <span class="joust-status-dot" id="joust-status-dot" aria-hidden="true"></span>
+              <span id="joust-status-text" aria-live="polite">Wave 1 / 3 · 2 riders left.</span>
+            </div>
+
+            <p class="joust-best" id="joust-best">Best —</p>
+
+            <div class="score-row joust-stats">
+              <div class="score-box">
+                <span data-i18n="joust.score">Score</span>
+                <strong id="joust-score">0</strong>
+              </div>
+              <div class="score-box">
+                <span data-i18n="joust.lives">Lives</span>
+                <strong id="joust-lives">3</strong>
+              </div>
+              <div class="score-box">
+                <span data-i18n="joust.wave">Wave</span>
+                <strong id="joust-wave">1 / 3</strong>
+              </div>
+            </div>
+
+            <div class="joust-controls" role="group" aria-label="Joust controls" data-i18n-aria-label="joust.padLabel">
+              <button class="joust-control" type="button" data-control="left" aria-label="Move left" data-i18n-aria-label="joust.left">←</button>
+              <button class="joust-control joust-flap" type="button" data-control="flap" aria-label="Flap" data-i18n-aria-label="joust.flap">Flap</button>
+              <button class="joust-control" type="button" data-control="right" aria-label="Move right" data-i18n-aria-label="joust.right">→</button>
+            </div>
+
+            <div class="game-actions">
+              <button id="joust-new" class="button button-primary" type="button" data-i18n="joust.newGame">New game</button>
+            </div>
+
+            <p class="game-hint" data-i18n="joust.controls">← / → move · ↑ or Space flap · R new game. Hit an enemy from above to unseat them; hit from below and you lose a life. Green platforms can be landed on from above.</p>
+            <p class="game-hint" data-i18n="joust.touch">Touch: use left, right, and Flap.</p>
+            <p class="game-note" data-i18n="joust.note">The best score is stored only in your browser.</p>
+            <p class="game-next"><a class="text-link" href="checkers.html" data-i18n="joust.nextCheckers">Also try Checkers →</a></p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap joust-notes" id="notes">
+      <div class="section-head">
+        <p class="kicker" data-i18n="joust.notesKicker">Prototype notes</p>
+        <h2 data-i18n="joust.notesTitle">What this one is teaching me</h2>
+        <p class="section-lede" data-i18n="joust.notesLead">Two lessons from a fight with no ground.</p>
+      </div>
+
+      <div class="note-grid">
+        <article class="note-card">
+          <span class="note-index">01</span>
+          <h3 data-i18n="joust.note1Title">A flap is an impulse</h3>
+          <p data-i18n="joust.note1Text">Flapping sets vertical speed upward instead of adding a continuous push. Gravity pulls it back every frame, so the rhythm comes from the gap between taps, not from holding a button.</p>
+        </article>
+        <article class="note-card">
+          <span class="note-index">02</span>
+          <h3 data-i18n="joust.note2Title">Height decides the joust</h3>
+          <p data-i18n="joust.note2Text">A collision only compares the two centers: the higher rider wins. That one rule removes facing, speed, and health from the duel and makes every approach readable.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p data-i18n="footer.note">This site is built with plain HTML, CSS, and JavaScript. No trackers, no build step. The games can use anything.</p>
+      <p><a href="https://github.com/YouKaiGhost/Wild-lightweight-mini-game-creation" data-i18n="footer.repo">Source on GitHub</a> · <a href="games.html" data-i18n="footer.games">All games</a> · <a id="footer-assets-link" href="https://github.com/YouKaiGhost/Wild-lightweight-mini-game-creation/blob/main/assets/README.md" data-i18n="footer.assets">Assets guide</a> · <span data-i18n="footer.license">MIT licensed. Take what is useful.</span></p>
+    </div>
+  </footer>
+
+  <noscript>
+    <p class="noscript">This demo needs JavaScript for the game and the language toggle. / 本 demo 需要 JavaScript 才能运行游戏和切换语言。</p>
+  </noscript>
+
+  <script src="i18n.js"></script>
+  <script src="joust-core.js"></script>
+  <script src="joust.js"></script>
+</body>
+</html>
