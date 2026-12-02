@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en" data-title-key="meta.chipsTitle" data-description-key="meta.chipsDescription">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#2f6b4f">
+  <meta name="description" content="A small Chip's Challenge: collect chips, find keys, open doors, avoid hazards, and reach the exit.">
+  <title>Chip's Challenge, but small — Wild Lightweight Mini-Game Creation</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
+
+  <header class="site-header">
+    <div class="header-inner wrap">
+      <a class="brand" href="index.html" aria-label="Wild Lightweight Mini-Game Creation">
+        <span class="brand-mark" aria-hidden="true">W</span>
+        <span class="brand-name">wild<br><span>mini</span></span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <a href="games.html" class="is-active" data-i18n="nav.games">Games</a>
+        <a href="index.html#log" data-i18n="nav.log">Recreation log</a>
+        <a href="index.html#notes" data-i18n="nav.notes">Design notes</a>
+        <a href="index.html#assets" data-i18n="nav.assets">Assets</a>
+        <a href="index.html#maker" data-i18n="nav.about">About</a>
+      </nav>
+
+      <button id="lang-toggle" class="lang-toggle" type="button" aria-label="Switch to Chinese">
+        <span aria-hidden="true">中文</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="section play-section chips-play" id="play">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker" data-i18n="chips.kicker">Recreation 40</p>
+          <h1 data-i18n="chips.title">Chip's Challenge, but small</h1>
+          <p class="section-lede" data-i18n="chips.lead">Collect every chip, find the right keys, and reach the exit.</p>
+        </div>
+
+        <div class="game-layout chips-layout">
+          <div class="game-board chips-board-shell">
+            <div class="chips-board-wrap">
+              <canvas id="chips-canvas" class="chips-canvas" width="660" height="484" tabindex="0" role="application" aria-label="Chip's Challenge board. Arrow keys move Chip one tile." data-i18n-aria-label="chips.boardLabel"></canvas>
+              <div id="chips-overlay" class="game-overlay chips-overlay is-hidden" role="dialog" aria-labelledby="chips-overlay-title" aria-hidden="true">
+                <div class="chips-overlay-card">
+                  <span class="overlay-title" id="chips-overlay-title"></span>
+                  <span class="overlay-text" id="chips-overlay-text"></span>
+                  <div class="chips-overlay-actions">
+                    <button id="chips-overlay-next" class="button button-primary" type="button" data-i18n="chips.nextLevel">Next level</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <p class="game-caption" data-i18n="chips.caption">Arrow keys / WASD move one tile · collect all chips to open the exit · R new game.</p>
+          </div>
+
+          <aside class="game-panel chips-panel">
+            <div class="chips-status-card">
+              <span class="chips-status-dot" id="chips-status-dot" aria-hidden="true"></span>
+              <span id="chips-status-text" aria-live="polite">Level 1 / 3 · 4 chips left.</span>
+            </div>
+
+            <p class="chips-best" id="chips-best">Best —</p>
+
+            <div class="score-row chips-stats">
+              <div class="score-box">
+                <span data-i18n="chips.score">Score</span>
+                <strong id="chips-score">0</strong>
+              </div>
+              <div class="score-box">
+                <span data-i18n="chips.chips">Chips</span>
+                <strong id="chips-chips">0 / 4</strong>
+              </div>
+              <div class="score-box">
+                <span data-i18n="chips.lives">Lives</span>
+                <strong id="chips-lives">3</strong>
+              </div>
+            </div>
+
+            <div class="chips-keys">
+              <span class="chips-keys-label" data-i18n="chips.keysLabel">Keys</span>
+              <span class="chips-key is-red"><span class="chips-key-icon" aria-hidden="true"></span><strong id="chips-key-r">0</strong><span data-i18n="chips.keyRed">Red</span></span>
+              <span class="chips-key is-blue"><span class="chips-key-icon" aria-hidden="true"></span><strong id="chips-key-b">0</strong><span data-i18n="chips.keyBlue">Blue</span></span>
+              <span class="chips-key is-yellow"><span class="chips-key-icon" aria-hidden="true"></span><strong id="chips-key-y">0</strong><span data-i18n="chips.keyYellow">Yellow</span></span>
+            </div>
+
+            <div class="chips-dpad" role="group" aria-label="Chip controls" data-i18n-aria-label="chips.padLabel">
+              <button class="chips-move chips-up" type="button" data-dir="up" aria-label="Move up" data-i18n-aria-label="chips.up">↑</button>
+              <button class="chips-move chips-left" type="button" data-dir="left" aria-label="Move left" data-i18n-aria-label="chips.left">←</button>
+              <button class="chips-move chips-down" type="button" data-dir="down" aria-label="Move down" data-i18n-aria-label="chips.down">↓</button>
+              <button class="chips-move chips-right" type="button" data-dir="right" aria-label="Move right" data-i18n-aria-label="chips.right">→</button>
+            </div>
+
+            <div class="game-actions">
+              <button id="chips-new" class="button button-primary" type="button" data-i18n="chips.newGame">New game</button>
+            </div>
+
+            <p class="game-hint" data-i18n="chips.controls">Arrow keys / WASD: move one tile. Chips are collected by walking onto them. Keys go into a small inventory; a matching door spends one key. Water and fire cost a life and restart the level. The exit opens only after every chip is collected.</p>
+            <p class="game-hint" data-i18n="chips.touch">Touch: use the direction pad.</p>
+            <p class="game-note" data-i18n="chips.note">The best score is stored only in your browser.</p>
+            <p class="game-next"><a class="text-link" href="joust.html" data-i18n="chips.nextJoust">Also try Joust →</a></p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap chips-notes" id="notes">
+      <div class="section-head">
+        <p class="kicker" data-i18n="chips.notesKicker">Prototype notes</p>
+        <h2 data-i18n="chips.notesTitle">What this one is teaching me</h2>
+        <p class="section-lede" data-i18n="chips.notesLead">Two lessons from a floor made of rules.</p>
+      </div>
+
+      <div class="note-grid">
+        <article class="note-card">
+          <span class="note-index">01</span>
+          <h3 data-i18n="chips.note1Title">Keys are consumables</h3>
+          <p data-i18n="chips.note1Text">A key is not a permanent ability. Opening a door spends one key and turns the door into floor, so one movement rule handles both the lock and the passage.</p>
+        </article>
+        <article class="note-card">
+          <span class="note-index">02</span>
+          <h3 data-i18n="chips.note2Title">Hazards are a restart button</h3>
+          <p data-i18n="chips.note2Text">Water and fire do not participate in pathfinding. Stepping on one costs a life and reloads the level, with the score rolled back to the level start, so danger is route risk rather than another movement state.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p data-i18n="footer.note">This site is built with plain HTML, CSS, and JavaScript. No trackers, no build step. The games can use anything.</p>
+      <p><a href="https://github.com/YouKaiGhost/Wild-lightweight-mini-game-creation" data-i18n="footer.repo">Source on GitHub</a> · <a href="games.html" data-i18n="footer.games">All games</a> · <a id="footer-assets-link" href="https://github.com/YouKaiGhost/Wild-lightweight-mini-game-creation/blob/main/assets/README.md" data-i18n="footer.assets">Assets guide</a> · <span data-i18n="footer.license">MIT licensed. Take what is useful.</span></p>
+    </div>
+  </footer>
+
+  <noscript>
+    <p class="noscript">This demo needs JavaScript for the game and the language toggle. / 本 demo 需要 JavaScript 才能运行游戏和切换语言。</p>
+  </noscript>
+
+  <script src="i18n.js"></script>
+  <script src="chips-core.js"></script>
+  <script src="chips.js"></script>
+</body>
+</html>
