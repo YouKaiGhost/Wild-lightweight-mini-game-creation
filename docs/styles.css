@@ -1278,6 +1278,7 @@ a:focus-visible {
 .game-card-lode { border-top-color: #d98e3a; }
 .game-card-marble { border-top-color: #65e5ef; }
 .game-card-bomber { border-top-color: #a85bd1; }
+.game-card-lunar { border-top-color: #9de3ea; }
 
 .games-grid > .game-card:last-child:nth-child(3n + 1) {
   grid-column: 2;
@@ -7551,6 +7552,217 @@ a:focus-visible {
   margin-bottom: clamp(24px, 3vw, 34px);
 }
 
+/* Lunar Lander */
+
+.lunar-play {
+  padding-top: clamp(44px, 6vw, 64px);
+}
+
+.lunar-layout {
+  grid-template-columns: minmax(0, 640px) minmax(280px, 340px);
+  align-items: start;
+  justify-content: center;
+}
+
+.lunar-board-shell {
+  width: 100%;
+  max-width: 640px;
+}
+
+.lunar-board-wrap {
+  position: relative;
+  overflow: hidden;
+  border-radius: 22px;
+  background: #070b18;
+  box-shadow: inset 0 0 0 1px rgba(101, 229, 239, 0.14), 0 0 34px rgba(27, 107, 180, 0.12);
+}
+
+.lunar-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  background: #070b18;
+  cursor: crosshair;
+  touch-action: none;
+}
+
+.lunar-canvas:focus-visible {
+  outline: 2px solid rgba(101, 229, 239, 0.72);
+  outline-offset: -2px;
+}
+
+.lunar-panel {
+  justify-content: center;
+}
+
+.lunar-status-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.lunar-status-dot {
+  width: 14px;
+  height: 14px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: var(--yellow);
+  box-shadow: 0 0 0 5px rgba(246, 211, 101, 0.16);
+}
+
+.lunar-status-dot.playing {
+  background: var(--lime);
+  box-shadow: 0 0 0 5px rgba(199, 243, 107, 0.14);
+}
+
+.lunar-status-dot.landed,
+.lunar-status-dot.won {
+  background: #65e5ef;
+  box-shadow: 0 0 0 5px rgba(101, 229, 239, 0.16);
+}
+
+.lunar-status-dot.crashed,
+.lunar-status-dot.over {
+  background: var(--orange);
+  box-shadow: 0 0 0 5px rgba(228, 87, 46, 0.18);
+}
+
+.lunar-status-card span:last-child {
+  color: var(--paper);
+  font-size: 1.03rem;
+  font-weight: 800;
+  line-height: 1.35;
+}
+
+.lunar-best {
+  margin: -8px 0 0;
+  color: rgba(247, 241, 227, 0.52);
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.lunar-stats {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.lunar-stats .score-box {
+  padding: 12px 10px 10px;
+}
+
+.lunar-stats .score-box strong {
+  font-size: 1.22rem;
+  letter-spacing: -0.02em;
+}
+
+.lunar-readout {
+  margin: -6px 0;
+  color: rgba(247, 241, 227, 0.58);
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-align: center;
+}
+
+.lunar-controls {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.lunar-control {
+  display: grid;
+  place-items: center;
+  min-height: 54px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--paper);
+  font: inherit;
+  font-size: 1.25rem;
+  font-weight: 800;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background 0.12s ease, transform 0.12s ease;
+}
+
+.lunar-control:hover,
+.lunar-control:active {
+  background: rgba(101, 229, 239, 0.18);
+  transform: translateY(-1px);
+}
+
+.lunar-control:focus-visible {
+  outline: 3px solid var(--orange);
+  outline-offset: 2px;
+}
+
+.lunar-thrust {
+  color: var(--green-deep);
+  background: var(--lime);
+  font-size: 1.1rem;
+}
+
+.lunar-thrust:hover,
+.lunar-thrust:active {
+  background: #d8ff8f;
+}
+
+.lunar-panel .button:disabled {
+  opacity: 0.42;
+  cursor: default;
+}
+
+.lunar-overlay {
+  z-index: 10;
+  align-items: center;
+  justify-content: center;
+  background: rgba(5, 10, 22, 0.74);
+  transition: opacity 0.18s ease;
+}
+
+.lunar-overlay-card {
+  width: min(340px, 88%);
+  padding: 22px;
+  border: 1px solid rgba(31, 42, 36, 0.14);
+  border-radius: 22px;
+  background: rgba(247, 241, 227, 0.98);
+  box-shadow: var(--shadow);
+  text-align: center;
+}
+
+.lunar-overlay-card .overlay-title {
+  display: block;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  letter-spacing: 0.03em;
+}
+
+.lunar-overlay-card .overlay-text {
+  display: block;
+  max-width: none;
+  margin-top: 8px;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.lunar-overlay-actions {
+  margin-top: 16px;
+}
+
+.lunar-overlay-actions .button {
+  width: 100%;
+}
+
+.lunar-notes .section-head {
+  margin-bottom: clamp(24px, 3vw, 34px);
+}
+
 @media (max-width: 980px) {
   .site-nav {
     gap: 18px;
@@ -7932,6 +8144,20 @@ a:focus-visible {
     margin-inline: auto;
   }
 
+  .lunar-board-shell {
+    width: 100%;
+    max-width: 640px;
+    margin-inline: auto;
+  }
+
+  .lunar-panel {
+    display: flex;
+    align-items: stretch;
+    width: 100%;
+    max-width: 480px;
+    margin-inline: auto;
+  }
+
   .pacman-future-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -8174,6 +8400,10 @@ a:focus-visible {
 
   .bomber-stats .score-box strong {
     font-size: 1.25rem;
+  }
+
+  .lunar-stats .score-box strong {
+    font-size: 1.22rem;
   }
 
   .game-actions {
@@ -8981,6 +9211,45 @@ a:focus-visible {
   }
 
   .bomber-overlay-actions {
+    margin-top: 10px;
+  }
+
+  .lunar-stats .score-box {
+    padding: 8px 7px 6px;
+  }
+
+  .lunar-stats .score-box strong {
+    font-size: 1.1rem;
+  }
+
+  .lunar-controls {
+    gap: 6px;
+  }
+
+  .lunar-control {
+    min-height: 46px;
+    border-radius: 12px;
+    font-size: 1.1rem;
+  }
+
+  .lunar-overlay {
+    padding: 10px;
+  }
+
+  .lunar-overlay-card {
+    width: 94%;
+    padding: 16px 13px;
+  }
+
+  .lunar-overlay-card .overlay-title {
+    font-size: 1.35rem;
+  }
+
+  .lunar-overlay-card .overlay-text {
+    font-size: 0.82rem;
+  }
+
+  .lunar-overlay-actions {
     margin-top: 10px;
   }
 
