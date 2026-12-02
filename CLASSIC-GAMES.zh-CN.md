@@ -8,24 +8,24 @@
 - **工期标记：** `XS` = 一个下午；`S` = 一两天；`M` = 三到五天；`L` = 先别碰。
 - **年份：** 发行年或最早可考年份的近似值，只用来标记年代，不是发行数据库。
 - **这份清单之前已经做过：** 贪吃蛇、乒乓、记忆翻牌、打砖块、中国象棋、国际象棋、扫雷、2048、俄罗斯方块、四子棋、台球、围棋、五子棋、跳一跳、小恐龙、吃豆人、太空侵略者、推箱子、数独、割绳子。
-- **从这份清单里做出来的：** [珠玑妙算](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/mastermind.html)、[小行星](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/asteroids.html)、[Q*bert](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/qbert.html)、[管道梦](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/pipe-dream.html)、[柠檬水摊](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/lemonade.html)、[青蛙过河](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/frogger.html)、[淘金者](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/lode-runner.html)、[疯狂弹珠](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/marble-madness.html)、[炸弹人](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/bomberman.html)、[登月舱](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/lunar-lander.html)。下面表格里对应的行标了**已做**；快速推荐现在只列还没做的。
+- **从这份清单里做出来的：** [珠玑妙算](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/mastermind.html)、[小行星](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/asteroids.html)、[Q*bert](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/qbert.html)、[管道梦](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/pipe-dream.html)、[柠檬水摊](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/lemonade.html)、[青蛙过河](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/frogger.html)、[淘金者](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/lode-runner.html)、[疯狂弹珠](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/marble-madness.html)、[炸弹人](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/bomberman.html)、[登月舱](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/lunar-lander.html)、[寻找 Wumpus](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/wumpus.html)、[十五数码](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/15-puzzle.html)、[黑白棋](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/othello.html)、[马里奥医生](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/dr-mario.html)、[滚石](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/boulder.html)。下面表格里对应的行标了**已做**；快速推荐现在只列还没做的。
 
 ## 快速推荐：最值得先做的十个
 
 | 选择 | 年份 | 能学到什么新东西 | 工期 |
 | --- | --- | --- | --- |
-| **寻找 Wumpus（Hunt the Wumpus）** | 1973 | 隐藏地图和命令循环，换一种界面挑战。 | S |
-| **十五数码（15-puzzle）** | 1880 | 一个空格、一张滑动棋盘和一个可解性检查。 | XS |
-| **黑白棋（Othello / Reversi）** | 1883 | 翻转规则和一个小型启发式 AI。 | S |
-| **马里奥医生（Dr. Mario）** | 1990 | 固定棋盘上的下落式颜色匹配。 | S |
-| **滚石（Boulder Dash）** | 1984 | 格子上的落石、泥土和资源路线。 | M |
 | **点格棋（Dots and Boxes）** | 1889/1890 年代 | 画线、围格子，还要避免送出一条长链。 | S |
 | **导弹指挥官（Missile Command）** | 1980 | 点击拦截点，拦住落向城市的弹道。 | S |
-| **骑士对决（Joust）** | 1982 | 拍翼物理和上下方碰撞规则。 | M |
 | **西洋跳棋（Checkers）** | 古代 | 强制吃子和一个小型搜索。 | S |
+| **骑士对决（Joust）** | 1982 | 拍翼物理和上下方碰撞规则。 | M |
+| **芯片挑战（Chip's Challenge）** | 1989 | 格子标记、钥匙和危险规则。 | M |
+| **尼姆游戏（Nim）** | 古代 | 从几堆里取东西；XOR 策略和反规则。 | XS |
 | **蜈蚣（Centipede）** | 1980 | 跟随路径的身体和会变化的场地。 | M |
+| **海战棋（Battleship）** | 1931 | 隐藏状态和“搜索/锁定”AI。 | S |
+| **纸牌接龙（Klondike solitaire）** | 1990 | 牌堆和拖放的合法走法界面。 | M |
+| **关灯游戏（Lights Out）** | 1995 | 翻转谜题和奇偶性，不靠反应。 | XS |
 
-如果只做一款：**寻找 Wumpus**。如果想最快做完：**十五数码**。如果想要一种新的谜题：**滚石**或**马里奥医生**。
+如果只做一款：**点格棋**。如果想最快做完：**尼姆游戏**。如果想要一种新的谜题：**芯片挑战**或**关灯游戏**。
 
 ## 1. 一屏街机动作
 
@@ -49,16 +49,16 @@
 
 | 游戏 | 一屏钩子 | 新学到的东西 | 工期 |
 | --- | --- | --- | --- |
-| **十五数码（15-puzzle）**（1880） | 通过一个空格滑动数字，把棋盘排好。 | 打乱奇偶性和可解性检查。 | XS |
+| **十五数码（15-puzzle）**（1880，已做） | 通过一个空格滑动数字，把棋盘排好。 | 打乱奇偶性和可解性检查。 | XS |
 | **珠玑妙算（Mastermind）**（1970，已做） | 根据“位置对”和“颜色对”猜出隐藏密码。 | 反馈、推理和出题 AI。 | XS |
 | **麻将接龙（Mahjong solitaire）**（约 1981） | 从分层牌阵里移走成对牌。 | 分层匹配和可解性。 | M |
-| **滚石（Boulder Dash）**（1984） | 挖泥土、吃钻石，小心落石。 | 会下落的地形和资源路线。 | M |
+| **滚石（Boulder Dash）**（1984，已做） | 挖泥土、吃钻石，小心落石。 | 会下落的地形和资源路线。 | M |
 | **淘金者（Lode Runner）**（1983，已做） | 跑、爬、挖洞，把守卫困住。 | 梯子、临时地形和一个简单守卫。 | M |
 | **同色消除（SameGame）**（1985） | 消掉相连的同色块，让棋盘塌下来。 | 洪水填充、重力和分数规划。 | S |
 | **管道梦（Pipe Dream）**（1989，已做） | 在水流到终点前摆好管道。 | 路径连通和实时计时。 | S |
 | **芯片挑战（Chip's Challenge）**（1989） | 用钥匙、门和机关解一屏一屏的格子谜题。 | 格子标记、钥匙和危险规则。 | M |
 | **Klax**（1989） | 接住落下的方块，在架子上摆出连线。 | 接住、堆放、连线判定。 | M |
-| **马里奥医生（Dr. Mario）**（1990） | 扔下双色胶囊，清掉病毒。 | 下落式颜色匹配和固定棋盘。 | S |
+| **马里奥医生（Dr. Mario）**（1990，已做） | 扔下双色胶囊，清掉病毒。 | 下落式颜色匹配和固定棋盘。 | S |
 | **魔法气泡（Puyo Puyo）**（1991） | 组出连锁消除，和对手互相压制。 | 连锁反应和连击计分。 | M |
 | **泡泡龙益智（Puzzle Bobble）**（1994） | 瞄准泡泡、三消、让整片掉下来。 | 瞄准、六边形格子和成片移除。 | M |
 | **关灯游戏（Lights Out）**（1995） | 点一盏灯会翻转十字，直到全灭。 | 翻转谜题和奇偶性，不靠反应。 | XS |
@@ -68,7 +68,7 @@
 | 游戏 | 一屏钩子 | 新学到的东西 | 工期 |
 | --- | --- | --- | --- |
 | **井字棋（Tic-tac-toe / OXO）**（1952） | 3 × 3 棋盘上连成三子。 | Minimax，以及完美玩家为什么总是和棋。 | XS |
-| **黑白棋（Othello / Reversi）**（1883） | 放一枚棋子，翻转所有被夹住的线。 | 翻转规则和一个小型启发式 AI。 | S |
+| **黑白棋（Othello / Reversi）**（1883，已做） | 放一枚棋子，翻转所有被夹住的线。 | 翻转规则和一个小型启发式 AI。 | S |
 | **西洋跳棋（Checkers）**（古代） | 斜走、强制吃子、升王。 | 着法生成和带强制吃子的搜索。 | S |
 | **点格棋（Dots and Boxes）**（1889/1890 年代） | 画线、围格子，还要避免送出一条长链。 | 棋盘占领和“牺牲链”策略。 | S |
 | **海战棋（Battleship）**（1931） | 藏好舰队，再搜索并击沉对方。 | 隐藏状态和“搜索/锁定”AI。 | S |
@@ -82,7 +82,7 @@
 | **汉谟拉比（Hammurabi）**（1968） | 分配粮食和土地，然后熬过收成。 | 资源分配和随机事件。 | S |
 | **生命游戏（Game of Life）**（1970） | 画细胞，看细胞自动机演化。 | 邻居规则，以及“没有胜负的玩具”。 | XS |
 | **俄勒冈之旅（Oregon Trail）**（1971） | 一路向西，管理食物、健康和延误。 | 状态资源和事件写作。 | M |
-| **寻找 Wumpus（Hunt the Wumpus）**（1973） | 摸黑探索房间，读警告，射出一支箭。 | 隐藏地图、推理和命令解析。 | S |
+| **寻找 Wumpus（Hunt the Wumpus）**（1973，已做） | 摸黑探索房间，读警告，射出一支箭。 | 隐藏地图、推理和命令解析。 | S |
 | **柠檬水摊（Lemonade Stand）**（1973，已做） | 定价、进货、看天气，等每日结算。 | 经济、库存和日报表。 | S |
 | **巨洞冒险 / Zork**（1976–77） | 探索房间、收集物品、解文字谜题。 | 房间、物品栏和一个很小的命令解析器。 | M |
 | **Rogue**（1980） | 一回合一步地探索随机地牢。 | 程序生成房间和回合制战斗。 | M/L |
@@ -104,41 +104,41 @@
 
 - **打砖块进阶（Arkanoid）**（1986）：打砖块加道具和 Boss。**S。**
 - **Columns**（1990）：俄罗斯方块加颜色匹配。**S。**
-- **黑白棋（Othello）**（1883）：四子棋级别的 AI 加翻转规则。**S。**
+- **西洋跳棋（Checkers）**（古代）：四子棋级别的搜索加强制吃子。**S。**
 - **海战棋（Battleship）**（1931）：扫雷式推理加隐藏舰队。**S。**
 
 ## 按心情挑
 
 - **想要动起来：** 骑士对决、越野摩托、导弹指挥官、蜈蚣。
-- **想要解谜：** 十五数码、马里奥医生、关灯游戏、芯片挑战。
-- **想要 AI：** 黑白棋、西洋跳棋、海战棋、井字棋。
-- **想要新界面：** 寻找 Wumpus、纸牌接龙、点格棋。
+- **想要解谜：** 芯片挑战、关灯游戏、Klax、泡泡龙益智。
+- **想要 AI：** 西洋跳棋、海战棋、井字棋。
+- **想要新界面：** 纸牌接龙、点格棋、海战棋。
 - **想要非动作：** 汉谟拉比、俄勒冈之旅、生命游戏。
-- **想今晚做完：** 十五数码、尼姆游戏、井字棋、关灯游戏。
+- **想今晚做完：** 尼姆游戏、井字棋、关灯游戏、点格棋。
 
 ## 复用地图：已经有什么
 
 | 已有系统 | 做过的游戏 | 可以支撑 |
 | --- | --- | --- |
 | 固定步物理 | 乒乓、打砖块、太空侵略者、割绳子、小行星、青蛙过河、登月舱、疯狂弹珠 | 骑士对决、越野摩托、导弹指挥官 |
-| 网格和瓦片地图 | 扫雷、推箱子、2048、俄罗斯方块、Q*bert、管道梦、淘金者、炸弹人 | 芯片挑战、马里奥医生、滚石 |
-| 回合制 AI | 国际象棋、中国象棋、围棋、五子棋、四子棋 | 黑白棋、西洋跳棋、海战棋、井字棋 |
-| 下落和堆叠 | 俄罗斯方块、2048 | 马里奥医生、Klax、魔法气泡、泡泡龙益智 |
-| 画布指针操作 | 台球、割绳子 | 导弹指挥官、打鸭子、泡泡龙益智 |
-| 数据型界面 | 数独、记忆翻牌、扫雷、珠玑妙算、柠檬水摊 | 纸牌接龙、寻找 Wumpus、点格棋 |
+| 网格和瓦片地图 | 扫雷、推箱子、2048、俄罗斯方块、Q*bert、管道梦、淘金者、炸弹人、滚石、马里奥医生 | 芯片挑战、Klax、同色消除 |
+| 回合制 AI | 国际象棋、中国象棋、围棋、五子棋、四子棋、黑白棋 | 西洋跳棋、海战棋、井字棋、尼姆游戏 |
+| 下落和堆叠 | 俄罗斯方块、2048、马里奥医生 | Klax、魔法气泡、泡泡龙益智 |
+| 画布指针操作 | 台球、割绳子、黑白棋 | 导弹指挥官、打鸭子、点格棋 |
+| 数据型界面 | 数独、记忆翻牌、扫雷、珠玑妙算、柠檬水摊、寻找 Wumpus、十五数码 | 纸牌接龙、点格棋、海战棋 |
 | 无尽生成 | 小恐龙、青蛙过河 | 越野摩托、蜈蚣波次 |
 
-最快的做法通常是 **一个新系统 + 两个复用系统**。例如：滚石是推箱子式格子地图 + 下落地形 + 资源路线；黑白棋是四子棋的棋盘 AI + 连线翻转。
+最快的做法通常是 **一个新系统 + 两个复用系统**。例如：点格棋是棋盘占领 + 画线界面 + 连锁计分；导弹指挥官是画布指针操作 + 下落弹道 + 有限弹药。
 
 ## 建议的五款顺序
 
-1. **十五数码**——XS。最便宜的棋盘状态练习：打乱奇偶性和可解性检查。
-2. **黑白棋**——S。给棋盘游戏架加入连线翻转和一个小型启发式。
-3. **寻找 Wumpus**——S。用隐藏地图和命令循环彻底换一种界面。
-4. **马里奥医生**——S。复用下落方块，加入固定棋盘上的颜色匹配。
-5. **滚石**——M。复用瓦片地图，加入下落地形和资源路线。
+1. **点格棋**——S。棋盘占领、画线界面和连锁计分，再加一种不同的棋盘 AI。
+2. **导弹指挥官**——S。复用画布指针操作，加入下落弹道和有限弹药。
+3. **西洋跳棋**——S。带强制吃子的着法生成和一个小型搜索。
+4. **骑士对决**——M。拍翼物理和上下方碰撞规则。
+5. **芯片挑战**——M。一屏内的格子标记、钥匙、门和危险。
 
-这个顺序从最小的一步开始，在棋盘、谜题和界面之间交替，把最大的系统变化留到最后。
+这个顺序在棋盘、动作、棋盘、动作和谜题之间交替，把最大的瓦片系统留到最后。
 
 ## 先别从这些开始
 
