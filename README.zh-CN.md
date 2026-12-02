@@ -6,7 +6,7 @@
 
 一个新手用来练习小游戏和经典复刻的公开工坊——不限语言，不限引擎。这里的一切都刻意保持轻量：一屏、一个机制、一口气能玩完。
 
-[全部游戏](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/games.html) · [试玩贪吃蛇](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/) · [试玩乒乓](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/pong.html) · [试玩记忆翻牌](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/memory.html) · [试玩打砖块](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/breakout.html) · [试玩中国象棋](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/xiangqi.html) · [试玩国际象棋](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/chess.html) · [试玩扫雷](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/minesweeper.html) · [试玩 2048](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/2048.html) · [试玩俄罗斯方块](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/tetris.html) · [试玩四子棋](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/connect4.html) · [试玩台球](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/pool.html) · [试玩围棋](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/go.html) · [试玩五子棋](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/gomoku.html) · [试玩跳一跳](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/jump.html) · [试玩小恐龙](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/dino.html) · [试玩吃豆人](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/pacman.html) · [试玩太空侵略者](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/invaders.html) · [试玩推箱子](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/sokoban.html) · [试玩数独](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/sudoku.html) · [试玩割绳子](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/cut-rope.html) · [试玩珠玑妙算](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/mastermind.html) · [试玩小行星](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/asteroids.html) · [试玩 Q*bert](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/qbert.html) · [试玩管道梦](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/pipe-dream.html) · [试玩柠檬水摊](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/lemonade.html) · [设计笔记](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/#notes) · [资源说明](assets/README.zh-CN.md) · [反馈笔记](FEEDBACK.zh-CN.md)
+[全部游戏](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/games.html) · [试玩贪吃蛇](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/) · [试玩乒乓](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/pong.html) · [试玩记忆翻牌](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/memory.html) · [试玩打砖块](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/breakout.html) · [试玩中国象棋](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/xiangqi.html) · [试玩国际象棋](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/chess.html) · [试玩扫雷](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/minesweeper.html) · [试玩 2048](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/2048.html) · [试玩俄罗斯方块](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/tetris.html) · [试玩四子棋](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/connect4.html) · [试玩台球](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/pool.html) · [试玩围棋](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/go.html) · [试玩五子棋](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/gomoku.html) · [试玩跳一跳](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/jump.html) · [试玩小恐龙](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/dino.html) · [试玩吃豆人](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/pacman.html) · [试玩太空侵略者](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/invaders.html) · [试玩推箱子](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/sokoban.html) · [试玩数独](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/sudoku.html) · [试玩割绳子](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/cut-rope.html) · [试玩珠玑妙算](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/mastermind.html) · [试玩小行星](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/asteroids.html) · [试玩 Q*bert](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/qbert.html) · [试玩管道梦](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/pipe-dream.html) · [试玩柠檬水摊](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/lemonade.html) · [试玩青蛙过河](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/frogger.html) · [设计笔记](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/#notes) · [资源说明](assets/README.zh-CN.md) · [反馈笔记](FEEDBACK.zh-CN.md)
 
 ---
 
@@ -24,9 +24,9 @@
 
 ## 不限语言，不限引擎
 
-这个工坊刻意不绑定引擎。当前的贪吃蛇、乒乓、记忆翻牌、打砖块、中国象棋、国际象棋、扫雷、2048、俄罗斯方块、四子棋、台球、围棋、五子棋、跳一跳、小恐龙、吃豆人、太空侵略者、推箱子、数独、割绳子、珠玑妙算、小行星、Q*bert、管道梦和柠檬水摊 demo 用原生网页技术，只是因为它们到处都能跑；那是一个例子，不是要求。Godot、Unity、Unreal、Pygame、LÖVE、Raylib、终端，甚至某个在 itch.io 上捡到的奇怪小引擎——只要能帮你做完一屏，都可以放进来。
+这个工坊刻意不绑定引擎。当前的贪吃蛇、乒乓、记忆翻牌、打砖块、中国象棋、国际象棋、扫雷、2048、俄罗斯方块、四子棋、台球、围棋、五子棋、跳一跳、小恐龙、吃豆人、太空侵略者、推箱子、数独、割绳子、珠玑妙算、小行星、Q*bert、管道梦、柠檬水摊和青蛙过河 demo 用原生网页技术，只是因为它们到处都能跑；那是一个例子，不是要求。Godot、Unity、Unreal、Pygame、LÖVE、Raylib、终端，甚至某个在 itch.io 上捡到的奇怪小引擎——只要能帮你做完一屏，都可以放进来。
 
-- **当前 demo：** `docs/`——双语页面、游戏索引，以及可玩的贪吃蛇、乒乓、记忆翻牌、打砖块、中国象棋、国际象棋、扫雷、2048、俄罗斯方块、四子棋、台球、围棋、五子棋、跳一跳、小恐龙、吃豆人、太空侵略者、推箱子、数独、割绳子、珠玑妙算、小行星、Q*bert、管道梦和柠檬水摊复刻。
+- **当前 demo：** `docs/`——双语页面、游戏索引，以及可玩的贪吃蛇、乒乓、记忆翻牌、打砖块、中国象棋、国际象棋、扫雷、2048、俄罗斯方块、四子棋、台球、围棋、五子棋、跳一跳、小恐龙、吃豆人、太空侵略者、推箱子、数独、割绳子、珠玑妙算、小行星、Q*bert、管道梦、柠檬水摊和青蛙过河复刻。
 - **以后的原型：** 放在 [`games/`](games/) 下，一个游戏一个文件夹；README 写清语言、引擎、启动方式、操作和资源署名。
 - **古早小游戏清单：** [`CLASSIC-GAMES.zh-CN.md`](CLASSIC-GAMES.zh-CN.md)——46 个适合挖成下一款一屏原型的古早小游戏，其中前五个已经做出来了。
 - **共享资源：** [`assets/`](assets/)——图片、音频、字体、模型、参考资料和许可证记录。
@@ -35,7 +35,7 @@
 
 ## 试玩当前 demo
 
-Demo 包括小号贪吃蛇、乒乓、记忆翻牌、打砖块、中国象棋、国际象棋、扫雷、2048、俄罗斯方块、四子棋、台球、围棋、五子棋、跳一跳、小恐龙、吃豆人、太空侵略者、推箱子、数独、割绳子、珠玑妙算、小行星、Q*bert、管道梦和柠檬水摊，支持键盘和触屏。
+Demo 包括小号贪吃蛇、乒乓、记忆翻牌、打砖块、中国象棋、国际象棋、扫雷、2048、俄罗斯方块、四子棋、台球、围棋、五子棋、跳一跳、小恐龙、吃豆人、太空侵略者、推箱子、数独、割绳子、珠玑妙算、小行星、Q*bert、管道梦、柠檬水摊和青蛙过河，支持键盘和触屏。
 
 - **游戏索引：** <https://youkaighost.github.io/Wild-lightweight-mini-game-creation/games.html>
 - **在线站点：** <https://youkaighost.github.io/Wild-lightweight-mini-game-creation/>
@@ -63,6 +63,7 @@ Demo 包括小号贪吃蛇、乒乓、记忆翻牌、打砖块、中国象棋、
 - **Q*bert：** <https://youkaighost.github.io/Wild-lightweight-mini-game-creation/qbert.html>
 - **管道梦：** <https://youkaighost.github.io/Wild-lightweight-mini-game-creation/pipe-dream.html>
 - **柠檬水摊：** <https://youkaighost.github.io/Wild-lightweight-mini-game-creation/lemonade.html>
+- **青蛙过河：** <https://youkaighost.github.io/Wild-lightweight-mini-game-creation/frogger.html>
 - **本地运行：** 直接打开 `docs/index.html`、`docs/games.html` 或任意游戏页面，或者起一个很小的服务器：
 
 ```bash
@@ -125,6 +126,7 @@ python3 -m http.server 8000 --directory docs
 | Q*bert | 可玩 · v0.1 | 等距跳跃、砖块翻转、一个下行敌人和三个轮次 |
 | 管道梦 | 可玩 · v0.1 | 限时放置、旋转、位掩码连通性和流动路径 |
 | 柠檬水摊 | 可玩 · v0.1 | 定价、库存、天气、十份日报和本地最佳最终现金 |
+| 青蛙过河 | 可玩 · v0.1 | 移动木头和汽车、三个家、三个关卡和本地最高分 |
 
 游戏会一直留在队列里，直到能玩，而不是直到完美。
 
