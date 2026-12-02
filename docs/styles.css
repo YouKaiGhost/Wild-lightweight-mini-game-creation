@@ -1274,6 +1274,7 @@ a:focus-visible {
 .game-card-qbert { border-top-color: #f3c24f; }
 .game-card-pipe { border-top-color: #54a7d9; }
 .game-card-lemonade { border-top-color: #f6d365; }
+.game-card-frogger { border-top-color: #4ec9d9; }
 
 .games-grid > .game-card:last-child:nth-child(3n + 1) {
   grid-column: 2;
@@ -6677,6 +6678,215 @@ a:focus-visible {
   margin-bottom: clamp(24px, 3vw, 34px);
 }
 
+/* Frogger */
+
+.frogger-play {
+  padding-top: clamp(44px, 6vw, 64px);
+}
+
+.frogger-layout {
+  grid-template-columns: minmax(0, 560px) minmax(280px, 340px);
+  align-items: start;
+  justify-content: center;
+}
+
+.frogger-board-shell {
+  width: 100%;
+  max-width: 560px;
+}
+
+.frogger-board-wrap {
+  position: relative;
+  overflow: hidden;
+  border-radius: 22px;
+  background: #071b16;
+  box-shadow: inset 0 0 0 1px rgba(101, 229, 239, 0.14), 0 18px 40px rgba(4, 17, 22, 0.24);
+}
+
+.frogger-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  background: #071b16;
+  cursor: pointer;
+  touch-action: none;
+}
+
+.frogger-canvas:focus-visible {
+  outline: 3px solid var(--orange);
+  outline-offset: -3px;
+}
+
+.frogger-panel {
+  justify-content: center;
+}
+
+.frogger-status-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.frogger-status-dot {
+  width: 14px;
+  height: 14px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: var(--yellow);
+  box-shadow: 0 0 0 5px rgba(246, 211, 101, 0.16);
+}
+
+.frogger-status-dot.playing {
+  background: var(--lime);
+  box-shadow: 0 0 0 5px rgba(199, 243, 107, 0.14);
+}
+
+.frogger-status-dot.levelclear {
+  background: #65e5ef;
+  box-shadow: 0 0 0 5px rgba(101, 229, 239, 0.16);
+}
+
+.frogger-status-dot.won {
+  background: #f6d365;
+  box-shadow: 0 0 0 5px rgba(246, 211, 101, 0.18);
+}
+
+.frogger-status-dot.over {
+  background: var(--orange);
+  box-shadow: 0 0 0 5px rgba(228, 87, 46, 0.18);
+}
+
+.frogger-status-card span:last-child {
+  color: var(--paper);
+  font-size: 1.03rem;
+  font-weight: 800;
+  line-height: 1.35;
+}
+
+.frogger-stats {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.frogger-stats .score-box {
+  padding: 12px 10px 10px;
+}
+
+.frogger-stats .score-box strong {
+  font-size: 1.25rem;
+  letter-spacing: -0.02em;
+}
+
+.frogger-dpad {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(2, 1fr);
+  gap: 7px;
+  width: min(210px, 100%);
+  margin-inline: auto;
+}
+
+.frogger-hop {
+  display: grid;
+  place-items: center;
+  min-height: 54px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--paper);
+  font: inherit;
+  font-size: 1.25rem;
+  font-weight: 800;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background 0.12s ease, transform 0.12s ease;
+}
+
+.frogger-hop:hover,
+.frogger-hop:active {
+  background: rgba(101, 229, 239, 0.18);
+  transform: translateY(-1px);
+}
+
+.frogger-hop:focus-visible {
+  outline: 3px solid var(--orange);
+  outline-offset: 2px;
+}
+
+.frogger-hop-up {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.frogger-hop-left {
+  grid-column: 1;
+  grid-row: 2;
+}
+
+.frogger-hop-down {
+  grid-column: 2;
+  grid-row: 2;
+}
+
+.frogger-hop-right {
+  grid-column: 3;
+  grid-row: 2;
+}
+
+.frogger-panel .button:disabled {
+  opacity: 0.42;
+  cursor: default;
+}
+
+.frogger-overlay {
+  z-index: 10;
+  align-items: center;
+  justify-content: center;
+  background: rgba(4, 17, 22, 0.74);
+  transition: opacity 0.18s ease;
+}
+
+.frogger-overlay-card {
+  width: min(340px, 88%);
+  padding: 22px;
+  border: 1px solid rgba(31, 42, 36, 0.14);
+  border-radius: 22px;
+  background: rgba(247, 241, 227, 0.98);
+  box-shadow: var(--shadow);
+  text-align: center;
+}
+
+.frogger-overlay-card .overlay-title {
+  display: block;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  letter-spacing: 0.03em;
+}
+
+.frogger-overlay-card .overlay-text {
+  display: block;
+  max-width: none;
+  margin-top: 8px;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.frogger-overlay-actions {
+  margin-top: 16px;
+}
+
+.frogger-overlay-actions .button {
+  width: 100%;
+}
+
+.frogger-notes .section-head {
+  margin-bottom: clamp(24px, 3vw, 34px);
+}
+
 @media (max-width: 980px) {
   .site-nav {
     gap: 18px;
@@ -7002,6 +7212,20 @@ a:focus-visible {
     margin-inline: auto;
   }
 
+  .frogger-board-shell {
+    width: 100%;
+    max-width: 560px;
+    margin-inline: auto;
+  }
+
+  .frogger-panel {
+    display: flex;
+    align-items: stretch;
+    width: 100%;
+    max-width: 480px;
+    margin-inline: auto;
+  }
+
   .pacman-future-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -7228,6 +7452,10 @@ a:focus-visible {
 
   .lemonade-stats .score-box strong {
     font-size: 1.05rem;
+  }
+
+  .frogger-stats .score-box strong {
+    font-size: 1.25rem;
   }
 
   .game-actions {
@@ -7870,6 +8098,46 @@ a:focus-visible {
   }
 
   .lemonade-overlay-actions {
+    margin-top: 10px;
+  }
+
+  .frogger-stats .score-box {
+    padding: 8px 7px 6px;
+  }
+
+  .frogger-stats .score-box strong {
+    font-size: 1.15rem;
+  }
+
+  .frogger-dpad {
+    width: 180px;
+    gap: 6px;
+  }
+
+  .frogger-hop {
+    min-height: 46px;
+    border-radius: 12px;
+    font-size: 1.1rem;
+  }
+
+  .frogger-overlay {
+    padding: 10px;
+  }
+
+  .frogger-overlay-card {
+    width: 94%;
+    padding: 16px 13px;
+  }
+
+  .frogger-overlay-card .overlay-title {
+    font-size: 1.35rem;
+  }
+
+  .frogger-overlay-card .overlay-text {
+    font-size: 0.82rem;
+  }
+
+  .frogger-overlay-actions {
     margin-top: 10px;
   }
 
