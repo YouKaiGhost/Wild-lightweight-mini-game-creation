@@ -1279,6 +1279,7 @@ a:focus-visible {
 .game-card-marble { border-top-color: #65e5ef; }
 .game-card-bomber { border-top-color: #a85bd1; }
 .game-card-lunar { border-top-color: #9de3ea; }
+.game-card-wumpus { border-top-color: #c7f36b; }
 
 .games-grid > .game-card:last-child:nth-child(3n + 1) {
   grid-column: 2;
@@ -7763,6 +7764,309 @@ a:focus-visible {
   margin-bottom: clamp(24px, 3vw, 34px);
 }
 
+/* Hunt the Wumpus */
+
+.wumpus-play {
+  padding-top: clamp(44px, 6vw, 64px);
+}
+
+.wumpus-layout {
+  grid-template-columns: minmax(0, 620px) minmax(280px, 340px);
+  align-items: start;
+  justify-content: center;
+}
+
+.wumpus-board-shell {
+  width: 100%;
+  max-width: 620px;
+}
+
+.wumpus-board-wrap {
+  position: relative;
+  overflow: hidden;
+  border-radius: 22px;
+  background: #030807;
+  box-shadow: inset 0 0 0 1px rgba(199, 243, 107, 0.12), 0 18px 40px rgba(2, 7, 6, 0.3);
+}
+
+.wumpus-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 18 / 13;
+  background: #030807;
+  cursor: crosshair;
+  touch-action: none;
+}
+
+.wumpus-canvas:focus-visible {
+  outline: 3px solid var(--orange);
+  outline-offset: -3px;
+}
+
+.wumpus-terminal {
+  margin-top: 10px;
+  padding: 12px;
+  border: 1px solid rgba(199, 243, 107, 0.12);
+  border-radius: 16px;
+  background: #050d0b;
+}
+
+.wumpus-log {
+  height: 132px;
+  overflow-y: auto;
+  padding: 2px 4px 8px;
+  scrollbar-color: rgba(199, 243, 107, 0.28) transparent;
+}
+
+.wumpus-line {
+  margin: 0 0 4px;
+  color: rgba(223, 245, 230, 0.78);
+  font-family: "DejaVu Sans Mono", "SFMono-Regular", Consolas, monospace;
+  font-size: 0.76rem;
+  line-height: 1.45;
+}
+
+.wumpus-line.is-command {
+  margin-top: 8px;
+  color: #c7f36b;
+  font-weight: 800;
+}
+
+.wumpus-line.is-warn {
+  color: #f6d365;
+}
+
+.wumpus-line.is-danger {
+  color: #ff9d7c;
+}
+
+.wumpus-line.is-weird {
+  color: #c9a7ff;
+}
+
+.wumpus-line.is-win {
+  color: #9ff0b1;
+  font-weight: 800;
+}
+
+.wumpus-line.is-muted {
+  color: rgba(223, 245, 230, 0.44);
+  font-style: italic;
+}
+
+.wumpus-form {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  border-top: 1px solid rgba(199, 243, 107, 0.1);
+  padding-top: 10px;
+}
+
+.wumpus-prompt {
+  color: #c7f36b;
+  font-family: "DejaVu Sans Mono", "SFMono-Regular", Consolas, monospace;
+  font-size: 0.86rem;
+  font-weight: 800;
+}
+
+.wumpus-input {
+  width: 100%;
+  min-width: 0;
+  padding: 8px 2px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: #f7f1e3;
+  font-family: "DejaVu Sans Mono", "SFMono-Regular", Consolas, monospace;
+  font-size: 0.82rem;
+  outline: none;
+}
+
+.wumpus-input::placeholder {
+  color: rgba(223, 245, 230, 0.3);
+}
+
+.wumpus-send {
+  min-height: 38px;
+  padding: 8px 14px;
+  font-size: 0.72rem;
+}
+
+.wumpus-panel {
+  justify-content: center;
+}
+
+.wumpus-status-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.wumpus-status-dot {
+  width: 14px;
+  height: 14px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: var(--lime);
+  box-shadow: 0 0 0 5px rgba(199, 243, 107, 0.14);
+}
+
+.wumpus-status-dot.aiming {
+  background: var(--yellow);
+  box-shadow: 0 0 0 5px rgba(246, 211, 101, 0.16);
+}
+
+.wumpus-status-dot.won {
+  background: #65e5ef;
+  box-shadow: 0 0 0 5px rgba(101, 229, 239, 0.16);
+}
+
+.wumpus-status-dot.over {
+  background: var(--orange);
+  box-shadow: 0 0 0 5px rgba(228, 87, 46, 0.18);
+}
+
+.wumpus-status-card span:last-child {
+  color: var(--paper);
+  font-size: 1.03rem;
+  font-weight: 800;
+  line-height: 1.35;
+}
+
+.wumpus-best {
+  margin: -8px 0 0;
+  color: rgba(247, 241, 227, 0.52);
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.wumpus-stats {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.wumpus-stats .score-box {
+  padding: 12px 10px 10px;
+}
+
+.wumpus-stats .score-box strong {
+  font-size: 1.22rem;
+  letter-spacing: -0.02em;
+}
+
+.wumpus-room-label {
+  margin: 0;
+  color: rgba(247, 241, 227, 0.62);
+  font-size: 0.73rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-align: center;
+}
+
+.wumpus-rooms {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  min-height: 52px;
+}
+
+.wumpus-room {
+  display: grid;
+  place-items: center;
+  min-height: 48px;
+  border: 1px solid rgba(246, 211, 101, 0.42);
+  border-radius: 12px;
+  background: rgba(246, 211, 101, 0.09);
+  color: var(--paper);
+  font: inherit;
+  font-size: 1.02rem;
+  font-weight: 800;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background 0.12s ease, transform 0.12s ease;
+}
+
+.wumpus-room:hover,
+.wumpus-room:active {
+  background: rgba(246, 211, 101, 0.2);
+  transform: translateY(-1px);
+}
+
+.wumpus-room:focus-visible {
+  outline: 3px solid var(--orange);
+  outline-offset: 2px;
+}
+
+.wumpus-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.wumpus-actions .button {
+  width: 100%;
+  padding-inline: 10px;
+  font-size: 0.78rem;
+}
+
+.wumpus-panel .button:disabled {
+  opacity: 0.38;
+  cursor: default;
+  transform: none;
+}
+
+.wumpus-overlay {
+  z-index: 10;
+  align-items: center;
+  justify-content: center;
+  background: rgba(3, 8, 7, 0.76);
+  transition: opacity 0.18s ease;
+}
+
+.wumpus-overlay-card {
+  width: min(340px, 88%);
+  padding: 22px;
+  border: 1px solid rgba(31, 42, 36, 0.14);
+  border-radius: 22px;
+  background: rgba(247, 241, 227, 0.98);
+  box-shadow: var(--shadow);
+  text-align: center;
+}
+
+.wumpus-overlay-card .overlay-title {
+  display: block;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  letter-spacing: 0.03em;
+}
+
+.wumpus-overlay-card .overlay-text {
+  display: block;
+  max-width: none;
+  margin-top: 8px;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.wumpus-overlay-actions {
+  margin-top: 16px;
+}
+
+.wumpus-overlay-actions .button {
+  width: 100%;
+}
+
+.wumpus-notes .section-head {
+  margin-bottom: clamp(24px, 3vw, 34px);
+}
+
 @media (max-width: 980px) {
   .site-nav {
     gap: 18px;
@@ -8158,6 +8462,20 @@ a:focus-visible {
     margin-inline: auto;
   }
 
+  .wumpus-board-shell {
+    width: 100%;
+    max-width: 620px;
+    margin-inline: auto;
+  }
+
+  .wumpus-panel {
+    display: flex;
+    align-items: stretch;
+    width: 100%;
+    max-width: 480px;
+    margin-inline: auto;
+  }
+
   .pacman-future-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -8403,6 +8721,10 @@ a:focus-visible {
   }
 
   .lunar-stats .score-box strong {
+    font-size: 1.22rem;
+  }
+
+  .wumpus-stats .score-box strong {
     font-size: 1.22rem;
   }
 
@@ -9250,6 +9572,62 @@ a:focus-visible {
   }
 
   .lunar-overlay-actions {
+    margin-top: 10px;
+  }
+
+  .wumpus-stats .score-box {
+    padding: 8px 7px 6px;
+  }
+
+  .wumpus-stats .score-box strong {
+    font-size: 1.1rem;
+  }
+
+  .wumpus-terminal {
+    padding: 10px;
+  }
+
+  .wumpus-log {
+    height: 116px;
+  }
+
+  .wumpus-line {
+    font-size: 0.72rem;
+  }
+
+  .wumpus-input {
+    font-size: 16px;
+  }
+
+  .wumpus-send {
+    min-height: 34px;
+    padding: 6px 10px;
+    font-size: 0.68rem;
+  }
+
+  .wumpus-room {
+    min-height: 44px;
+    font-size: 0.96rem;
+  }
+
+  .wumpus-overlay {
+    padding: 10px;
+  }
+
+  .wumpus-overlay-card {
+    width: 94%;
+    padding: 16px 13px;
+  }
+
+  .wumpus-overlay-card .overlay-title {
+    font-size: 1.35rem;
+  }
+
+  .wumpus-overlay-card .overlay-text {
+    font-size: 0.82rem;
+  }
+
+  .wumpus-overlay-actions {
     margin-top: 10px;
   }
 
