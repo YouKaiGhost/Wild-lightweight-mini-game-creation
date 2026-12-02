@@ -1283,6 +1283,7 @@ a:focus-visible {
 .game-card-puzzle15 { border-top-color: #f6d365; }
 .game-card-othello { border-top-color: #65e5ef; }
 .game-card-dr-mario { border-top-color: #ff6b6b; }
+.game-card-boulder { border-top-color: #b8773b; }
 
 .games-grid > .game-card:last-child:nth-child(3n + 1) {
   grid-column: 2;
@@ -8656,6 +8657,219 @@ a:focus-visible {
   margin-bottom: clamp(24px, 3vw, 34px);
 }
 
+/* Boulder Dash */
+
+.boulder-play {
+  padding-top: clamp(44px, 6vw, 64px);
+}
+
+.boulder-layout {
+  grid-template-columns: minmax(0, 680px) minmax(280px, 340px);
+  align-items: start;
+  justify-content: center;
+}
+
+.boulder-board-shell {
+  width: 100%;
+  max-width: 680px;
+}
+
+.boulder-board-wrap {
+  position: relative;
+  overflow: hidden;
+  border-radius: 22px;
+  background: #020705;
+  box-shadow: inset 0 0 0 1px rgba(184, 119, 59, 0.16), 0 18px 40px rgba(2, 9, 6, 0.28);
+}
+
+.boulder-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 20 / 13;
+  background: #020705;
+  cursor: crosshair;
+  touch-action: none;
+}
+
+.boulder-canvas:focus-visible {
+  outline: 3px solid var(--orange);
+  outline-offset: -3px;
+}
+
+.boulder-panel {
+  justify-content: center;
+}
+
+.boulder-status-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.boulder-status-dot {
+  width: 14px;
+  height: 14px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: var(--yellow);
+  box-shadow: 0 0 0 5px rgba(246, 211, 101, 0.16);
+}
+
+.boulder-status-dot.playing {
+  background: var(--lime);
+  box-shadow: 0 0 0 5px rgba(199, 243, 107, 0.14);
+}
+
+.boulder-status-dot.levelclear,
+.boulder-status-dot.won {
+  background: #65e5ef;
+  box-shadow: 0 0 0 5px rgba(101, 229, 239, 0.16);
+}
+
+.boulder-status-dot.over {
+  background: var(--orange);
+  box-shadow: 0 0 0 5px rgba(228, 87, 46, 0.18);
+}
+
+.boulder-status-card span:last-child {
+  color: var(--paper);
+  font-size: 1.03rem;
+  font-weight: 800;
+  line-height: 1.35;
+}
+
+.boulder-best {
+  margin: -8px 0 0;
+  color: rgba(247, 241, 227, 0.52);
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.boulder-stats {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.boulder-stats .score-box {
+  padding: 12px 8px 10px;
+}
+
+.boulder-stats .score-box strong {
+  font-size: 1.08rem;
+  letter-spacing: -0.02em;
+}
+
+.boulder-dpad {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(2, 1fr);
+  gap: 7px;
+  width: min(210px, 100%);
+  margin-inline: auto;
+}
+
+.boulder-move {
+  display: grid;
+  place-items: center;
+  min-height: 52px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--paper);
+  font: inherit;
+  font-size: 1.25rem;
+  font-weight: 800;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background 0.12s ease, transform 0.12s ease;
+}
+
+.boulder-move:hover,
+.boulder-move:active {
+  background: rgba(184, 119, 59, 0.24);
+  transform: translateY(-1px);
+}
+
+.boulder-move:focus-visible {
+  outline: 3px solid var(--orange);
+  outline-offset: 2px;
+}
+
+.boulder-up {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.boulder-left {
+  grid-column: 1;
+  grid-row: 2;
+}
+
+.boulder-down {
+  grid-column: 2;
+  grid-row: 2;
+}
+
+.boulder-right {
+  grid-column: 3;
+  grid-row: 2;
+}
+
+.boulder-panel .button:disabled {
+  opacity: 0.42;
+  cursor: default;
+}
+
+.boulder-overlay {
+  z-index: 10;
+  align-items: center;
+  justify-content: center;
+  background: rgba(2, 7, 5, 0.78);
+  transition: opacity 0.18s ease;
+}
+
+.boulder-overlay-card {
+  width: min(340px, 88%);
+  padding: 22px;
+  border: 1px solid rgba(31, 42, 36, 0.14);
+  border-radius: 22px;
+  background: rgba(247, 241, 227, 0.98);
+  box-shadow: var(--shadow);
+  text-align: center;
+}
+
+.boulder-overlay-card .overlay-title {
+  display: block;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  letter-spacing: 0.03em;
+}
+
+.boulder-overlay-card .overlay-text {
+  display: block;
+  max-width: none;
+  margin-top: 8px;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.boulder-overlay-actions {
+  margin-top: 16px;
+}
+
+.boulder-overlay-actions .button {
+  width: 100%;
+}
+
+.boulder-notes .section-head {
+  margin-bottom: clamp(24px, 3vw, 34px);
+}
+
 @media (max-width: 980px) {
   .site-nav {
     gap: 18px;
@@ -9107,6 +9321,20 @@ a:focus-visible {
     margin-inline: auto;
   }
 
+  .boulder-board-shell {
+    width: 100%;
+    max-width: 680px;
+    margin-inline: auto;
+  }
+
+  .boulder-panel {
+    display: flex;
+    align-items: stretch;
+    width: 100%;
+    max-width: 480px;
+    margin-inline: auto;
+  }
+
   .pacman-future-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -9369,6 +9597,10 @@ a:focus-visible {
 
   .mario-stats .score-box strong {
     font-size: 1.1rem;
+  }
+
+  .boulder-stats .score-box strong {
+    font-size: 1.02rem;
   }
 
   .game-actions {
@@ -10373,6 +10605,46 @@ a:focus-visible {
   }
 
   .mario-overlay-actions {
+    margin-top: 10px;
+  }
+
+  .boulder-stats .score-box {
+    padding: 8px 5px 6px;
+  }
+
+  .boulder-stats .score-box strong {
+    font-size: 0.92rem;
+  }
+
+  .boulder-dpad {
+    width: 180px;
+    gap: 6px;
+  }
+
+  .boulder-move {
+    min-height: 44px;
+    border-radius: 12px;
+    font-size: 1.1rem;
+  }
+
+  .boulder-overlay {
+    padding: 10px;
+  }
+
+  .boulder-overlay-card {
+    width: 94%;
+    padding: 16px 13px;
+  }
+
+  .boulder-overlay-card .overlay-title {
+    font-size: 1.35rem;
+  }
+
+  .boulder-overlay-card .overlay-text {
+    font-size: 0.82rem;
+  }
+
+  .boulder-overlay-actions {
     margin-top: 10px;
   }
 
