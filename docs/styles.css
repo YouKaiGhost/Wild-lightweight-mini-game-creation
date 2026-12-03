@@ -1292,6 +1292,7 @@ a:focus-visible {
 .game-card-nim { border-top-color: #e8b84b; }
 .game-card-battleship { border-top-color: #65b8ef; }
 .game-card-centipede { border-top-color: #9ff0b1; }
+.game-card-klondike { border-top-color: #f2b8c6; }
 
 .games-grid > .game-card:last-child:nth-child(3n + 1) {
   grid-column: 2;
@@ -10574,6 +10575,363 @@ a:focus-visible {
   margin-bottom: clamp(24px, 3vw, 34px);
 }
 
+/* Klondike solitaire */
+
+.klondike-play {
+  padding-top: clamp(44px, 6vw, 64px);
+}
+
+.klondike-layout {
+  grid-template-columns: minmax(0, 760px) minmax(280px, 340px);
+  align-items: start;
+  justify-content: center;
+}
+
+.klondike-board-shell {
+  width: 100%;
+  max-width: 760px;
+  min-width: 0;
+}
+
+.klondike-board-wrap {
+  position: relative;
+  border-radius: 22px;
+  background: #0a2018;
+  box-shadow: inset 0 0 0 1px rgba(242, 184, 198, 0.14), 0 18px 40px rgba(4, 14, 10, 0.26);
+}
+
+.klondike-board-scroll {
+  min-width: 0;
+  overflow-x: auto;
+  padding: clamp(8px, 1.4vw, 14px);
+  scrollbar-color: rgba(242, 184, 198, 0.3) transparent;
+}
+
+.klondike-board {
+  min-width: 620px;
+}
+
+.klondike-top,
+.klondike-tableau {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.klondike-pile-slot {
+  min-width: 0;
+  text-align: center;
+}
+
+.klondike-pile-label {
+  display: block;
+  margin-top: 5px;
+  color: rgba(247, 241, 227, 0.5);
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.klondike-stock,
+.klondike-waste,
+.klondike-foundation {
+  position: relative;
+  width: 100%;
+  height: 104px;
+  border-radius: 8px;
+}
+
+.klondike-stock {
+  border: 1px dashed rgba(242, 184, 198, 0.4);
+  background: rgba(3, 12, 8, 0.65);
+  color: var(--paper);
+  cursor: pointer;
+  padding: 0;
+}
+
+.klondike-stock:disabled {
+  cursor: default;
+  opacity: 0.6;
+}
+
+.klondike-stock:focus-visible {
+  outline: 3px solid var(--orange);
+  outline-offset: 2px;
+}
+
+.klondike-back {
+  position: absolute;
+  inset: 4px;
+  border: 1px solid rgba(242, 184, 198, 0.38);
+  border-radius: 6px;
+  background:
+    repeating-linear-gradient(45deg, rgba(242, 184, 198, 0.13) 0 4px, transparent 4px 8px),
+    linear-gradient(145deg, #193c2e, #0a2118);
+}
+
+.klondike-count {
+  position: absolute;
+  right: 4px;
+  bottom: 4px;
+  min-width: 19px;
+  padding: 1px 4px;
+  border-radius: 999px;
+  background: rgba(3, 12, 8, 0.82);
+  color: var(--paper);
+  font-size: 0.62rem;
+  font-weight: 800;
+}
+
+.klondike-recycle {
+  font-size: 2rem;
+  color: var(--yellow);
+}
+
+.klondike-empty-mark {
+  color: rgba(247, 241, 227, 0.3);
+  font-size: 1.5rem;
+}
+
+.klondike-waste,
+.klondike-foundation {
+  border: 1px dashed rgba(247, 241, 227, 0.16);
+  background: rgba(2, 9, 6, 0.35);
+}
+
+.klondike-empty-slot {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.klondike-foundation-mark {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  color: rgba(247, 241, 227, 0.2);
+  font-size: 1.6rem;
+}
+
+.klondike-card {
+  display: block;
+  width: 100%;
+  height: 104px;
+  padding: 0;
+  border: 1px solid rgba(84, 63, 37, 0.28);
+  border-radius: 8px;
+  background: linear-gradient(160deg, #fffdf6, #eadfc8);
+  box-shadow: 0 2px 0 rgba(255, 255, 255, 0.55) inset, 0 3px 7px rgba(2, 8, 5, 0.22);
+  color: #1b2c26;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.klondike-card.is-red {
+  color: #b7342d;
+}
+
+.klondike-card.is-black {
+  color: #172823;
+}
+
+.klondike-card:hover {
+  transform: translateY(-1px);
+}
+
+.klondike-card:focus-visible {
+  outline: 3px solid var(--orange);
+  outline-offset: 2px;
+}
+
+.klondike-card.is-selected {
+  outline: 3px solid #c7f36b;
+  outline-offset: 1px;
+  box-shadow: 0 0 0 4px rgba(199, 243, 107, 0.18), 0 3px 7px rgba(2, 8, 5, 0.22);
+}
+
+.klondike-card.is-down {
+  border-color: rgba(242, 184, 198, 0.25);
+  background:
+    repeating-linear-gradient(45deg, rgba(242, 184, 198, 0.14) 0 4px, transparent 4px 8px),
+    linear-gradient(145deg, #1a3e2f, #0a2118);
+  box-shadow: inset 0 0 0 4px rgba(3, 12, 8, 0.16), 0 3px 7px rgba(2, 8, 5, 0.2);
+  cursor: default;
+}
+
+.klondike-card.is-down:hover {
+  transform: none;
+}
+
+.klondike-rank {
+  position: absolute;
+  top: 5px;
+  left: 7px;
+  font-size: 0.9rem;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.klondike-suit {
+  position: absolute;
+  right: 8px;
+  bottom: 4px;
+  font-size: 1.7rem;
+  line-height: 1;
+}
+
+.klondike-foundation .klondike-card,
+.klondike-foundation .klondike-card.is-down {
+  height: 104px;
+}
+
+.klondike-tableau {
+  align-items: start;
+  margin-top: 14px;
+}
+
+.klondike-column {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  min-height: 104px;
+  border-radius: 8px;
+  outline: 1px dashed rgba(247, 241, 227, 0.08);
+  outline-offset: 2px;
+}
+
+.klondike-column .klondike-card {
+  position: relative;
+}
+
+.klondike-column .klondike-card + .klondike-card,
+.klondike-column .klondike-card + .klondike-empty-column {
+  margin-top: -34px;
+}
+
+.klondike-column .klondike-card.is-down + .klondike-card,
+.klondike-column .klondike-card.is-down + .klondike-empty-column {
+  margin-top: -82px;
+}
+
+.klondike-empty-column {
+  height: 104px;
+  border: 1px dashed rgba(247, 241, 227, 0.16);
+  border-radius: 8px;
+  background: rgba(2, 9, 6, 0.24);
+  color: rgba(247, 241, 227, 0.24);
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.klondike-empty-column:focus-visible {
+  outline: 3px solid var(--orange);
+  outline-offset: 2px;
+}
+
+.klondike-panel {
+  justify-content: center;
+}
+
+.klondike-status-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.klondike-status-dot {
+  width: 14px;
+  height: 14px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: var(--lime);
+  box-shadow: 0 0 0 5px rgba(199, 243, 107, 0.14);
+}
+
+.klondike-status-dot.won {
+  background: #65e5ef;
+  box-shadow: 0 0 0 5px rgba(101, 229, 239, 0.16);
+}
+
+.klondike-status-card span:last-child {
+  color: var(--paper);
+  font-size: 1.03rem;
+  font-weight: 800;
+  line-height: 1.35;
+}
+
+.klondike-stats {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.klondike-stats .score-box {
+  padding: 12px 8px 10px;
+}
+
+.klondike-stats .score-box strong {
+  font-size: 1.12rem;
+  letter-spacing: -0.02em;
+}
+
+.klondike-panel .button:disabled {
+  opacity: 0.42;
+  cursor: default;
+}
+
+.klondike-overlay {
+  z-index: 10;
+  align-items: center;
+  justify-content: center;
+  border-radius: 22px;
+  background: rgba(4, 14, 10, 0.8);
+  transition: opacity 0.18s ease;
+}
+
+.klondike-overlay-card {
+  width: min(340px, 88%);
+  padding: 22px;
+  border: 1px solid rgba(31, 42, 36, 0.14);
+  border-radius: 22px;
+  background: rgba(247, 241, 227, 0.98);
+  box-shadow: var(--shadow);
+  text-align: center;
+}
+
+.klondike-overlay-card .overlay-title {
+  display: block;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  letter-spacing: 0.03em;
+}
+
+.klondike-overlay-card .overlay-text {
+  display: block;
+  max-width: none;
+  margin-top: 8px;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.klondike-overlay-actions {
+  margin-top: 16px;
+}
+
+.klondike-overlay-actions .button {
+  width: 100%;
+}
+
+.klondike-notes .section-head {
+  margin-bottom: clamp(24px, 3vw, 34px);
+}
+
 @media (max-width: 980px) {
   .site-nav {
     gap: 18px;
@@ -11151,6 +11509,20 @@ a:focus-visible {
     margin-inline: auto;
   }
 
+  .klondike-board-shell {
+    width: 100%;
+    max-width: 760px;
+    margin-inline: auto;
+  }
+
+  .klondike-panel {
+    display: flex;
+    align-items: stretch;
+    width: 100%;
+    max-width: 480px;
+    margin-inline: auto;
+  }
+
   .pacman-future-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -11452,6 +11824,10 @@ a:focus-visible {
   }
 
   .centipede-stats .score-box strong {
+    font-size: 1.05rem;
+  }
+
+  .klondike-stats .score-box strong {
     font-size: 1.05rem;
   }
 
@@ -12773,6 +13149,35 @@ a:focus-visible {
   }
 
   .centipede-overlay-actions {
+    margin-top: 10px;
+  }
+
+  .klondike-stats .score-box {
+    padding: 8px 6px 6px;
+  }
+
+  .klondike-stats .score-box strong {
+    font-size: 0.98rem;
+  }
+
+  .klondike-overlay {
+    padding: 10px;
+  }
+
+  .klondike-overlay-card {
+    width: 94%;
+    padding: 16px 13px;
+  }
+
+  .klondike-overlay-card .overlay-title {
+    font-size: 1.35rem;
+  }
+
+  .klondike-overlay-card .overlay-text {
+    font-size: 0.82rem;
+  }
+
+  .klondike-overlay-actions {
     margin-top: 10px;
   }
 
