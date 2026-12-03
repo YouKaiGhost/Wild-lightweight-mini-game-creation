@@ -1293,6 +1293,7 @@ a:focus-visible {
 .game-card-battleship { border-top-color: #65b8ef; }
 .game-card-centipede { border-top-color: #9ff0b1; }
 .game-card-klondike { border-top-color: #f2b8c6; }
+.game-card-excitebike { border-top-color: #ff9e6d; }
 
 .games-grid > .game-card:last-child:nth-child(3n + 1) {
   grid-column: 2;
@@ -10932,6 +10933,273 @@ a:focus-visible {
   margin-bottom: clamp(24px, 3vw, 34px);
 }
 
+/* Excitebike */
+
+.excitebike-play {
+  padding-top: clamp(44px, 6vw, 64px);
+}
+
+.excitebike-layout {
+  grid-template-columns: minmax(0, 760px) minmax(280px, 340px);
+  align-items: start;
+  justify-content: center;
+}
+
+.excitebike-board-shell {
+  width: 100%;
+  max-width: 760px;
+  min-width: 0;
+}
+
+.excitebike-board-wrap {
+  position: relative;
+  overflow: hidden;
+  border-radius: 22px;
+  background: #2b1b12;
+  box-shadow: inset 0 0 0 1px rgba(255, 158, 109, 0.18), 0 18px 40px rgba(30, 16, 8, 0.28);
+}
+
+.excitebike-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 9 / 5;
+  background: #2b1b12;
+  cursor: default;
+  touch-action: none;
+}
+
+.excitebike-canvas:focus-visible {
+  outline: 3px solid var(--orange);
+  outline-offset: -3px;
+}
+
+.excitebike-panel {
+  justify-content: center;
+}
+
+.excitebike-status-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.excitebike-status-dot {
+  width: 14px;
+  height: 14px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: var(--yellow);
+  box-shadow: 0 0 0 5px rgba(246, 211, 101, 0.16);
+}
+
+.excitebike-status-dot.racing {
+  background: var(--lime);
+  box-shadow: 0 0 0 5px rgba(199, 243, 107, 0.14);
+}
+
+.excitebike-status-dot.finished {
+  background: #65e5ef;
+  box-shadow: 0 0 0 5px rgba(101, 229, 239, 0.16);
+}
+
+.excitebike-status-dot.overheated {
+  background: #ff9e6d;
+  box-shadow: 0 0 0 5px rgba(255, 158, 109, 0.18);
+}
+
+.excitebike-status-dot.crashed {
+  background: var(--orange);
+  box-shadow: 0 0 0 5px rgba(228, 87, 46, 0.2);
+}
+
+.excitebike-status-card span:last-child {
+  color: var(--paper);
+  font-size: 1.03rem;
+  font-weight: 800;
+  line-height: 1.35;
+}
+
+.excitebike-progress {
+  height: 6px;
+  margin: -4px 0 0;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.excitebike-progress span {
+  display: block;
+  width: 0;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #65e5ef, #c7f36b);
+  transition: width 0.1s linear;
+}
+
+.excitebike-stats {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.excitebike-stats .score-box {
+  padding: 12px 8px 10px;
+}
+
+.excitebike-stats .score-box strong {
+  font-size: 1.08rem;
+  letter-spacing: -0.02em;
+}
+
+.excitebike-heat {
+  padding: 12px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.excitebike-heat-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  color: rgba(247, 241, 227, 0.6);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.excitebike-heat-head span:last-child {
+  color: var(--paper);
+  font-size: 0.78rem;
+  letter-spacing: 0;
+}
+
+.excitebike-heat-track {
+  height: 10px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(2, 8, 5, 0.5);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.35);
+}
+
+.excitebike-heat-track span {
+  display: block;
+  width: 0;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #c7f36b, #f6d365);
+  transition: width 0.08s linear;
+}
+
+.excitebike-heat-track span.is-warm {
+  background: linear-gradient(90deg, #f6d365, #ffb36b);
+}
+
+.excitebike-heat-track span.is-hot {
+  background: linear-gradient(90deg, #ff9e6d, #ff4d3d);
+}
+
+.excitebike-controls {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.excitebike-control {
+  min-height: 46px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--paper);
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  touch-action: none;
+  user-select: none;
+  transition: background 0.12s ease, transform 0.12s ease;
+}
+
+.excitebike-control:hover {
+  background: rgba(255, 158, 109, 0.16);
+}
+
+.excitebike-control:active {
+  transform: translateY(1px);
+  background: rgba(255, 158, 109, 0.26);
+}
+
+.excitebike-control:focus-visible {
+  outline: 3px solid var(--orange);
+  outline-offset: 2px;
+}
+
+.excitebike-throttle {
+  border-color: rgba(199, 243, 107, 0.48);
+  background: rgba(199, 243, 107, 0.14);
+}
+
+.excitebike-throttle:hover,
+.excitebike-throttle:active {
+  background: rgba(199, 243, 107, 0.24);
+}
+
+.excitebike-overlay {
+  z-index: 10;
+  align-items: center;
+  justify-content: center;
+  background: rgba(35, 20, 11, 0.78);
+  transition: opacity 0.18s ease;
+}
+
+.excitebike-overlay-card {
+  width: min(350px, 88%);
+  padding: 22px;
+  border: 1px solid rgba(31, 42, 36, 0.14);
+  border-radius: 22px;
+  background: rgba(247, 241, 227, 0.98);
+  box-shadow: var(--shadow);
+  text-align: center;
+}
+
+.excitebike-overlay-card .overlay-title {
+  display: block;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  letter-spacing: 0.03em;
+}
+
+.excitebike-overlay-card .overlay-text {
+  display: block;
+  max-width: none;
+  margin-top: 8px;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.excitebike-overlay-actions {
+  margin-top: 16px;
+}
+
+.excitebike-overlay-actions .button {
+  width: 100%;
+}
+
+.excitebike-tip {
+  border-left: 2px solid rgba(255, 158, 109, 0.65);
+  padding-left: 10px;
+}
+
+.excitebike-notes .section-head {
+  margin-bottom: clamp(24px, 3vw, 34px);
+}
+
 @media (max-width: 980px) {
   .site-nav {
     gap: 18px;
@@ -11523,6 +11791,20 @@ a:focus-visible {
     margin-inline: auto;
   }
 
+  .excitebike-board-shell {
+    width: 100%;
+    max-width: 760px;
+    margin-inline: auto;
+  }
+
+  .excitebike-panel {
+    display: flex;
+    align-items: stretch;
+    width: 100%;
+    max-width: 480px;
+    margin-inline: auto;
+  }
+
   .pacman-future-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -11829,6 +12111,10 @@ a:focus-visible {
 
   .klondike-stats .score-box strong {
     font-size: 1.05rem;
+  }
+
+  .excitebike-stats .score-box strong {
+    font-size: 1.04rem;
   }
 
   .game-actions {
@@ -13179,6 +13465,54 @@ a:focus-visible {
 
   .klondike-overlay-actions {
     margin-top: 10px;
+  }
+
+  .excitebike-stats .score-box {
+    padding: 8px 6px 6px;
+  }
+
+  .excitebike-stats .score-box strong {
+    font-size: 0.98rem;
+  }
+
+  .excitebike-heat {
+    padding: 10px 12px;
+  }
+
+  .excitebike-control {
+    min-height: 42px;
+    font-size: 0.72rem;
+  }
+
+  .excitebike-overlay {
+    padding: 6px;
+  }
+
+  .excitebike-overlay-card {
+    width: 96%;
+    padding: 9px 10px;
+    border-radius: 14px;
+  }
+
+  .excitebike-overlay-card .overlay-title {
+    font-size: 1.12rem;
+    line-height: 1.1;
+  }
+
+  .excitebike-overlay-card .overlay-text {
+    margin-top: 3px;
+    font-size: 0.7rem;
+    line-height: 1.35;
+  }
+
+  .excitebike-overlay-actions {
+    margin-top: 7px;
+  }
+
+  .excitebike-overlay-actions .button {
+    min-height: 34px;
+    padding: 7px 12px;
+    font-size: 0.75rem;
   }
 
   .game-2048-overlay {
