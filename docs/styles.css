@@ -1290,6 +1290,7 @@ a:focus-visible {
 .game-card-joust { border-top-color: #ff9d7c; }
 .game-card-chips { border-top-color: #f6d365; }
 .game-card-nim { border-top-color: #e8b84b; }
+.game-card-battleship { border-top-color: #65b8ef; }
 
 .games-grid > .game-card:last-child:nth-child(3n + 1) {
   grid-column: 2;
@@ -10104,6 +10105,272 @@ a:focus-visible {
   margin-bottom: clamp(24px, 3vw, 34px);
 }
 
+/* Battleship */
+
+.battleship-play {
+  padding-top: clamp(44px, 6vw, 64px);
+}
+
+.battleship-layout {
+  grid-template-columns: minmax(0, 700px) minmax(280px, 340px);
+  align-items: start;
+  justify-content: center;
+}
+
+.battleship-board-shell {
+  width: 100%;
+  max-width: 700px;
+}
+
+.battleship-board-wrap {
+  position: relative;
+  border-radius: 22px;
+  background: #06131c;
+  box-shadow: inset 0 0 0 1px rgba(101, 184, 239, 0.14), 0 18px 40px rgba(3, 10, 14, 0.28);
+  padding: clamp(10px, 1.6vw, 16px);
+}
+
+.battleship-boards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(10px, 1.8vw, 18px);
+}
+
+.battleship-board-card {
+  min-width: 0;
+}
+
+.battleship-board-card h2 {
+  margin: 0 0 8px;
+  color: rgba(247, 241, 227, 0.64);
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.10em;
+  text-transform: uppercase;
+  text-align: center;
+}
+
+.battleship-grid {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 3px;
+  aspect-ratio: 1;
+  padding: 5px;
+  border: 1px solid rgba(101, 184, 239, 0.28);
+  border-radius: 10px;
+  background: #05151f;
+}
+
+.battleship-cell {
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  min-height: 0;
+  border: 1px solid rgba(101, 184, 239, 0.2);
+  border-radius: 3px;
+  background: #0e2b3a;
+  color: #f7f1e3;
+  font: inherit;
+  font-size: clamp(0.6rem, 1.4vw, 0.95rem);
+  font-weight: 900;
+  line-height: 1;
+  cursor: default;
+  padding: 0;
+  touch-action: manipulation;
+}
+
+.battleship-cell.is-placeable {
+  cursor: pointer;
+}
+
+.battleship-cell.is-placeable:hover {
+  background: #17485e;
+}
+
+.battleship-cell.is-preview {
+  background: rgba(199, 243, 107, 0.34);
+  border-color: rgba(199, 243, 107, 0.8);
+}
+
+.battleship-cell.is-ship {
+  background: linear-gradient(180deg, #73e7f2, #247e92);
+  border-color: rgba(185, 244, 255, 0.6);
+}
+
+.battleship-cell.is-hit {
+  background: linear-gradient(180deg, #ff9d7c, #9f2f42);
+  border-color: #ffb3a7;
+  color: #fff6ef;
+}
+
+.battleship-cell.is-miss {
+  color: rgba(247, 241, 227, 0.5);
+  background: #071923;
+}
+
+.battleship-cell.is-sunk {
+  background: #3c1d25;
+  border-color: rgba(255, 122, 105, 0.5);
+}
+
+.battleship-cell.is-locked {
+  opacity: 0.58;
+}
+
+.battleship-cell:disabled {
+  opacity: 1;
+  cursor: default;
+}
+
+.battleship-cell:focus-visible {
+  outline: 2px solid var(--orange);
+  outline-offset: 1px;
+}
+
+.battleship-panel {
+  justify-content: center;
+}
+
+.battleship-status-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.battleship-status-dot {
+  width: 14px;
+  height: 14px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: var(--yellow);
+  box-shadow: 0 0 0 5px rgba(246, 211, 101, 0.16);
+}
+
+.battleship-status-dot.player {
+  background: var(--lime);
+  box-shadow: 0 0 0 5px rgba(199, 243, 107, 0.14);
+}
+
+.battleship-status-dot.ai {
+  background: var(--yellow);
+  box-shadow: 0 0 0 5px rgba(246, 211, 101, 0.16);
+}
+
+.battleship-status-dot.won {
+  background: #65e5ef;
+  box-shadow: 0 0 0 5px rgba(101, 229, 239, 0.16);
+}
+
+.battleship-status-dot.lost {
+  background: var(--orange);
+  box-shadow: 0 0 0 5px rgba(228, 87, 46, 0.18);
+}
+
+.battleship-status-card span:last-child {
+  color: var(--paper);
+  font-size: 1.03rem;
+  font-weight: 800;
+  line-height: 1.35;
+}
+
+.battleship-best {
+  margin: -8px 0 0;
+  color: rgba(247, 241, 227, 0.52);
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.battleship-stats {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.battleship-stats .score-box {
+  padding: 12px 8px 10px;
+}
+
+.battleship-stats .score-box strong {
+  font-size: 1.12rem;
+  letter-spacing: -0.02em;
+}
+
+.battleship-placement {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+}
+
+.battleship-placement.is-hidden,
+.nim-take-label.is-hidden {
+  display: none;
+}
+
+.battleship-placement .button {
+  width: 100%;
+  min-height: 38px;
+  padding: 8px 8px;
+  font-size: 0.7rem;
+}
+
+.battleship-placement .button-primary {
+  grid-column: span 2;
+}
+
+.battleship-panel .button:disabled {
+  opacity: 0.38;
+  cursor: default;
+}
+
+.battleship-overlay {
+  z-index: 10;
+  align-items: center;
+  justify-content: center;
+  background: rgba(6, 19, 28, 0.82);
+  border-radius: 22px;
+  transition: opacity 0.18s ease;
+}
+
+.battleship-overlay-card {
+  width: min(340px, 88%);
+  padding: 22px;
+  border: 1px solid rgba(31, 42, 36, 0.14);
+  border-radius: 22px;
+  background: rgba(247, 241, 227, 0.98);
+  box-shadow: var(--shadow);
+  text-align: center;
+}
+
+.battleship-overlay-card .overlay-title {
+  display: block;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  letter-spacing: 0.03em;
+}
+
+.battleship-overlay-card .overlay-text {
+  display: block;
+  max-width: none;
+  margin-top: 8px;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.battleship-overlay-actions {
+  margin-top: 16px;
+}
+
+.battleship-overlay-actions .button {
+  width: 100%;
+}
+
+.battleship-notes .section-head {
+  margin-bottom: clamp(24px, 3vw, 34px);
+}
+
 @media (max-width: 980px) {
   .site-nav {
     gap: 18px;
@@ -10653,6 +10920,20 @@ a:focus-visible {
     margin-inline: auto;
   }
 
+  .battleship-board-shell {
+    width: 100%;
+    max-width: 700px;
+    margin-inline: auto;
+  }
+
+  .battleship-panel {
+    display: flex;
+    align-items: stretch;
+    width: 100%;
+    max-width: 480px;
+    margin-inline: auto;
+  }
+
   .pacman-future-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -10943,6 +11224,14 @@ a:focus-visible {
 
   .nim-stats .score-box strong {
     font-size: 1.05rem;
+  }
+
+  .battleship-stats .score-box strong {
+    font-size: 1.08rem;
+  }
+
+  .battleship-boards {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .game-actions {
@@ -12191,6 +12480,39 @@ a:focus-visible {
   }
 
   .nim-overlay-actions {
+    margin-top: 10px;
+  }
+
+  .battleship-board-wrap {
+    padding: 8px;
+  }
+
+  .battleship-stats .score-box {
+    padding: 8px 6px 6px;
+  }
+
+  .battleship-stats .score-box strong {
+    font-size: 1rem;
+  }
+
+  .battleship-overlay {
+    padding: 10px;
+  }
+
+  .battleship-overlay-card {
+    width: 94%;
+    padding: 16px 13px;
+  }
+
+  .battleship-overlay-card .overlay-title {
+    font-size: 1.35rem;
+  }
+
+  .battleship-overlay-card .overlay-text {
+    font-size: 0.82rem;
+  }
+
+  .battleship-overlay-actions {
     margin-top: 10px;
   }
 
