@@ -1294,6 +1294,7 @@ a:focus-visible {
 .game-card-centipede { border-top-color: #9ff0b1; }
 .game-card-klondike { border-top-color: #f2b8c6; }
 .game-card-excitebike { border-top-color: #ff9e6d; }
+.game-card-lights-out { border-top-color: #f6d365; }
 
 .games-grid > .game-card:last-child:nth-child(3n + 1) {
   grid-column: 2;
@@ -11200,6 +11201,219 @@ a:focus-visible {
   margin-bottom: clamp(24px, 3vw, 34px);
 }
 
+/* Lights Out */
+
+.lights-out-play {
+  padding-top: clamp(44px, 6vw, 64px);
+}
+
+.lights-out-layout {
+  grid-template-columns: minmax(0, 520px) minmax(280px, 340px);
+  align-items: start;
+  justify-content: center;
+}
+
+.lights-out-board-shell {
+  width: 100%;
+  max-width: 520px;
+  min-width: 0;
+}
+
+.lights-out-board-wrap {
+  position: relative;
+  padding: clamp(12px, 2vw, 20px);
+  border-radius: 22px;
+  background:
+    radial-gradient(circle at 50% 0, rgba(246, 211, 101, 0.12), transparent 68%),
+    #071a12;
+  box-shadow: inset 0 0 0 1px rgba(246, 211, 101, 0.14), 0 18px 40px rgba(3, 12, 8, 0.28);
+}
+
+.lights-out-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: clamp(6px, 1.2vw, 10px);
+}
+
+.lights-out-cell {
+  position: relative;
+  aspect-ratio: 1;
+  min-width: 0;
+  border: 1px solid rgba(246, 211, 101, 0.14);
+  border-radius: 12px;
+  background:
+    radial-gradient(circle at 50% 38%, rgba(43, 84, 65, 0.55), transparent 62%),
+    #0b2418;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.03),
+    inset 0 3px 8px rgba(0, 0, 0, 0.35);
+  cursor: pointer;
+  padding: 0;
+  touch-action: manipulation;
+  transition: background 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease, transform 0.12s ease;
+}
+
+.lights-out-cell::after {
+  content: '';
+  position: absolute;
+  inset: 34%;
+  border-radius: 50%;
+  background: rgba(247, 241, 227, 0.08);
+  transition: background 0.16s ease, box-shadow 0.16s ease;
+}
+
+.lights-out-cell:hover {
+  border-color: rgba(246, 211, 101, 0.32);
+  background:
+    radial-gradient(circle at 50% 38%, rgba(53, 102, 79, 0.6), transparent 62%),
+    #0e2d1e;
+}
+
+.lights-out-cell.is-lit {
+  border-color: rgba(255, 245, 196, 0.9);
+  background:
+    radial-gradient(circle at 50% 36%, #fff8cf 0%, #f6d365 45%, #dba329 100%);
+  box-shadow:
+    0 0 0 2px rgba(246, 211, 101, 0.18),
+    0 0 22px rgba(246, 211, 101, 0.55),
+    inset 0 2px 7px rgba(255, 255, 255, 0.45);
+}
+
+.lights-out-cell.is-lit::after {
+  background: rgba(255, 248, 207, 0.95);
+  box-shadow: 0 0 12px 4px rgba(255, 248, 207, 0.85);
+}
+
+.lights-out-cell:active {
+  transform: scale(0.96);
+}
+
+.lights-out-cell:focus-visible {
+  outline: 3px solid var(--orange);
+  outline-offset: 2px;
+  z-index: 1;
+}
+
+.lights-out-cell.is-pulse {
+  animation: lights-out-pulse 0.32s ease;
+}
+
+@keyframes lights-out-pulse {
+  0% { transform: scale(1); }
+  40% { transform: scale(0.9); }
+  100% { transform: scale(1); }
+}
+
+.lights-out-panel {
+  justify-content: center;
+}
+
+.lights-out-status-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.lights-out-status-dot {
+  width: 14px;
+  height: 14px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: var(--yellow);
+  box-shadow: 0 0 0 5px rgba(246, 211, 101, 0.16);
+}
+
+.lights-out-status-dot.won {
+  background: #65e5ef;
+  box-shadow: 0 0 0 5px rgba(101, 229, 239, 0.16);
+}
+
+.lights-out-status-card span:last-child {
+  color: var(--paper);
+  font-size: 1.03rem;
+  font-weight: 800;
+  line-height: 1.35;
+}
+
+.lights-out-stats {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.lights-out-stats .score-box {
+  padding: 12px 8px 10px;
+}
+
+.lights-out-stats .score-box strong {
+  font-size: 1.12rem;
+  letter-spacing: -0.02em;
+}
+
+.lights-out-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.lights-out-actions .button {
+  width: 100%;
+  min-height: 42px;
+}
+
+.lights-out-panel .button:disabled {
+  opacity: 0.42;
+  cursor: default;
+}
+
+.lights-out-overlay {
+  z-index: 10;
+  align-items: center;
+  justify-content: center;
+  border-radius: 22px;
+  background: rgba(5, 18, 12, 0.8);
+  transition: opacity 0.18s ease;
+}
+
+.lights-out-overlay-card {
+  width: min(340px, 88%);
+  padding: 22px;
+  border: 1px solid rgba(31, 42, 36, 0.14);
+  border-radius: 22px;
+  background: rgba(247, 241, 227, 0.98);
+  box-shadow: var(--shadow);
+  text-align: center;
+}
+
+.lights-out-overlay-card .overlay-title {
+  display: block;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  letter-spacing: 0.03em;
+}
+
+.lights-out-overlay-card .overlay-text {
+  display: block;
+  max-width: none;
+  margin-top: 8px;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.lights-out-overlay-actions {
+  margin-top: 16px;
+}
+
+.lights-out-overlay-actions .button {
+  width: 100%;
+}
+
+.lights-out-notes .section-head {
+  margin-bottom: clamp(24px, 3vw, 34px);
+}
+
 @media (max-width: 980px) {
   .site-nav {
     gap: 18px;
@@ -11805,6 +12019,20 @@ a:focus-visible {
     margin-inline: auto;
   }
 
+  .lights-out-board-shell {
+    width: 100%;
+    max-width: 520px;
+    margin-inline: auto;
+  }
+
+  .lights-out-panel {
+    display: flex;
+    align-items: stretch;
+    width: 100%;
+    max-width: 480px;
+    margin-inline: auto;
+  }
+
   .pacman-future-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -12115,6 +12343,10 @@ a:focus-visible {
 
   .excitebike-stats .score-box strong {
     font-size: 1.04rem;
+  }
+
+  .lights-out-stats .score-box strong {
+    font-size: 1.05rem;
   }
 
   .game-actions {
@@ -13513,6 +13745,49 @@ a:focus-visible {
     min-height: 34px;
     padding: 7px 12px;
     font-size: 0.75rem;
+  }
+
+  .lights-out-board-wrap {
+    padding: 10px;
+    border-radius: 18px;
+  }
+
+  .lights-out-grid {
+    gap: 6px;
+  }
+
+  .lights-out-cell {
+    border-radius: 9px;
+  }
+
+  .lights-out-stats .score-box {
+    padding: 8px 6px 6px;
+  }
+
+  .lights-out-stats .score-box strong {
+    font-size: 0.98rem;
+  }
+
+  .lights-out-overlay {
+    border-radius: 18px;
+    padding: 8px;
+  }
+
+  .lights-out-overlay-card {
+    width: 94%;
+    padding: 15px 12px;
+  }
+
+  .lights-out-overlay-card .overlay-title {
+    font-size: 1.3rem;
+  }
+
+  .lights-out-overlay-card .overlay-text {
+    font-size: 0.8rem;
+  }
+
+  .lights-out-overlay-actions {
+    margin-top: 9px;
   }
 
   .game-2048-overlay {
