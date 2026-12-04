@@ -1295,6 +1295,7 @@ a:focus-visible {
 .game-card-klondike { border-top-color: #f2b8c6; }
 .game-card-excitebike { border-top-color: #ff9e6d; }
 .game-card-lights-out { border-top-color: #f6d365; }
+.game-card-tic-tac-toe { border-top-color: #65e5ef; }
 
 .games-grid > .game-card:last-child:nth-child(3n + 1) {
   grid-column: 2;
@@ -11362,6 +11363,8 @@ a:focus-visible {
 .lights-out-actions .button {
   width: 100%;
   min-height: 42px;
+  padding-inline: 8px;
+  font-size: 0.78rem;
 }
 
 .lights-out-panel .button:disabled {
@@ -11411,6 +11414,229 @@ a:focus-visible {
 }
 
 .lights-out-notes .section-head {
+  margin-bottom: clamp(24px, 3vw, 34px);
+}
+
+/* Tic-tac-toe */
+
+.tic-tac-toe-play {
+  padding-top: clamp(44px, 6vw, 64px);
+}
+
+.tic-tac-toe-layout {
+  grid-template-columns: minmax(0, 480px) minmax(280px, 340px);
+  align-items: start;
+  justify-content: center;
+}
+
+.tic-tac-toe-board-shell {
+  width: 100%;
+  max-width: 480px;
+  min-width: 0;
+}
+
+.tic-tac-toe-board-wrap {
+  position: relative;
+  padding: clamp(12px, 2vw, 20px);
+  border-radius: 22px;
+  background:
+    radial-gradient(circle at 50% 0, rgba(101, 229, 239, 0.09), transparent 68%),
+    #071a12;
+  box-shadow: inset 0 0 0 1px rgba(101, 229, 239, 0.14), 0 18px 40px rgba(3, 12, 8, 0.28);
+}
+
+.tic-tac-toe-board {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(7px, 1.4vw, 11px);
+}
+
+.tic-tac-toe-cell {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  min-width: 0;
+  border: 1px solid rgba(101, 229, 239, 0.14);
+  border-radius: 14px;
+  background:
+    radial-gradient(circle at 50% 40%, rgba(23, 58, 47, 0.7), transparent 70%),
+    #0b2418;
+  color: var(--paper);
+  font: inherit;
+  font-size: clamp(3rem, 9vw, 4.8rem);
+  font-weight: 900;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0;
+  touch-action: manipulation;
+  transition: background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease, transform 0.12s ease;
+}
+
+.tic-tac-toe-cell:hover {
+  border-color: rgba(101, 229, 239, 0.34);
+  background:
+    radial-gradient(circle at 50% 40%, rgba(31, 76, 62, 0.8), transparent 70%),
+    #0e2d1e;
+}
+
+.tic-tac-toe-cell.is-x {
+  color: var(--lime);
+  text-shadow: 0 0 20px rgba(199, 243, 107, 0.35);
+}
+
+.tic-tac-toe-cell.is-o {
+  color: #ff9e6d;
+  text-shadow: 0 0 20px rgba(255, 158, 109, 0.35);
+}
+
+.tic-tac-toe-cell.is-win {
+  border-color: rgba(101, 229, 239, 0.85);
+  background:
+    radial-gradient(circle at 50% 40%, rgba(101, 229, 239, 0.24), transparent 72%),
+    #0d302c;
+  box-shadow: 0 0 0 2px rgba(101, 229, 239, 0.18), 0 0 24px rgba(101, 229, 239, 0.28);
+}
+
+.tic-tac-toe-cell.is-last:not(.is-win) {
+  box-shadow: inset 0 0 0 2px rgba(246, 211, 101, 0.35);
+}
+
+.tic-tac-toe-cell.is-x:active,
+.tic-tac-toe-cell.is-o:active {
+  transform: scale(0.97);
+}
+
+.tic-tac-toe-cell:focus-visible {
+  outline: 3px solid var(--orange);
+  outline-offset: 2px;
+  z-index: 1;
+}
+
+.tic-tac-toe-panel {
+  justify-content: center;
+}
+
+.tic-tac-toe-status-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.tic-tac-toe-status-dot {
+  width: 14px;
+  height: 14px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: var(--lime);
+  box-shadow: 0 0 0 5px rgba(199, 243, 107, 0.14);
+}
+
+.tic-tac-toe-status-dot.thinking {
+  background: var(--yellow);
+  box-shadow: 0 0 0 5px rgba(246, 211, 101, 0.16);
+  animation: tic-tac-toe-thinking 0.9s ease-in-out infinite;
+}
+
+.tic-tac-toe-status-dot.won {
+  background: #65e5ef;
+  box-shadow: 0 0 0 5px rgba(101, 229, 239, 0.16);
+}
+
+.tic-tac-toe-status-dot.lost {
+  background: var(--orange);
+  box-shadow: 0 0 0 5px rgba(228, 87, 46, 0.18);
+}
+
+.tic-tac-toe-status-dot.draw {
+  background: #b9c3b8;
+  box-shadow: 0 0 0 5px rgba(185, 195, 184, 0.14);
+}
+
+@keyframes tic-tac-toe-thinking {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.22); }
+}
+
+.tic-tac-toe-status-card span:last-child {
+  color: var(--paper);
+  font-size: 1.03rem;
+  font-weight: 800;
+  line-height: 1.35;
+}
+
+.tic-tac-toe-stats {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.tic-tac-toe-stats .score-box {
+  padding: 12px 8px 10px;
+}
+
+.tic-tac-toe-stats .score-box strong {
+  font-size: 1.12rem;
+  letter-spacing: -0.02em;
+}
+
+.tic-tac-toe-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.tic-tac-toe-actions .button {
+  width: 100%;
+  min-height: 42px;
+  padding-inline: 8px;
+  font-size: 0.78rem;
+}
+
+.tic-tac-toe-overlay {
+  z-index: 10;
+  align-items: center;
+  justify-content: center;
+  border-radius: 22px;
+  background: rgba(5, 18, 12, 0.8);
+  transition: opacity 0.18s ease;
+}
+
+.tic-tac-toe-overlay-card {
+  width: min(340px, 88%);
+  padding: 22px;
+  border: 1px solid rgba(31, 42, 36, 0.14);
+  border-radius: 22px;
+  background: rgba(247, 241, 227, 0.98);
+  box-shadow: var(--shadow);
+  text-align: center;
+}
+
+.tic-tac-toe-overlay-card .overlay-title {
+  display: block;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  letter-spacing: 0.03em;
+}
+
+.tic-tac-toe-overlay-card .overlay-text {
+  display: block;
+  max-width: none;
+  margin-top: 8px;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.tic-tac-toe-overlay-actions {
+  margin-top: 16px;
+}
+
+.tic-tac-toe-overlay-actions .button {
+  width: 100%;
+}
+
+.tic-tac-toe-notes .section-head {
   margin-bottom: clamp(24px, 3vw, 34px);
 }
 
@@ -12033,6 +12259,20 @@ a:focus-visible {
     margin-inline: auto;
   }
 
+  .tic-tac-toe-board-shell {
+    width: 100%;
+    max-width: 480px;
+    margin-inline: auto;
+  }
+
+  .tic-tac-toe-panel {
+    display: flex;
+    align-items: stretch;
+    width: 100%;
+    max-width: 480px;
+    margin-inline: auto;
+  }
+
   .pacman-future-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -12346,6 +12586,10 @@ a:focus-visible {
   }
 
   .lights-out-stats .score-box strong {
+    font-size: 1.05rem;
+  }
+
+  .tic-tac-toe-stats .score-box strong {
     font-size: 1.05rem;
   }
 
@@ -13787,6 +14031,50 @@ a:focus-visible {
   }
 
   .lights-out-overlay-actions {
+    margin-top: 9px;
+  }
+
+  .tic-tac-toe-board-wrap {
+    padding: 10px;
+    border-radius: 18px;
+  }
+
+  .tic-tac-toe-board {
+    gap: 6px;
+  }
+
+  .tic-tac-toe-cell {
+    border-radius: 9px;
+    font-size: clamp(2.4rem, 15vw, 3.4rem);
+  }
+
+  .tic-tac-toe-stats .score-box {
+    padding: 8px 6px 6px;
+  }
+
+  .tic-tac-toe-stats .score-box strong {
+    font-size: 0.98rem;
+  }
+
+  .tic-tac-toe-overlay {
+    border-radius: 18px;
+    padding: 8px;
+  }
+
+  .tic-tac-toe-overlay-card {
+    width: 94%;
+    padding: 15px 12px;
+  }
+
+  .tic-tac-toe-overlay-card .overlay-title {
+    font-size: 1.3rem;
+  }
+
+  .tic-tac-toe-overlay-card .overlay-text {
+    font-size: 0.8rem;
+  }
+
+  .tic-tac-toe-overlay-actions {
     margin-top: 9px;
   }
 
