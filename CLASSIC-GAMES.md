@@ -8,24 +8,24 @@ A collection of old, small games worth mining for the next one-screen prototype.
 - **Size labels:** `XS` = one sitting; `S` = one or two days; `M` = three to five days; `L` = not now.
 - **Dates:** approximate release or earliest-known year. The point is to place a game in its era, not to write a release database.
 - **Already built before this list:** Snake, Pong, Memory, Breakout, Xiangqi, Chess, Minesweeper, 2048, Tetris, Connect Four, Pool, Go, Gomoku, Jump Jump, Dino Run, Pac-Man, Space Invaders, Sokoban, Sudoku, and Cut the Rope.
-- **Built from this list:** [Mastermind](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/mastermind.html), [Asteroids](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/asteroids.html), [Q*bert](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/qbert.html), [Pipe Dream](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/pipe-dream.html), [Lemonade Stand](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/lemonade.html), [Frogger](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/frogger.html), [Lode Runner](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/lode-runner.html), [Marble Madness](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/marble-madness.html), [Bomberman](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/bomberman.html), [Lunar Lander](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/lunar-lander.html), [Hunt the Wumpus](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/wumpus.html), [15-puzzle](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/15-puzzle.html), [Othello](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/othello.html), [Dr. Mario](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/dr-mario.html), [Boulder Dash](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/boulder.html), [Dots and Boxes](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/dots.html), [Missile Command](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/missile.html), [Checkers](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/checkers.html), [Joust](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/joust.html), [Chip's Challenge](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/chips.html), [Nim](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/nim.html), [Battleship](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/battleship.html), [Centipede](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/centipede.html), [Klondike solitaire](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/klondike.html), and [Excitebike](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/excitebike.html). Their rows are marked **built** below; the quick picks now point at the remaining open ideas.
+- **Built from this list:** [Mastermind](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/mastermind.html), [Asteroids](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/asteroids.html), [Q*bert](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/qbert.html), [Pipe Dream](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/pipe-dream.html), [Lemonade Stand](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/lemonade.html), [Frogger](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/frogger.html), [Lode Runner](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/lode-runner.html), [Marble Madness](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/marble-madness.html), [Bomberman](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/bomberman.html), [Lunar Lander](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/lunar-lander.html), [Hunt the Wumpus](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/wumpus.html), [15-puzzle](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/15-puzzle.html), [Othello](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/othello.html), [Dr. Mario](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/dr-mario.html), [Boulder Dash](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/boulder.html), [Dots and Boxes](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/dots.html), [Missile Command](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/missile.html), [Checkers](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/checkers.html), [Joust](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/joust.html), [Chip's Challenge](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/chips.html), [Nim](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/nim.html), [Battleship](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/battleship.html), [Centipede](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/centipede.html), [Klondike solitaire](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/klondike.html), and [Excitebike](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/excitebike.html), [Lights Out](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/lights-out.html), [Tic-tac-toe](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/tic-tac-toe.html), [Game of Life](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/life.html), [SameGame](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/samegame.html), and [Duck Hunt](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/duck-hunt.html). Their rows are marked **built** below; the quick picks now point at the remaining open ideas.
 
 ## Quick picks: the ten strongest next steps
 
 | Pick | Year | New thing to learn | Size |
 | --- | --- | --- | --- |
-| **Lights Out** | 1995 | Toggle puzzles and parity, not reflexes. | XS |
-| **Tic-tac-toe / OXO** | 1952 | Minimax, and how quickly a perfect player draws. | XS |
-| **Game of Life** | 1970 | Neighbor rules and a toy instead of a win state. | XS |
-| **SameGame** | 1985 | Flood fill, gravity, and score planning. | S |
-| **Duck Hunt** | 1984 | Target acquisition and a short round. | S |
+| **Tank** | 1974 | Grid maze, ricochet shells, and two-tank pressure. | S |
+| **Track & Field** | 1983 | Mashing, timing windows, and a score table. | S |
+| **Hammurabi** | 1968 | Resource allocation and random events. | S |
 | **Mahjong solitaire** | c. 1981 | Layered matching and solvability. | M |
 | **Klax** | 1989 | Catch, stack, and line detection. | M |
 | **Punch-Out!!** | 1984 | Pattern reading and counter windows. | M |
 | **Choplifter** | 1982 | Rescue loops, landing, and enemy pressure. | M |
-| **Track & Field** | 1983 | Mashing, timing windows, and a score table. | S |
+| **Spy Hunter** | 1983 | Scrolling roads, pickups, and weapon state. | M |
+| **Spacewar!** | 1962 | Inertial thrust and two-body gravity. | M |
+| **Robotron 2084** | 1982 | Twin-stick input and crowd pressure. | M |
 
-If you only build one: **Punch-Out!!**. If you want the quickest win: **Lights Out**. If you want a new kind of puzzle: **SameGame** or **Mahjong solitaire**.
+If you only build one: **Punch-Out!!**. If you want the quickest win: **Tank**. If you want a new kind of puzzle: **Mahjong solitaire** or **Klax**.
 
 ## 1. Arcade action on one screen
 
@@ -54,20 +54,20 @@ If you only build one: **Punch-Out!!**. If you want the quickest win: **Lights O
 | **Mahjong solitaire** (c. 1981) | Remove matching tiles from a layered layout. | Layered matching and solvability. | M |
 | **Boulder Dash** (1984, built) | Dig through dirt, collect diamonds, and avoid falling rocks. | Falling terrain and resource routing. | M |
 | **Lode Runner** (1983, built) | Run, climb, dig holes, and trap guards. | Ladders, temporary terrain, and one simple guard. | M |
-| **SameGame** (1985) | Remove connected color groups and let the board collapse. | Flood fill, gravity, and score planning. | S |
+| **SameGame** (1985, built) | Remove connected color groups and let the board collapse. | Flood fill, gravity, and score planning. | S |
 | **Pipe Dream / Pipe Mania** (1989, built) | Place pipe pieces before the flow reaches the end. | Path connectivity and a live timer. | S |
 | **Chip's Challenge** (1989, built) | Solve one-screen tile puzzles with keys, doors, and hazards. | Tile flags, keys, and hazard rules. | M |
 | **Klax** (1989) | Catch falling tiles and build lines on a rack. | Catch, stack, and line detection. | M |
 | **Dr. Mario** (1990, built) | Drop two-color capsules and clear viruses. | Falling color matching with a fixed board. | S |
 | **Puyo Puyo** (1991) | Build chains of colored blobs and counter the other side. | Chain reactions and combo scoring. | M |
 | **Puzzle Bobble** (1994) | Aim bubbles, match three, and drop whole clusters. | Aiming, hex grids, and cluster removal. | M |
-| **Lights Out** (1995) | Toggle a cross of lights until the board goes dark. | Toggle puzzles and parity, not reflexes. | XS |
+| **Lights Out** (1995, built) | Toggle a cross of lights until the board goes dark. | Toggle puzzles and parity, not reflexes. | XS |
 
 ## 3. Board, card, and deduction games
 
 | Game | Hook | New lesson | Size |
 | --- | --- | --- | --- |
-| **Tic-tac-toe / OXO** (1952) | Three in a row on a 3 × 3 board. | Minimax, and how quickly a perfect player draws. | XS |
+| **Tic-tac-toe / OXO** (1952, built) | Three in a row on a 3 × 3 board. | Minimax, and how quickly a perfect player draws. | XS |
 | **Othello / Reversi** (1883, built) | Place a disc and flip every trapped line. | Flipping rules and a small heuristic AI. | S |
 | **Checkers** (ancient, built) | Diagonal moves, forced jumps, and kings. | Move generation and search with forced captures. | S |
 | **Dots and Boxes** (1889/1890s, built) | Claim lines and close boxes without giving away chains. | Board claims and chain-sacrifice strategy. | S |
@@ -80,7 +80,7 @@ If you only build one: **Punch-Out!!**. If you want the quickest win: **Lights O
 | Game | Hook | New lesson | Size |
 | --- | --- | --- | --- |
 | **Hammurabi** (1968) | Allocate grain and land, then survive the harvest. | Resource allocation and random events. | S |
-| **Game of Life** (1970) | Draw cells and watch a cellular automaton evolve. | Neighbor rules and a toy instead of a win state. | XS |
+| **Game of Life** (1970, built) | Draw cells and watch a cellular automaton evolve. | Neighbor rules and a toy instead of a win state. | XS |
 | **Oregon Trail** (1971) | Travel west while managing food, health, and delays. | Status resources and event content. | M |
 | **Hunt the Wumpus** (1973, built) | Explore dark rooms, read warnings, and fire one arrow. | Hidden map, deduction, and command parsing. | S |
 | **Lemonade Stand** (1973, built) | Set a price, buy stock, and react to the weather. | Economy, inventory, and a daily report. | S |
@@ -94,7 +94,7 @@ If you only build one: **Punch-Out!!**. If you want the quickest win: **Lights O
 | **Track & Field** (1983) | Alternate keys to run, then time a jump or throw. | Mashing, timing windows, and a score table. | S |
 | **Excitebike** (1984, built) | Race side-on, land jumps, and manage engine heat. | Side-view racing, slopes, and a heat meter. | M |
 | **Punch-Out!!** (1984) | Read tells, dodge, and counter at the right moment. | Pattern reading and counter windows. | M |
-| **Duck Hunt** (1984) | Aim at moving targets before they leave. | Target acquisition and a short round. | S |
+| **Duck Hunt** (1984, built) | Aim at moving targets before they leave. | Target acquisition and a short round. | S |
 | **Choplifter** (1982) | Land, rescue people, and escape under fire. | Rescue loops, landing, and enemy pressure. | M |
 | **Spy Hunter** (1983) | Drive a scrolling road and use limited weapons. | Scrolling roads, pickups, and weapon state. | M |
 
@@ -108,35 +108,35 @@ These are not full new genres, but they are useful when you want to finish somet
 ## Pick by mood
 
 - **I want motion:** Punch-Out!!, Choplifter, Track & Field.
-- **I want a puzzle:** Lights Out, SameGame, Klax, Puzzle Bobble.
-- **I want AI:** Tic-tac-toe.
-- **I want a new interface:** Mahjong solitaire, Duck Hunt.
-- **I want a non-action game:** Hammurabi, Oregon Trail, Game of Life.
-- **I want to finish tonight:** Lights Out, Tic-tac-toe, Game of Life.
+- **I want a puzzle:** Mahjong solitaire, Klax, Puzzle Bobble.
+- **I want AI:** Punch-Out!!, Tank.
+- **I want a new interface:** Mahjong solitaire, Spy Hunter.
+- **I want a non-action game:** Hammurabi, Oregon Trail.
+- **I want to finish tonight:** Tank, Track & Field, Hammurabi.
 
 ## Build map: what already exists
 
 | Existing system | Built in | Can support |
 | --- | --- | --- |
-| Fixed-step physics | Pong, Breakout, Space Invaders, Cut the Rope, Asteroids, Frogger, Lunar Lander, Marble Madness, Missile Command, Joust, Excitebike | Choplifter, Spy Hunter |
-| Grid and tile maps | Minesweeper, Sokoban, 2048, Tetris, Q*bert, Pipe Dream, Lode Runner, Bomberman, Boulder Dash, Dr. Mario, Chip's Challenge | Klax, SameGame |
-| Turn-based AI | Chess, Xiangqi, Go, Gomoku, Connect Four, Othello, Checkers, Battleship, Nim | Tic-tac-toe |
+| Fixed-step physics | Pong, Breakout, Space Invaders, Cut the Rope, Asteroids, Frogger, Lunar Lander, Marble Madness, Missile Command, Joust, Excitebike, Duck Hunt | Choplifter, Spy Hunter |
+| Grid and tile maps | Minesweeper, Sokoban, 2048, Tetris, Q*bert, Pipe Dream, Lode Runner, Bomberman, Boulder Dash, Dr. Mario, Chip's Challenge, SameGame | Klax, Puyo Puyo |
+| Turn-based AI | Chess, Xiangqi, Go, Gomoku, Connect Four, Othello, Checkers, Battleship, Nim, Tic-tac-toe | Tank, Punch-Out!! patterns |
 | Falling and stacking | Tetris, 2048, Dr. Mario | Klax, Puyo Puyo, Puzzle Bobble |
-| Canvas pointer play | Pool, Cut the Rope, Othello, Dots and Boxes, Missile Command | Duck Hunt, Puzzle Bobble |
-| Data-heavy UI | Sudoku, Memory, Minesweeper, Mastermind, Lemonade Stand, Hunt the Wumpus, 15-puzzle, Chip's Challenge, Klondike solitaire, Battleship | Mahjong solitaire |
+| Canvas pointer play | Pool, Cut the Rope, Othello, Dots and Boxes, Missile Command, Game of Life, Duck Hunt | Puzzle Bobble, Mahjong solitaire |
+| Data-heavy UI | Sudoku, Memory, Minesweeper, Mastermind, Lemonade Stand, Hunt the Wumpus, 15-puzzle, Chip's Challenge, Klondike solitaire, Battleship, Lights Out, SameGame | Mahjong solitaire |
 | Endless spawning | Dino Run, Frogger, Missile Command, Centipede | Choplifter waves, Spy Hunter traffic |
 
 The fastest build is usually **one new system plus two recycled systems**. For example: Battleship is a hidden grid plus a hunt/target AI plus fleet placement; Centipede is a path-following body plus a mushroom field plus wave spawning.
 
 ## A suggested five-game sequence
 
-1. **Lights Out** — XS. Toggle puzzles and parity; the smallest possible logic toy.
-2. **SameGame** — S. Flood fill, gravity, and score planning.
-3. **Duck Hunt** — S. Target acquisition and a short round.
+1. **Tank** — S. Grid maze, ricochet shells, and two tanks.
+2. **Track & Field** — S. Mashing, timing windows, and a score table.
+3. **Mahjong solitaire** — M. Layered matching and solvability.
 4. **Punch-Out!!** — M. Pattern reading and counter windows.
 5. **Choplifter** — M. Rescue loops, landing, and enemy pressure.
 
-This sequence moves from a tiny toggle puzzle to a falling-color puzzle, then aiming, pattern reading, and rescue landings.
+This sequence moves from maze ricochet and timing to layered matching, pattern reading, and rescue landings.
 
 ## Do not start with these yet
 
