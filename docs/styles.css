@@ -1296,6 +1296,7 @@ a:focus-visible {
 .game-card-excitebike { border-top-color: #ff9e6d; }
 .game-card-lights-out { border-top-color: #f6d365; }
 .game-card-tic-tac-toe { border-top-color: #65e5ef; }
+.game-card-life { border-top-color: #9ff0b1; }
 
 .games-grid > .game-card:last-child:nth-child(3n + 1) {
   grid-column: 2;
@@ -11640,6 +11641,164 @@ a:focus-visible {
   margin-bottom: clamp(24px, 3vw, 34px);
 }
 
+/* Game of Life */
+
+.life-play {
+  padding-top: clamp(44px, 6vw, 64px);
+}
+
+.life-layout {
+  grid-template-columns: minmax(0, 760px) minmax(280px, 340px);
+  align-items: start;
+  justify-content: center;
+}
+
+.life-board-shell {
+  width: 100%;
+  max-width: 760px;
+  min-width: 0;
+}
+
+.life-board-wrap {
+  position: relative;
+  overflow: hidden;
+  border-radius: 22px;
+  background: #03100a;
+  box-shadow: inset 0 0 0 1px rgba(159, 240, 177, 0.14), 0 18px 40px rgba(2, 8, 6, 0.3);
+}
+
+.life-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  background: #03100a;
+  cursor: crosshair;
+  touch-action: none;
+}
+
+.life-canvas:focus-visible {
+  outline: 3px solid var(--orange);
+  outline-offset: -3px;
+}
+
+.life-panel {
+  justify-content: center;
+}
+
+.life-status-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.life-status-dot {
+  width: 14px;
+  height: 14px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: var(--lime);
+  box-shadow: 0 0 0 5px rgba(159, 240, 177, 0.14);
+}
+
+.life-status-dot.running {
+  background: var(--lime);
+  box-shadow: 0 0 0 5px rgba(159, 240, 177, 0.14);
+  animation: life-running 1.4s ease-in-out infinite;
+}
+
+.life-status-dot.paused {
+  background: var(--yellow);
+  box-shadow: 0 0 0 5px rgba(246, 211, 101, 0.16);
+}
+
+.life-status-dot.empty {
+  background: #b9c3b8;
+  box-shadow: 0 0 0 5px rgba(185, 195, 184, 0.14);
+}
+
+@keyframes life-running {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.18); }
+}
+
+.life-status-card span:last-child {
+  color: var(--paper);
+  font-size: 1.03rem;
+  font-weight: 800;
+  line-height: 1.35;
+}
+
+.life-stats {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.life-stats .score-box {
+  padding: 12px 8px 10px;
+}
+
+.life-stats .score-box strong {
+  font-size: 1.12rem;
+  letter-spacing: -0.02em;
+}
+
+.life-speeds {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.life-speed {
+  min-height: 38px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 11px;
+  background: rgba(255, 255, 255, 0.07);
+  color: rgba(247, 241, 227, 0.75);
+  font: inherit;
+  font-size: 0.72rem;
+  font-weight: 800;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.life-speed.is-active {
+  border-color: rgba(199, 243, 107, 0.6);
+  background: rgba(199, 243, 107, 0.16);
+  color: var(--paper);
+}
+
+.life-speed:focus-visible {
+  outline: 3px solid var(--orange);
+  outline-offset: 2px;
+}
+
+.life-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.life-actions .button {
+  width: 100%;
+  min-height: 42px;
+  padding-inline: 8px;
+  font-size: 0.78rem;
+}
+
+.life-panel .button:disabled {
+  opacity: 0.42;
+  cursor: default;
+}
+
+.life-notes .section-head {
+  margin-bottom: clamp(24px, 3vw, 34px);
+}
+
 @media (max-width: 980px) {
   .site-nav {
     gap: 18px;
@@ -12273,6 +12432,20 @@ a:focus-visible {
     margin-inline: auto;
   }
 
+  .life-board-shell {
+    width: 100%;
+    max-width: 760px;
+    margin-inline: auto;
+  }
+
+  .life-panel {
+    display: flex;
+    align-items: stretch;
+    width: 100%;
+    max-width: 480px;
+    margin-inline: auto;
+  }
+
   .pacman-future-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -12590,6 +12763,10 @@ a:focus-visible {
   }
 
   .tic-tac-toe-stats .score-box strong {
+    font-size: 1.05rem;
+  }
+
+  .life-stats .score-box strong {
     font-size: 1.05rem;
   }
 
@@ -14076,6 +14253,36 @@ a:focus-visible {
 
   .tic-tac-toe-overlay-actions {
     margin-top: 9px;
+  }
+
+  .life-board-wrap {
+    border-radius: 18px;
+  }
+
+  .life-status-card {
+    padding: 14px;
+  }
+
+  .life-stats .score-box {
+    padding: 8px 6px 6px;
+  }
+
+  .life-stats .score-box strong {
+    font-size: 0.98rem;
+  }
+
+  .life-speeds {
+    gap: 5px;
+  }
+
+  .life-speed {
+    min-height: 34px;
+    font-size: 0.68rem;
+  }
+
+  .life-actions .button {
+    min-height: 38px;
+    font-size: 0.74rem;
   }
 
   .game-2048-overlay {
