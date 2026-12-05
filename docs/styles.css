@@ -1299,6 +1299,7 @@ a:focus-visible {
 .game-card-life { border-top-color: #9ff0b1; }
 .game-card-samegame { border-top-color: #b18cff; }
 .game-card-duck-hunt { border-top-color: #65b8ef; }
+.game-card-tank { border-top-color: #ff7a5c; }
 
 .games-grid > .game-card:last-child:nth-child(3n + 1) {
   grid-column: 2;
@@ -12160,6 +12161,212 @@ a:focus-visible {
   margin-bottom: clamp(24px, 3vw, 34px);
 }
 
+/* Tank */
+
+.tank-play {
+  padding-top: clamp(44px, 6vw, 64px);
+}
+
+.tank-layout {
+  grid-template-columns: minmax(0, 620px) minmax(280px, 340px);
+  align-items: start;
+  justify-content: center;
+}
+
+.tank-board-shell {
+  width: 100%;
+  max-width: 620px;
+  min-width: 0;
+}
+
+.tank-board-wrap {
+  position: relative;
+  overflow: hidden;
+  border-radius: 22px;
+  background: #040d09;
+  box-shadow: inset 0 0 0 1px rgba(255, 122, 92, 0.14), 0 18px 40px rgba(2, 8, 5, 0.32);
+}
+
+.tank-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  background: #040d09;
+  cursor: default;
+  touch-action: none;
+}
+
+.tank-canvas:focus-visible {
+  outline: 3px solid var(--orange);
+  outline-offset: -3px;
+}
+
+.tank-panel {
+  justify-content: center;
+}
+
+.tank-status-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.tank-status-dot {
+  width: 14px;
+  height: 14px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: var(--yellow);
+  box-shadow: 0 0 0 5px rgba(246, 211, 101, 0.16);
+}
+
+.tank-status-dot.playing {
+  background: var(--lime);
+  box-shadow: 0 0 0 5px rgba(199, 243, 107, 0.14);
+}
+
+.tank-status-dot.roundOver {
+  background: #ffb36b;
+  box-shadow: 0 0 0 5px rgba(255, 179, 107, 0.16);
+}
+
+.tank-status-dot.won {
+  background: #65e5ef;
+  box-shadow: 0 0 0 5px rgba(101, 229, 239, 0.16);
+}
+
+.tank-status-dot.lost {
+  background: var(--orange);
+  box-shadow: 0 0 0 5px rgba(228, 87, 46, 0.18);
+}
+
+.tank-status-card span:last-child {
+  color: var(--paper);
+  font-size: 1.03rem;
+  font-weight: 800;
+  line-height: 1.35;
+}
+
+.tank-stats {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.tank-stats .score-box {
+  padding: 12px 8px 10px;
+}
+
+.tank-stats .score-box strong {
+  font-size: 1.12rem;
+  letter-spacing: -0.02em;
+}
+
+.tank-controls {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: repeat(3, 48px);
+  gap: 6px;
+}
+
+.tank-control {
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 13px;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--paper);
+  font: inherit;
+  font-size: 1.1rem;
+  font-weight: 800;
+  cursor: pointer;
+  touch-action: none;
+  user-select: none;
+  transition: background 0.1s ease, transform 0.1s ease;
+}
+
+.tank-control:hover {
+  background: rgba(255, 122, 92, 0.16);
+}
+
+.tank-control:active {
+  transform: translateY(1px);
+  background: rgba(255, 122, 92, 0.26);
+}
+
+.tank-control:focus-visible {
+  outline: 3px solid var(--orange);
+  outline-offset: 2px;
+}
+
+.tank-up { grid-area: 1 / 2; }
+.tank-left { grid-area: 2 / 1; }
+.tank-fire { grid-area: 2 / 2; }
+.tank-right { grid-area: 2 / 3; }
+.tank-down { grid-area: 3 / 2; }
+
+.tank-fire {
+  border-color: rgba(246, 211, 101, 0.48);
+  background: rgba(246, 211, 101, 0.16);
+  color: var(--paper);
+  font-size: 0.74rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.tank-fire:hover,
+.tank-fire:active {
+  background: rgba(246, 211, 101, 0.28);
+}
+
+.tank-overlay {
+  z-index: 10;
+  align-items: center;
+  justify-content: center;
+  background: rgba(4, 13, 9, 0.8);
+  transition: opacity 0.18s ease;
+}
+
+.tank-overlay-card {
+  width: min(340px, 88%);
+  padding: 22px;
+  border: 1px solid rgba(31, 42, 36, 0.14);
+  border-radius: 22px;
+  background: rgba(247, 241, 227, 0.98);
+  box-shadow: var(--shadow);
+  text-align: center;
+}
+
+.tank-overlay-card .overlay-title {
+  display: block;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  letter-spacing: 0.03em;
+}
+
+.tank-overlay-card .overlay-text {
+  display: block;
+  max-width: none;
+  margin-top: 8px;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.tank-overlay-actions {
+  margin-top: 16px;
+}
+
+.tank-overlay-actions .button {
+  width: 100%;
+}
+
+.tank-notes .section-head {
+  margin-bottom: clamp(24px, 3vw, 34px);
+}
+
 @media (max-width: 980px) {
   .site-nav {
     gap: 18px;
@@ -12835,6 +13042,20 @@ a:focus-visible {
     margin-inline: auto;
   }
 
+  .tank-board-shell {
+    width: 100%;
+    max-width: 620px;
+    margin-inline: auto;
+  }
+
+  .tank-panel {
+    display: flex;
+    align-items: stretch;
+    width: 100%;
+    max-width: 480px;
+    margin-inline: auto;
+  }
+
   .pacman-future-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -13164,6 +13385,10 @@ a:focus-visible {
   }
 
   .duck-hunt-stats .score-box strong {
+    font-size: 1.05rem;
+  }
+
+  .tank-stats .score-box strong {
     font-size: 1.05rem;
   }
 
@@ -14775,6 +15000,53 @@ a:focus-visible {
     min-height: 34px;
     padding: 7px 12px;
     font-size: 0.75rem;
+  }
+
+  .tank-board-wrap {
+    border-radius: 18px;
+  }
+
+  .tank-stats .score-box {
+    padding: 8px 6px 6px;
+  }
+
+  .tank-stats .score-box strong {
+    font-size: 0.98rem;
+  }
+
+  .tank-controls {
+    grid-template-rows: repeat(3, 42px);
+    gap: 5px;
+  }
+
+  .tank-control {
+    border-radius: 11px;
+    font-size: 1rem;
+  }
+
+  .tank-fire {
+    font-size: 0.68rem;
+  }
+
+  .tank-overlay {
+    padding: 8px;
+  }
+
+  .tank-overlay-card {
+    width: 94%;
+    padding: 15px 12px;
+  }
+
+  .tank-overlay-card .overlay-title {
+    font-size: 1.3rem;
+  }
+
+  .tank-overlay-card .overlay-text {
+    font-size: 0.8rem;
+  }
+
+  .tank-overlay-actions {
+    margin-top: 9px;
   }
 
   .game-2048-overlay {
