@@ -1302,6 +1302,7 @@ a:focus-visible {
 .game-card-tank { border-top-color: #ff7a5c; }
 .game-card-track { border-top-color: #ffb36b; }
 .game-card-mahjong { border-top-color: #e0b86a; }
+.game-card-punch-out { border-top-color: #e4572e; }
 
 .games-grid > .game-card:last-child:nth-child(3n + 1) {
   grid-column: 2;
@@ -12777,6 +12778,268 @@ a:focus-visible {
   margin-bottom: clamp(24px, 3vw, 34px);
 }
 
+/* Punch-Out!! */
+
+.punch-out-play {
+  padding-top: clamp(44px, 6vw, 64px);
+}
+
+.punch-out-layout {
+  grid-template-columns: minmax(0, 760px) minmax(280px, 340px);
+  align-items: start;
+  justify-content: center;
+}
+
+.punch-out-board-shell {
+  width: 100%;
+  max-width: 760px;
+  min-width: 0;
+}
+
+.punch-out-board-wrap {
+  position: relative;
+  overflow: hidden;
+  border-radius: 22px;
+  background: #030906;
+  box-shadow: inset 0 0 0 1px rgba(228, 87, 46, 0.16), 0 18px 40px rgba(2, 8, 5, 0.34);
+}
+
+.punch-out-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 9 / 5;
+  background: #030906;
+  cursor: default;
+  touch-action: none;
+}
+
+.punch-out-canvas:focus-visible {
+  outline: 3px solid var(--orange);
+  outline-offset: -3px;
+}
+
+.punch-out-panel {
+  justify-content: center;
+}
+
+.punch-out-status-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.punch-out-status-dot {
+  width: 14px;
+  height: 14px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: var(--yellow);
+  box-shadow: 0 0 0 5px rgba(246, 211, 101, 0.16);
+}
+
+.punch-out-status-dot.playing {
+  background: var(--lime);
+  box-shadow: 0 0 0 5px rgba(199, 243, 107, 0.14);
+}
+
+.punch-out-status-dot.counter {
+  background: #65e5ef;
+  box-shadow: 0 0 0 5px rgba(101, 229, 239, 0.18);
+  animation: punch-counter 0.6s ease-in-out infinite;
+}
+
+.punch-out-status-dot.won {
+  background: #65e5ef;
+  box-shadow: 0 0 0 5px rgba(101, 229, 239, 0.16);
+}
+
+.punch-out-status-dot.lost {
+  background: var(--orange);
+  box-shadow: 0 0 0 5px rgba(228, 87, 46, 0.18);
+}
+
+@keyframes punch-counter {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.25); }
+}
+
+.punch-out-status-card span:last-child {
+  color: var(--paper);
+  font-size: 1.03rem;
+  font-weight: 800;
+  line-height: 1.35;
+}
+
+.punch-health {
+  display: grid;
+  gap: 9px;
+  padding: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.punch-health-row {
+  display: grid;
+  grid-template-columns: 38px minmax(0, 1fr) 34px;
+  align-items: center;
+  gap: 8px;
+}
+
+.punch-health-row > span {
+  color: rgba(247, 241, 227, 0.6);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.punch-health-row strong {
+  color: var(--paper);
+  font-size: 0.78rem;
+  text-align: right;
+}
+
+.punch-health-track {
+  height: 9px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(2, 8, 5, 0.5);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.35);
+}
+
+.punch-health-track span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #c7f36b, #65e5ef);
+  transition: width 0.15s ease;
+}
+
+.punch-health-row:last-child .punch-health-track span {
+  background: linear-gradient(90deg, #ffb36b, #e4572e);
+}
+
+.punch-record {
+  margin: -6px 0 0;
+  color: rgba(247, 241, 227, 0.58);
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.punch-controls {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7px;
+}
+
+.punch-control {
+  min-height: 42px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--paper);
+  font: inherit;
+  font-size: 0.72rem;
+  font-weight: 800;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  transition: background 0.1s ease, transform 0.1s ease;
+}
+
+.punch-control:hover {
+  background: rgba(228, 87, 46, 0.18);
+}
+
+.punch-control:active {
+  transform: translateY(1px);
+  background: rgba(228, 87, 46, 0.28);
+}
+
+.punch-control:focus-visible {
+  outline: 3px solid var(--orange);
+  outline-offset: 2px;
+}
+
+.punch-punch {
+  grid-column: span 3;
+  min-height: 48px;
+  border-color: rgba(246, 211, 101, 0.48);
+  background: rgba(246, 211, 101, 0.16);
+  font-size: 0.86rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.punch-punch:hover,
+.punch-punch:active {
+  background: rgba(246, 211, 101, 0.28);
+}
+
+.punch-punch.is-open {
+  border-color: #c7f36b;
+  background: rgba(199, 243, 107, 0.3);
+  box-shadow: 0 0 18px rgba(199, 243, 107, 0.28);
+  animation: punch-open 0.7s ease-in-out infinite;
+}
+
+@keyframes punch-open {
+  0%, 100% { box-shadow: 0 0 12px rgba(199, 243, 107, 0.2); }
+  50% { box-shadow: 0 0 26px rgba(199, 243, 107, 0.42); }
+}
+
+.punch-out-overlay {
+  z-index: 10;
+  align-items: center;
+  justify-content: center;
+  background: rgba(3, 9, 6, 0.8);
+  transition: opacity 0.18s ease;
+}
+
+.punch-out-overlay-card {
+  width: min(350px, 88%);
+  padding: 22px;
+  border: 1px solid rgba(31, 42, 36, 0.14);
+  border-radius: 22px;
+  background: rgba(247, 241, 227, 0.98);
+  box-shadow: var(--shadow);
+  text-align: center;
+}
+
+.punch-out-overlay-card .overlay-title {
+  display: block;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  letter-spacing: 0.03em;
+}
+
+.punch-out-overlay-card .overlay-text {
+  display: block;
+  max-width: none;
+  margin-top: 8px;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.punch-out-overlay-actions {
+  margin-top: 16px;
+}
+
+.punch-out-overlay-actions .button {
+  width: 100%;
+}
+
+.punch-out-notes .section-head {
+  margin-bottom: clamp(24px, 3vw, 34px);
+}
+
 @media (max-width: 980px) {
   .site-nav {
     gap: 18px;
@@ -13494,6 +13757,20 @@ a:focus-visible {
     margin-inline: auto;
   }
 
+  .punch-out-board-shell {
+    width: 100%;
+    max-width: 760px;
+    margin-inline: auto;
+  }
+
+  .punch-out-panel {
+    display: flex;
+    align-items: stretch;
+    width: 100%;
+    max-width: 480px;
+    margin-inline: auto;
+  }
+
   .pacman-future-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -13836,6 +14113,10 @@ a:focus-visible {
 
   .mahjong-stats .score-box strong {
     font-size: 1.05rem;
+  }
+
+  .punch-health {
+    padding: 12px;
   }
 
   .game-actions {
@@ -15586,6 +15867,60 @@ a:focus-visible {
 
   .mahjong-overlay-actions {
     margin-top: 9px;
+  }
+
+  .punch-out-status-card {
+    padding: 14px;
+  }
+
+  .punch-health {
+    padding: 10px;
+  }
+
+  .punch-health-row {
+    grid-template-columns: 32px minmax(0, 1fr) 30px;
+    gap: 6px;
+  }
+
+  .punch-control {
+    min-height: 38px;
+    font-size: 0.66rem;
+  }
+
+  .punch-punch {
+    min-height: 42px;
+    font-size: 0.78rem;
+  }
+
+  .punch-out-overlay {
+    padding: 6px;
+  }
+
+  .punch-out-overlay-card {
+    width: 96%;
+    padding: 9px 10px;
+    border-radius: 14px;
+  }
+
+  .punch-out-overlay-card .overlay-title {
+    font-size: 1.12rem;
+    line-height: 1.1;
+  }
+
+  .punch-out-overlay-card .overlay-text {
+    margin-top: 3px;
+    font-size: 0.7rem;
+    line-height: 1.35;
+  }
+
+  .punch-out-overlay-actions {
+    margin-top: 7px;
+  }
+
+  .punch-out-overlay-actions .button {
+    min-height: 34px;
+    padding: 7px 12px;
+    font-size: 0.75rem;
   }
 
   .game-2048-overlay {
