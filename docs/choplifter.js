@@ -714,13 +714,14 @@
   window.addEventListener('resize', setupCanvas);
 
   let lastTime = performance.now();
+  let accumulator = 0;
   const FIXED_STEP = 1 / 120;
 
   function frame(now) {
     const delta = Math.min(0.1, Math.max(0, (now - lastTime) / 1000));
     lastTime = now;
     state.clock = now / 1000;
-    let accumulator = delta;
+    accumulator = Math.min(accumulator + delta, 0.2);
     let steps = 0;
     while (accumulator >= FIXED_STEP && steps < 20) {
       const result = Core.update(state.core, FIXED_STEP, state.input);
