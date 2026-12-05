@@ -8,31 +8,31 @@
 - **工期标记：** `XS` = 一个下午；`S` = 一两天；`M` = 三到五天；`L` = 先别碰。
 - **年份：** 发行年或最早可考年份的近似值，只用来标记年代，不是发行数据库。
 - **这份清单之前已经做过：** 贪吃蛇、乒乓、记忆翻牌、打砖块、中国象棋、国际象棋、扫雷、2048、俄罗斯方块、四子棋、台球、围棋、五子棋、跳一跳、小恐龙、吃豆人、太空侵略者、推箱子、数独、割绳子。
-- **从这份清单里做出来的：** [珠玑妙算](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/mastermind.html)、[小行星](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/asteroids.html)、[Q*bert](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/qbert.html)、[管道梦](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/pipe-dream.html)、[柠檬水摊](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/lemonade.html)、[青蛙过河](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/frogger.html)、[淘金者](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/lode-runner.html)、[疯狂弹珠](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/marble-madness.html)、[炸弹人](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/bomberman.html)、[登月舱](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/lunar-lander.html)、[寻找 Wumpus](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/wumpus.html)、[十五数码](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/15-puzzle.html)、[黑白棋](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/othello.html)、[马里奥医生](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/dr-mario.html)、[滚石](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/boulder.html)、[点格棋](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/dots.html)、[导弹指挥官](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/missile.html)、[西洋跳棋](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/checkers.html)、[骑士对决](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/joust.html)、[芯片挑战](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/chips.html)、[尼姆游戏](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/nim.html)、[海战棋](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/battleship.html)、[蜈蚣](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/centipede.html)、[纸牌接龙](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/klondike.html)、[越野摩托](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/excitebike.html)、[关灯游戏](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/lights-out.html)、[井字棋](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/tic-tac-toe.html)、[生命游戏](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/life.html)、[同色消除](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/samegame.html)、[打鸭子](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/duck-hunt.html)。下面表格里对应的行标了**已做**；快速推荐现在只列还没做的。
+- **从这份清单里做出来的：** [珠玑妙算](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/mastermind.html)、[小行星](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/asteroids.html)、[Q*bert](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/qbert.html)、[管道梦](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/pipe-dream.html)、[柠檬水摊](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/lemonade.html)、[青蛙过河](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/frogger.html)、[淘金者](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/lode-runner.html)、[疯狂弹珠](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/marble-madness.html)、[炸弹人](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/bomberman.html)、[登月舱](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/lunar-lander.html)、[寻找 Wumpus](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/wumpus.html)、[十五数码](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/15-puzzle.html)、[黑白棋](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/othello.html)、[马里奥医生](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/dr-mario.html)、[滚石](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/boulder.html)、[点格棋](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/dots.html)、[导弹指挥官](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/missile.html)、[西洋跳棋](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/checkers.html)、[骑士对决](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/joust.html)、[芯片挑战](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/chips.html)、[尼姆游戏](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/nim.html)、[海战棋](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/battleship.html)、[蜈蚣](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/centipede.html)、[纸牌接龙](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/klondike.html)、[越野摩托](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/excitebike.html)、[关灯游戏](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/lights-out.html)、[井字棋](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/tic-tac-toe.html)、[生命游戏](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/life.html)、[同色消除](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/samegame.html)、[打鸭子](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/duck-hunt.html)、[坦克](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/tank.html)、[田径](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/track.html)、[麻将接龙](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/mahjong.html)、[拳无虚发](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/punch-out.html)、[救援直升机](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/choplifter.html)。下面表格里对应的行标了**已做**；快速推荐现在只列还没做的。
 
 ## 快速推荐：最值得先做的十个
 
 | 选择 | 年份 | 能学到什么新东西 | 工期 |
 | --- | --- | --- | --- |
-| **坦克（Tank）** | 1974 | 网格迷宫、反弹炮弹和双坦克压力。 | S |
-| **田径（Track & Field）** | 1983 | 连打、时机窗口和成绩表。 | S |
 | **汉谟拉比（Hammurabi）** | 1968 | 资源分配和随机事件。 | S |
-| **麻将接龙（Mahjong solitaire）** | 约 1981 | 分层匹配和可解性。 | M |
+| **打砖块进阶（Arkanoid）** | 1986 | 打砖块加道具、Boss 和挡板经济。 | S |
+| **Columns** | 1990 | 俄罗斯方块加颜色匹配和不同的消除规则。 | S |
 | **Klax** | 1989 | 接住、堆放、连线判定。 | M |
-| **拳无虚发（Punch-Out!!）** | 1984 | 读招和反击窗口。 | M |
-| **救援直升机（Choplifter）** | 1982 | 救援循环、着陆和敌人压力。 | M |
 | **间谍猎人（Spy Hunter）** | 1983 | 滚动道路、拾取物和武器状态。 | M |
 | **太空大战（Spacewar!）** | 1962 | 惯性推进和双体引力。 | M |
 | **机器人 2084（Robotron 2084）** | 1982 | 双摇杆输入和人群压力。 | M |
+| **泡泡龙（Bubble Bobble）** | 1986 | 投射物捕获和清房间循环。 | M |
+| **泡泡龙益智（Puzzle Bobble）** | 1994 | 瞄准、六边形格子和成片移除。 | M |
+| **俄勒冈之旅（Oregon Trail）** | 1971 | 状态资源和事件写作。 | M |
 
-如果只做一款：**拳无虚发**。如果想最快做完：**坦克**。如果想要一种新的谜题：**麻将接龙**或**Klax**。
+如果只做一款：**太空大战**。如果想最快做完：**汉谟拉比**。如果想要一种新的谜题：**Klax**或**泡泡龙益智**。
 
 ## 1. 一屏街机动作
 
 | 游戏 | 一屏钩子 | 新学到的东西 | 工期 |
 | --- | --- | --- | --- |
 | **太空大战（Spacewar!）**（1962） | 两艘船、一颗有引力的恒星、环绕空间。 | 惯性推进和双体引力。 | M |
-| **坦克（Tank）**（1974） | 迷宫里的两辆坦克，炮弹会撞墙反弹。 | 网格迷宫加反弹弹道。 | S |
+| **坦克（Tank）**（1974，已做） | 迷宫里的两辆坦克，炮弹会撞墙反弹。 | 网格迷宫加反弹弹道。 | S |
 | **小行星（Asteroids）**（1979，已做） | 转向、推进、射击、环绕，把大石头打成小石头。 | 旋转、动量、实体分裂。 | S/M |
 | **登月舱（Lunar Lander）**（1979，已做） | 旋转、烧燃料、轻轻落地。 | 重力、燃料，以及“宽容但公平”的着陆判定。 | S |
 | **导弹指挥官（Missile Command）**（1980，已做） | 点击拦截点，拦住落向城市的弹道。 | 压力下的目标选择和有限弹药。 | S |
@@ -51,7 +51,7 @@
 | --- | --- | --- | --- |
 | **十五数码（15-puzzle）**（1880，已做） | 通过一个空格滑动数字，把棋盘排好。 | 打乱奇偶性和可解性检查。 | XS |
 | **珠玑妙算（Mastermind）**（1970，已做） | 根据“位置对”和“颜色对”猜出隐藏密码。 | 反馈、推理和出题 AI。 | XS |
-| **麻将接龙（Mahjong solitaire）**（约 1981） | 从分层牌阵里移走成对牌。 | 分层匹配和可解性。 | M |
+| **麻将接龙（Mahjong solitaire）**（约 1981，已做） | 从分层牌阵里移走成对牌。 | 分层匹配和可解性。 | M |
 | **滚石（Boulder Dash）**（1984，已做） | 挖泥土、吃钻石，小心落石。 | 会下落的地形和资源路线。 | M |
 | **淘金者（Lode Runner）**（1983，已做） | 跑、爬、挖洞，把守卫困住。 | 梯子、临时地形和一个简单守卫。 | M |
 | **同色消除（SameGame）**（1985，已做） | 消掉相连的同色块，让棋盘塌下来。 | 洪水填充、重力和分数规划。 | S |
@@ -91,11 +91,11 @@
 
 | 游戏 | 一屏钩子 | 新学到的东西 | 工期 |
 | --- | --- | --- | --- |
-| **田径（Track & Field）**（1983） | 交替按键跑步，再卡准跳跃或投掷。 | 连打、时机窗口和成绩表。 | S |
+| **田径（Track & Field）**（1983，已做） | 交替按键跑步，再卡准跳跃或投掷。 | 连打、时机窗口和成绩表。 | S |
 | **越野摩托（Excitebike）**（1984，已做） | 侧视角竞速，落地要稳，还要控制引擎温度。 | 侧视竞速、坡道和热度条。 | M |
-| **拳无虚发（Punch-Out!!）**（1984） | 看对手前摇，躲开，再在正确窗口反击。 | 读招和反击窗口。 | M |
+| **拳无虚发（Punch-Out!!）**（1984，已做） | 看对手前摇，躲开，再在正确窗口反击。 | 读招和反击窗口。 | M |
 | **打鸭子（Duck Hunt）**（1984，已做） | 在目标离开前瞄准并击中。 | 目标获取和一个很短的回合。 | S |
-| **救援直升机（Choplifter）**（1982） | 降落、救人、在火力下撤离。 | 救援循环、着陆和敌人压力。 | M |
+| **救援直升机（Choplifter）**（1982，已做） | 降落、救人、在火力下撤离。 | 救援循环、着陆和敌人压力。 | M |
 | **间谍猎人（Spy Hunter）**（1983） | 在滚动公路上开车，用有限武器。 | 滚动道路、拾取物和武器状态。 | M |
 
 ## 已经有基础的低风险变体
@@ -107,36 +107,36 @@
 
 ## 按心情挑
 
-- **想要动起来：** 拳无虚发、救援直升机、田径。
-- **想要解谜：** 麻将接龙、Klax、泡泡龙益智。
-- **想要 AI：** 拳无虚发、坦克。
-- **想要新界面：** 麻将接龙、间谍猎人。
+- **想要动起来：** 太空大战、间谍猎人、机器人 2084。
+- **想要解谜：** Klax、泡泡龙益智、Columns。
+- **想要 AI：** 机器人 2084、间谍猎人。
+- **想要新界面：** 间谍猎人、俄勒冈之旅。
 - **想要非动作：** 汉谟拉比、俄勒冈之旅。
-- **想今晚做完：** 坦克、田径、汉谟拉比。
+- **想今晚做完：** 汉谟拉比、打砖块进阶、Columns。
 
 ## 复用地图：已经有什么
 
 | 已有系统 | 做过的游戏 | 可以支撑 |
 | --- | --- | --- |
-| 固定步物理 | 乒乓、打砖块、太空侵略者、割绳子、小行星、青蛙过河、登月舱、疯狂弹珠、导弹指挥官、骑士对决、越野摩托、打鸭子 | 救援直升机、间谍猎人 |
-| 网格和瓦片地图 | 扫雷、推箱子、2048、俄罗斯方块、Q*bert、管道梦、淘金者、炸弹人、滚石、马里奥医生、芯片挑战、同色消除 | Klax、魔法气泡 |
-| 回合制 AI | 国际象棋、中国象棋、围棋、五子棋、四子棋、黑白棋、西洋跳棋、海战棋、尼姆游戏、井字棋 | 坦克、拳无虚发的读招 |
+| 固定步物理 | 乒乓、打砖块、太空侵略者、割绳子、小行星、青蛙过河、登月舱、疯狂弹珠、导弹指挥官、骑士对决、越野摩托、打鸭子、田径、救援直升机 | 太空大战、间谍猎人 |
+| 网格和瓦片地图 | 扫雷、推箱子、2048、俄罗斯方块、Q*bert、管道梦、淘金者、炸弹人、滚石、马里奥医生、芯片挑战、同色消除、麻将接龙 | Klax、魔法气泡 |
+| 回合制 AI | 国际象棋、中国象棋、围棋、五子棋、四子棋、黑白棋、西洋跳棋、海战棋、尼姆游戏、井字棋 | 间谍猎人追击、机器人 2084 人群 AI |
 | 下落和堆叠 | 俄罗斯方块、2048、马里奥医生 | Klax、魔法气泡、泡泡龙益智 |
-| 画布指针操作 | 台球、割绳子、黑白棋、点格棋、导弹指挥官、生命游戏、打鸭子 | 泡泡龙益智、麻将接龙 |
-| 数据型界面 | 数独、记忆翻牌、扫雷、珠玑妙算、柠檬水摊、寻找 Wumpus、十五数码、芯片挑战、纸牌接龙、海战棋、关灯游戏、同色消除 | 麻将接龙 |
-| 无尽生成 | 小恐龙、青蛙过河、导弹指挥官、蜈蚣 | 救援直升机波次、间谍猎人车流 |
+| 画布指针操作 | 台球、割绳子、黑白棋、点格棋、导弹指挥官、生命游戏、打鸭子、麻将接龙 | 泡泡龙益智、打砖块进阶 |
+| 数据型界面 | 数独、记忆翻牌、扫雷、珠玑妙算、柠檬水摊、寻找 Wumpus、十五数码、芯片挑战、纸牌接龙、海战棋、关灯游戏、同色消除、麻将接龙 | 俄勒冈之旅、汉谟拉比 |
+| 无尽生成 | 小恐龙、青蛙过河、导弹指挥官、蜈蚣 | 泡泡龙波次、机器人 2084 人群 |
 
 最快的做法通常是 **一个新系统 + 两个复用系统**。例如：海战棋是隐藏网格 + 搜索/锁定 AI + 舰队放置界面；蜈蚣是跟随路径的身体 + 蘑菇场 + 波次生成。
 
 ## 建议的五款顺序
 
-1. **坦克**——S。网格迷宫、反弹炮弹和两辆坦克。
-2. **田径**——S。连打、时机窗口和成绩表。
-3. **麻将接龙**——M。分层匹配和可解性。
-4. **拳无虚发**——M。读招和反击窗口。
-5. **救援直升机**——M。救援循环、着陆和敌人压力。
+1. **汉谟拉比**——S。资源分配和随机事件。
+2. **Klax**——M。接住、堆放、连线判定。
+3. **间谍猎人**——M。滚动道路、拾取物和武器状态。
+4. **太空大战**——M。惯性推进和双体引力。
+5. **泡泡龙**——M。投射物捕获和清房间循环。
 
-这个顺序从迷宫反弹和连打时机，走到分层匹配、读招和救援着陆。
+这个顺序从资源管理和方块堆放，走到滚动公路、惯性太空和清房间街机循环。
 
 ## 先别从这些开始
 
