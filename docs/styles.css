@@ -1304,6 +1304,7 @@ a:focus-visible {
 .game-card-mahjong { border-top-color: #e0b86a; }
 .game-card-punch-out { border-top-color: #e4572e; }
 .game-card-choplifter { border-top-color: #9ff0b1; }
+.game-card-hammurabi { border-top-color: #d9a066; }
 
 .games-grid > .game-card:last-child:nth-child(3n + 1) {
   grid-column: 2;
@@ -13238,6 +13239,292 @@ a:focus-visible {
   margin-bottom: clamp(24px, 3vw, 34px);
 }
 
+/* Hammurabi */
+
+.hammurabi-play {
+  padding-top: clamp(44px, 6vw, 64px);
+}
+
+.hammurabi-layout {
+  grid-template-columns: minmax(0, 780px) minmax(280px, 340px);
+  align-items: start;
+  justify-content: center;
+}
+
+.hammurabi-board-shell {
+  width: 100%;
+  max-width: 780px;
+  min-width: 0;
+}
+
+.hammurabi-board-wrap {
+  position: relative;
+  overflow: hidden;
+  border-radius: 22px;
+  background: #f4e6c8;
+  box-shadow: inset 0 0 0 1px rgba(111, 75, 47, 0.16), 0 18px 40px rgba(64, 44, 22, 0.18);
+}
+
+.hammurabi-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 45 / 13;
+  background: #f7e4b3;
+}
+
+.hammurabi-ledger {
+  padding: 18px 20px 20px;
+  border-top: 3px solid rgba(111, 75, 47, 0.35);
+  background: linear-gradient(180deg, rgba(255, 252, 240, 0.96), rgba(242, 228, 198, 0.96));
+}
+
+.hammurabi-year-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.hammurabi-year-row strong {
+  color: #4c3621;
+  font-size: 1.05rem;
+  font-weight: 900;
+  letter-spacing: 0.02em;
+}
+
+.hammurabi-year-row span {
+  color: #7c5c3a;
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+
+.hammurabi-fields {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.hammurabi-field {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+
+.hammurabi-field span {
+  color: #6d4d2c;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.hammurabi-field input {
+  width: 100%;
+  min-width: 0;
+  padding: 10px;
+  border: 1px solid rgba(111, 75, 47, 0.28);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.72);
+  color: #3f2c18;
+  font: inherit;
+  font-size: 1.05rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.hammurabi-field input:focus-visible {
+  border-color: var(--orange);
+  outline: 3px solid rgba(228, 87, 46, 0.45);
+  outline-offset: 1px;
+}
+
+.hammurabi-field input:disabled {
+  opacity: 0.55;
+}
+
+.hammurabi-budget {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px 14px;
+  margin-top: 12px;
+  color: #6d4d2c;
+  font-size: 0.82rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.hammurabi-error {
+  min-height: 1.2em;
+  margin: 6px 0 0;
+  color: #a83a1e;
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.hammurabi-next {
+  width: 100%;
+  margin-top: 10px;
+}
+
+.hammurabi-panel {
+  justify-content: center;
+}
+
+.hammurabi-status-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.hammurabi-status-dot {
+  width: 14px;
+  height: 14px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: var(--yellow);
+  box-shadow: 0 0 0 5px rgba(246, 211, 101, 0.16);
+}
+
+.hammurabi-status-dot.playing {
+  background: var(--lime);
+  box-shadow: 0 0 0 5px rgba(199, 243, 107, 0.14);
+}
+
+.hammurabi-status-dot.finished {
+  background: #65e5ef;
+  box-shadow: 0 0 0 5px rgba(101, 229, 239, 0.16);
+}
+
+.hammurabi-status-dot.impeached {
+  background: var(--orange);
+  box-shadow: 0 0 0 5px rgba(228, 87, 46, 0.18);
+}
+
+.hammurabi-status-card span:last-child {
+  color: var(--paper);
+  font-size: 1.03rem;
+  font-weight: 800;
+  line-height: 1.35;
+}
+
+.hammurabi-stats {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.hammurabi-stats .score-box {
+  padding: 12px 8px 10px;
+}
+
+.hammurabi-stats .score-box strong {
+  font-size: 1.12rem;
+  letter-spacing: -0.02em;
+}
+
+.hammurabi-chronicle {
+  padding: 14px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.055);
+}
+
+.hammurabi-chronicle-title {
+  margin: 0 0 8px;
+  color: rgba(247, 241, 227, 0.62);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.hammurabi-report {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hammurabi-report li {
+  position: relative;
+  padding-left: 14px;
+  color: var(--paper);
+  font-size: 0.84rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.hammurabi-report li::before {
+  content: "";
+  position: absolute;
+  top: 0.52em;
+  left: 0;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: rgba(246, 211, 101, 0.75);
+}
+
+.hammurabi-best {
+  margin: 0;
+  color: rgba(247, 241, 227, 0.72);
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+.hammurabi-overlay {
+  z-index: 10;
+  align-items: center;
+  justify-content: center;
+  background: rgba(44, 31, 18, 0.82);
+  transition: opacity 0.18s ease;
+}
+
+.hammurabi-overlay-card {
+  width: min(350px, 88%);
+  padding: 22px;
+  border: 1px solid rgba(31, 42, 36, 0.14);
+  border-radius: 22px;
+  background: rgba(247, 241, 227, 0.98);
+  box-shadow: var(--shadow);
+  text-align: center;
+}
+
+.hammurabi-overlay-card .overlay-title {
+  display: block;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  letter-spacing: 0.03em;
+}
+
+.hammurabi-overlay-card .overlay-text {
+  display: block;
+  max-width: none;
+  margin-top: 8px;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.hammurabi-overlay-actions {
+  margin-top: 16px;
+}
+
+.hammurabi-overlay-actions .button {
+  width: 100%;
+}
+
+.hammurabi-notes .section-head {
+  margin-bottom: clamp(24px, 3vw, 34px);
+}
+
 @media (max-width: 980px) {
   .site-nav {
     gap: 18px;
@@ -14028,6 +14315,20 @@ a:focus-visible {
   .maker-card {
     grid-template-columns: 1fr;
   }
+
+  .hammurabi-board-shell {
+    width: 100%;
+    max-width: 780px;
+    margin-inline: auto;
+  }
+
+  .hammurabi-panel {
+    display: flex;
+    align-items: stretch;
+    width: 100%;
+    max-width: 480px;
+    margin-inline: auto;
+  }
 }
 
 @media (max-width: 720px) {
@@ -14332,6 +14633,19 @@ a:focus-visible {
   }
 
   .choplifter-stats .score-box strong {
+    font-size: 1.05rem;
+  }
+
+  .hammurabi-fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .hammurabi-year-row {
+    flex-wrap: wrap;
+    gap: 4px 12px;
+  }
+
+  .hammurabi-stats .score-box strong {
     font-size: 1.05rem;
   }
 
@@ -16191,6 +16505,79 @@ a:focus-visible {
   }
 
   .choplifter-overlay-actions .button {
+    min-height: 34px;
+    padding: 7px 12px;
+    font-size: 0.75rem;
+  }
+
+  .hammurabi-ledger {
+    padding: 12px 12px 14px;
+  }
+
+  .hammurabi-year-row strong {
+    font-size: 0.95rem;
+  }
+
+  .hammurabi-fields {
+    gap: 8px;
+  }
+
+  .hammurabi-field span {
+    font-size: 0.64rem;
+  }
+
+  .hammurabi-field input {
+    padding: 8px;
+    font-size: 0.95rem;
+  }
+
+  .hammurabi-budget {
+    margin-top: 9px;
+    font-size: 0.75rem;
+  }
+
+  .hammurabi-stats .score-box {
+    padding: 8px 6px 6px;
+  }
+
+  .hammurabi-stats .score-box strong {
+    font-size: 0.98rem;
+  }
+
+  .hammurabi-status-card {
+    padding: 14px;
+  }
+
+  .hammurabi-chronicle {
+    padding: 12px 13px;
+  }
+
+  .hammurabi-overlay {
+    padding: 6px;
+  }
+
+  .hammurabi-overlay-card {
+    width: 96%;
+    padding: 8px 9px;
+    border-radius: 14px;
+  }
+
+  .hammurabi-overlay-card .overlay-title {
+    font-size: 1.12rem;
+    line-height: 1.1;
+  }
+
+  .hammurabi-overlay-card .overlay-text {
+    margin-top: 3px;
+    font-size: 0.7rem;
+    line-height: 1.35;
+  }
+
+  .hammurabi-overlay-actions {
+    margin-top: 7px;
+  }
+
+  .hammurabi-overlay-actions .button {
     min-height: 34px;
     padding: 7px 12px;
     font-size: 0.75rem;
