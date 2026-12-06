@@ -28,7 +28,7 @@ The workshop is deliberately engine-agnostic. The current Snake, Pong, Memory, B
 
 - **Current demos:** `docs/` — a bilingual page, a games index, and playable Snake, Pong, Memory, Breakout, Xiangqi, Chess, Minesweeper, 2048, Tetris, Connect Four, Pool, Go, Gomoku, Jump Jump, Dino Run, Pac-Man, Space Invaders, Sokoban, Sudoku, Cut the Rope, Mastermind, Asteroids, Q*bert, Pipe Dream, Lemonade Stand, Frogger, Lode Runner, Marble Madness, Bomberman, Lunar Lander, Hunt the Wumpus, 15-puzzle, Othello, Dr. Mario, Boulder Dash, Dots and Boxes, Missile Command, Checkers, Joust, Chip's Challenge, Nim, Battleship, Centipede, Klondike solitaire, Excitebike, Lights Out, Tic-tac-toe, Game of Life, SameGame, Duck Hunt, Tank, Track & Field, Mahjong solitaire, Punch-Out!!, Choplifter, Hammurabi, Klax, Spy Hunter, Spacewar!, and Bubble Bobble recreations.
 - **Future prototypes:** one folder per game under [`games/`](games/), with a README that explains the language, engine, run steps, controls, and credits.
-- **Classic shortlist:** [`CLASSIC-GAMES.md`](CLASSIC-GAMES.md) — 46 old, small games to mine for the next one-screen prototype, with the first five now marked built.
+- **Classic shortlist:** [`CLASSIC-GAMES.md`](CLASSIC-GAMES.md) — 46 old, small games to mine for the next one-screen prototype, with finished entries marked built and the quick picks refreshed for the remaining ideas.
 - **Shared resources:** [`assets/`](assets/) — images, audio, fonts, models, references, and license records.
 
 There is no required language, engine, or build system.
