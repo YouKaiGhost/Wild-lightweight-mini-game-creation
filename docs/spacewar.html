@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en" data-title-key="meta.spacewarTitle" data-description-key="meta.spacewarDescription">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#2f6b4f">
+  <meta name="description" content="A small Spacewar!: two ships, one gravity well, inertia, and torpedoes.">
+  <title>Spacewar!, but small — Wild Lightweight Mini-Game Creation</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
+
+  <header class="site-header">
+    <div class="header-inner wrap">
+      <a class="brand" href="index.html" aria-label="Wild Lightweight Mini-Game Creation">
+        <span class="brand-mark" aria-hidden="true">W</span>
+        <span class="brand-name">wild<br><span>mini</span></span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <a href="games.html" class="is-active" data-i18n="nav.games">Games</a>
+        <a href="index.html#log" data-i18n="nav.log">Recreation log</a>
+        <a href="index.html#notes" data-i18n="nav.notes">Design notes</a>
+        <a href="index.html#assets" data-i18n="nav.assets">Assets</a>
+        <a href="index.html#maker" data-i18n="nav.about">About</a>
+      </nav>
+
+      <button id="lang-toggle" class="lang-toggle" type="button" aria-label="Switch to Chinese">
+        <span aria-hidden="true">中文</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="section play-section spacewar-play" id="play">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker" data-i18n="spacewar.kicker">Recreation 59</p>
+          <h1 data-i18n="spacewar.title">Spacewar!, but small</h1>
+          <p class="section-lede" data-i18n="spacewar.lead">Two ships, one star, and a lot of inertia. Orbit, aim, and fire.</p>
+        </div>
+
+        <div class="game-layout spacewar-layout">
+          <div class="game-board spacewar-board-shell">
+            <div class="spacewar-board-wrap">
+              <canvas id="spacewar-canvas" class="spacewar-canvas" width="720" height="720" tabindex="0" role="img" aria-label="Spacewar arena. A gravity star in the centre and two duelling ships." data-i18n-aria-label="spacewar.boardLabel"></canvas>
+              <div id="spacewar-overlay" class="game-overlay spacewar-overlay is-hidden" role="dialog" aria-labelledby="spacewar-overlay-title" aria-hidden="true">
+                <div class="spacewar-overlay-card">
+                  <span class="overlay-title" id="spacewar-overlay-title"></span>
+                  <span class="overlay-text" id="spacewar-overlay-text"></span>
+                  <div class="spacewar-overlay-actions">
+                    <button id="spacewar-overlay-next" class="button button-primary" type="button" data-i18n="spacewar.startDuel">Start duel</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="spacewar-touch" aria-label="Spacewar controls" data-i18n-aria-label="spacewar.controlsLabel">
+              <button id="spacewar-left" class="spacewar-control" type="button" aria-label="Rotate left" data-i18n-aria-label="spacewar.left">◀</button>
+              <button id="spacewar-thrust" class="spacewar-control spacewar-thrust" type="button" aria-label="Thrust" data-i18n-aria-label="spacewar.thrust" data-i18n="spacewar.thrustButton">Thrust</button>
+              <button id="spacewar-fire" class="spacewar-control spacewar-fire" type="button" aria-label="Fire" data-i18n-aria-label="spacewar.fire" data-i18n="spacewar.fireButton">Fire</button>
+              <button id="spacewar-right" class="spacewar-control" type="button" aria-label="Rotate right" data-i18n-aria-label="spacewar.right">▶</button>
+            </div>
+
+            <p class="game-caption" data-i18n="spacewar.caption">Left/Right rotate · Up thrusts · Space fires · R new duel.</p>
+          </div>
+
+          <aside class="game-panel spacewar-panel">
+            <div class="spacewar-status-card">
+              <span class="spacewar-status-dot" id="spacewar-status-dot" aria-hidden="true"></span>
+              <span id="spacewar-status-text" aria-live="polite">Ready. Launch when you are.</span>
+            </div>
+
+            <div class="score-row spacewar-stats">
+              <div class="score-box">
+                <span data-i18n="spacewar.score">Score</span>
+                <strong id="spacewar-score">0</strong>
+              </div>
+              <div class="score-box">
+                <span data-i18n="spacewar.lives">Lives</span>
+                <strong id="spacewar-lives">3</strong>
+              </div>
+              <div class="score-box">
+                <span data-i18n="spacewar.level">Level</span>
+                <strong id="spacewar-level">1</strong>
+              </div>
+            </div>
+
+            <div class="spacewar-telemetry">
+              <div class="spacewar-telemetry-head">
+                <span data-i18n="spacewar.telemetry">Telemetry</span>
+                <strong id="spacewar-velocity">15 u/s</strong>
+              </div>
+              <div class="spacewar-telemetry-meta">
+                <span><span data-i18n="spacewar.torpedoes">Torpedoes</span> <strong id="spacewar-torpedoes">0</strong></span>
+                <span id="spacewar-ai">AI active</span>
+              </div>
+              <div class="spacewar-speed-track" aria-hidden="true">
+                <span id="spacewar-speed-fill" class="spacewar-speed-fill"></span>
+              </div>
+            </div>
+
+            <div class="spacewar-best">
+              <span data-i18n="spacewar.best">Best</span>
+              <strong id="spacewar-best">—</strong>
+            </div>
+
+            <div class="game-actions">
+              <button id="spacewar-new" class="button button-primary" type="button" data-i18n="spacewar.newDuel">New duel</button>
+            </div>
+
+            <p class="game-hint" data-i18n="spacewar.controls">Left/Right or A/D rotate. Up/W thrusts. Space or F fires. The star pulls both ships, so a burn changes your orbit. R new duel.</p>
+            <p class="game-hint" data-i18n="spacewar.touch">Touch: hold ◀ or ▶ to rotate, hold Thrust to burn, and hold Fire to shoot.</p>
+            <p class="game-note" data-i18n="spacewar.note">The best final score is stored only in your browser.</p>
+            <p class="game-next"><a class="text-link" href="bubble-bobble.html" data-i18n="spacewar.nextBubble">Also try Bubble Bobble →</a></p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap spacewar-notes" id="notes">
+      <div class="section-head">
+        <p class="kicker" data-i18n="spacewar.notesKicker">Prototype notes</p>
+        <h2 data-i18n="spacewar.notesTitle">What this one is teaching me</h2>
+        <p class="section-lede" data-i18n="spacewar.notesLead">Two lessons from a duel where the steering wheel is inertia.</p>
+      </div>
+
+      <div class="note-grid">
+        <article class="note-card">
+          <span class="note-index">01</span>
+          <h3 data-i18n="spacewar.note1Title">Inertia is the steering wheel</h3>
+          <p data-i18n="spacewar.note1Text">Thrust changes velocity, not heading. The ship keeps going, so the interesting decision is when not to burn, not only where to point.</p>
+        </article>
+        <article class="note-card">
+          <span class="note-index">02</span>
+          <h3 data-i18n="spacewar.note2Title">Gravity is the map</h3>
+          <p data-i18n="spacewar.note2Text">The star bends both ships and every torpedo is a straight line through that curve. A safe orbit can become a firing position, or a trap.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p data-i18n="footer.note">This site is built with plain HTML, CSS, and JavaScript. No trackers, no build step. The games can use anything.</p>
+      <p><a href="https://github.com/YouKaiGhost/Wild-lightweight-mini-game-creation" data-i18n="footer.repo">Source on GitHub</a> · <a href="games.html" data-i18n="footer.games">All games</a> · <a id="footer-assets-link" href="https://github.com/YouKaiGhost/Wild-lightweight-mini-game-creation/blob/main/assets/README.md" data-i18n="footer.assets">Assets guide</a> · <span data-i18n="footer.license">MIT licensed. Take what is useful.</span></p>
+    </div>
+  </footer>
+
+  <noscript>
+    <p class="noscript">This demo needs JavaScript for the game and the language toggle. / 本 demo 需要 JavaScript 才能运行游戏和切换语言。</p>
+  </noscript>
+
+  <script src="i18n.js"></script>
+  <script src="spacewar-core.js"></script>
+  <script src="spacewar.js"></script>
+</body>
+</html>
