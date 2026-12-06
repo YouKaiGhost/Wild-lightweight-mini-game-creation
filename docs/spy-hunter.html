@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en" data-title-key="meta.spyHunterTitle" data-description-key="meta.spyHunterDescription">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#2f6b4f">
+  <meta name="description" content="A small Spy Hunter: steer a highway, shoot traffic, drop oil, and chase the weapons van.">
+  <title>Spy Hunter, but small — Wild Lightweight Mini-Game Creation</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
+
+  <header class="site-header">
+    <div class="header-inner wrap">
+      <a class="brand" href="index.html" aria-label="Wild Lightweight Mini-Game Creation">
+        <span class="brand-mark" aria-hidden="true">W</span>
+        <span class="brand-name">wild<br><span>mini</span></span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <a href="games.html" class="is-active" data-i18n="nav.games">Games</a>
+        <a href="index.html#log" data-i18n="nav.log">Recreation log</a>
+        <a href="index.html#notes" data-i18n="nav.notes">Design notes</a>
+        <a href="index.html#assets" data-i18n="nav.assets">Assets</a>
+        <a href="index.html#maker" data-i18n="nav.about">About</a>
+      </nav>
+
+      <button id="lang-toggle" class="lang-toggle" type="button" aria-label="Switch to Chinese">
+        <span aria-hidden="true">中文</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="section play-section spy-hunter-play" id="play">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker" data-i18n="spy.kicker">Recreation 58</p>
+          <h1 data-i18n="spy.title">Spy Hunter, but small</h1>
+          <p class="section-lede" data-i18n="spy.lead">Steer a vertical highway, shoot the traffic, drop oil, and chase the weapons van.</p>
+        </div>
+
+        <div class="game-layout spy-hunter-layout">
+          <div class="game-board spy-hunter-board-shell">
+            <div class="spy-hunter-board-wrap">
+              <canvas id="spy-hunter-canvas" class="spy-hunter-canvas" width="720" height="640" tabindex="0" role="img" aria-label="Spy Hunter highway. A four-lane road, traffic ahead, and the player car at the bottom." data-i18n-aria-label="spy.boardLabel"></canvas>
+              <div id="spy-hunter-overlay" class="game-overlay spy-hunter-overlay is-hidden" role="dialog" aria-labelledby="spy-hunter-overlay-title" aria-hidden="true">
+                <div class="spy-hunter-overlay-card">
+                  <span class="overlay-title" id="spy-hunter-overlay-title"></span>
+                  <span class="overlay-text" id="spy-hunter-overlay-text"></span>
+                  <div class="spy-hunter-overlay-actions">
+                    <button id="spy-hunter-overlay-next" class="button button-primary" type="button" data-i18n="spy.startRun">Start run</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="spy-hunter-touch" aria-label="Spy Hunter controls" data-i18n-aria-label="spy.controlsLabel">
+              <button id="spy-hunter-left" class="spy-hunter-control" type="button" aria-label="Steer left" data-i18n-aria-label="spy.left">◀</button>
+              <button id="spy-hunter-fire" class="spy-hunter-control spy-hunter-fire" type="button" aria-label="Fire" data-i18n-aria-label="spy.fire" data-i18n="spy.fireButton">Fire</button>
+              <button id="spy-hunter-oil-button" class="spy-hunter-control spy-hunter-oil" type="button" aria-label="Drop oil" data-i18n-aria-label="spy.oilControl" data-i18n="spy.oilButton">Oil</button>
+              <button id="spy-hunter-right" class="spy-hunter-control" type="button" aria-label="Steer right" data-i18n-aria-label="spy.right">▶</button>
+            </div>
+
+            <p class="game-caption" data-i18n="spy.caption">Arrows steer and change speed · Space fires · O drops oil · R new run.</p>
+          </div>
+
+          <aside class="game-panel spy-hunter-panel">
+            <div class="spy-hunter-status-card">
+              <span class="spy-hunter-status-dot" id="spy-hunter-status-dot" aria-hidden="true"></span>
+              <span id="spy-hunter-status-text" aria-live="polite">Ready. Start the engine.</span>
+            </div>
+
+            <div class="score-row spy-hunter-stats">
+              <div class="score-box">
+                <span data-i18n="spy.score">Score</span>
+                <strong id="spy-hunter-score">0</strong>
+              </div>
+              <div class="score-box">
+                <span data-i18n="spy.lives">Lives</span>
+                <strong id="spy-hunter-lives">3</strong>
+              </div>
+              <div class="score-box">
+                <span data-i18n="spy.oil">Oil</span>
+                <strong id="spy-hunter-oil">2 / 5</strong>
+              </div>
+            </div>
+
+            <div class="spy-hunter-road-card">
+              <div class="spy-hunter-road-head">
+                <span data-i18n="spy.distance">Distance</span>
+                <strong id="spy-hunter-distance">0.0 km</strong>
+              </div>
+              <div class="spy-hunter-road-meta">
+                <span><span data-i18n="spy.level">Level</span> <strong id="spy-hunter-level">1</strong></span>
+                <span><span data-i18n="spy.speed">Speed</span> <strong id="spy-hunter-speed">70 mph</strong></span>
+              </div>
+              <div class="spy-hunter-speed-track" aria-hidden="true">
+                <span id="spy-hunter-speed-fill" class="spy-hunter-speed-fill"></span>
+              </div>
+              <div class="spy-hunter-weapon">
+                <span data-i18n="spy.weapon">Weapon</span>
+                <strong id="spy-hunter-weapon">Machine gun</strong>
+              </div>
+              <div class="spy-hunter-best">
+                <span data-i18n="spy.best">Best</span>
+                <strong id="spy-hunter-best">—</strong>
+              </div>
+            </div>
+
+            <div class="game-actions">
+              <button id="spy-hunter-new" class="button button-primary" type="button" data-i18n="spy.newRun">New run</button>
+            </div>
+
+            <p class="game-hint" data-i18n="spy.controls">Left/Right or A/D steer. Up/W speeds up; Down/S brakes. Space or F fires. O or Shift drops an oil slick ahead of the car. R new run.</p>
+            <p class="game-hint" data-i18n="spy.touch">Touch: hold ◀ or ▶ to steer, hold Fire to shoot, tap Oil to drop a slick. The car keeps its base speed.</p>
+            <p class="game-note" data-i18n="spy.note">The best final score is stored only in your browser.</p>
+            <p class="game-next"><a class="text-link" href="spacewar.html" data-i18n="spy.nextSpacewar">Also try Spacewar! →</a></p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap spy-hunter-notes" id="notes">
+      <div class="section-head">
+        <p class="kicker" data-i18n="spy.notesKicker">Prototype notes</p>
+        <h2 data-i18n="spy.notesTitle">What this one is teaching me</h2>
+        <p class="section-lede" data-i18n="spy.notesLead">Two lessons from a highway that is mostly a lane budget.</p>
+      </div>
+
+      <div class="note-grid">
+        <article class="note-card">
+          <span class="note-index">01</span>
+          <h3 data-i18n="spy.note1Title">Traffic is a lane budget</h3>
+          <p data-i18n="spy.note1Text">Every car owns a lane and a closing speed. Steering is choosing which gap to spend; the throttle changes how fast the gaps arrive.</p>
+        </article>
+        <article class="note-card">
+          <span class="note-index">02</span>
+          <h3 data-i18n="spy.note2Title">The van is the refill</h3>
+          <p data-i18n="spy.note2Text">Oil is limited on purpose. The weapons van is both a reward and a route decision: chase it for twin guns and more oil, or stay safe in the lane you already hold.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p data-i18n="footer.note">This site is built with plain HTML, CSS, and JavaScript. No trackers, no build step. The games can use anything.</p>
+      <p><a href="https://github.com/YouKaiGhost/Wild-lightweight-mini-game-creation" data-i18n="footer.repo">Source on GitHub</a> · <a href="games.html" data-i18n="footer.games">All games</a> · <a id="footer-assets-link" href="https://github.com/YouKaiGhost/Wild-lightweight-mini-game-creation/blob/main/assets/README.md" data-i18n="footer.assets">Assets guide</a> · <span data-i18n="footer.license">MIT licensed. Take what is useful.</span></p>
+    </div>
+  </footer>
+
+  <noscript>
+    <p class="noscript">This demo needs JavaScript for the game and the language toggle. / 本 demo 需要 JavaScript 才能运行游戏和切换语言。</p>
+  </noscript>
+
+  <script src="i18n.js"></script>
+  <script src="spy-hunter-core.js"></script>
+  <script src="spy-hunter.js"></script>
+</body>
+</html>
