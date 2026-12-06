@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en" data-title-key="meta.bubbleBobbleTitle" data-description-key="meta.bubbleBobbleDescription">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#2f6b4f">
+  <meta name="description" content="A small Bubble Bobble: blow bubbles, trap the room's monsters, and pop them for points.">
+  <title>Bubble Bobble, but small — Wild Lightweight Mini-Game Creation</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
+
+  <header class="site-header">
+    <div class="header-inner wrap">
+      <a class="brand" href="index.html" aria-label="Wild Lightweight Mini-Game Creation">
+        <span class="brand-mark" aria-hidden="true">W</span>
+        <span class="brand-name">wild<br><span>mini</span></span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <a href="games.html" class="is-active" data-i18n="nav.games">Games</a>
+        <a href="index.html#log" data-i18n="nav.log">Recreation log</a>
+        <a href="index.html#notes" data-i18n="nav.notes">Design notes</a>
+        <a href="index.html#assets" data-i18n="nav.assets">Assets</a>
+        <a href="index.html#maker" data-i18n="nav.about">About</a>
+      </nav>
+
+      <button id="lang-toggle" class="lang-toggle" type="button" aria-label="Switch to Chinese">
+        <span aria-hidden="true">中文</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="section play-section bubble-bobble-play" id="play">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker" data-i18n="bubble.kicker">Recreation 60</p>
+          <h1 data-i18n="bubble.title">Bubble Bobble, but small</h1>
+          <p class="section-lede" data-i18n="bubble.lead">Blow bubbles, trap the room's monsters, and pop them for points.</p>
+        </div>
+
+        <div class="game-layout bubble-bobble-layout">
+          <div class="game-board bubble-bobble-board-shell">
+            <div class="bubble-bobble-board-wrap">
+              <canvas id="bubble-bobble-canvas" class="bubble-bobble-canvas" width="720" height="640" tabindex="0" role="img" aria-label="Bubble Bobble room. Three shelves, a dragon, monsters, and floating bubbles." data-i18n-aria-label="bubble.boardLabel"></canvas>
+              <div id="bubble-bobble-overlay" class="game-overlay bubble-bobble-overlay is-hidden" role="dialog" aria-labelledby="bubble-bobble-overlay-title" aria-hidden="true">
+                <div class="bubble-bobble-overlay-card">
+                  <span class="overlay-title" id="bubble-bobble-overlay-title"></span>
+                  <span class="overlay-text" id="bubble-bobble-overlay-text"></span>
+                  <div class="bubble-bobble-overlay-actions">
+                    <button id="bubble-bobble-overlay-next" class="button button-primary" type="button" data-i18n="bubble.startGame">Start game</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="bubble-bobble-touch" aria-label="Bubble Bobble controls" data-i18n-aria-label="bubble.controlsLabel">
+              <button id="bubble-bobble-left" class="bubble-bobble-control" type="button" aria-label="Move left" data-i18n-aria-label="bubble.left">◀</button>
+              <button id="bubble-bobble-jump" class="bubble-bobble-control bubble-bobble-jump" type="button" aria-label="Jump" data-i18n-aria-label="bubble.jump" data-i18n="bubble.jumpButton">Jump</button>
+              <button id="bubble-bobble-fire" class="bubble-bobble-control bubble-bobble-fire" type="button" aria-label="Blow a bubble" data-i18n-aria-label="bubble.fire" data-i18n="bubble.fireButton">Bubble</button>
+              <button id="bubble-bobble-right" class="bubble-bobble-control" type="button" aria-label="Move right" data-i18n-aria-label="bubble.right">▶</button>
+            </div>
+
+            <p class="game-caption" data-i18n="bubble.caption">Arrows move · Space jumps · F blows a bubble · R new game.</p>
+          </div>
+
+          <aside class="game-panel bubble-bobble-panel">
+            <div class="bubble-bobble-status-card">
+              <span class="bubble-bobble-status-dot" id="bubble-bobble-status-dot" aria-hidden="true"></span>
+              <span id="bubble-bobble-status-text" aria-live="polite">Ready. Clear the room.</span>
+            </div>
+
+            <div class="score-row bubble-bobble-stats">
+              <div class="score-box">
+                <span data-i18n="bubble.score">Score</span>
+                <strong id="bubble-bobble-score">0</strong>
+              </div>
+              <div class="score-box">
+                <span data-i18n="bubble.lives">Lives</span>
+                <strong id="bubble-bobble-lives">3</strong>
+              </div>
+              <div class="score-box">
+                <span data-i18n="bubble.best">Best</span>
+                <strong id="bubble-bobble-best">—</strong>
+              </div>
+            </div>
+
+            <div class="bubble-bobble-room-card">
+              <div class="bubble-bobble-room-head">
+                <span data-i18n="bubble.roomLabel">Room</span>
+                <strong id="bubble-bobble-room">1</strong>
+              </div>
+              <div class="bubble-bobble-room-meta">
+                <span><span data-i18n="bubble.enemiesLabel">Enemies</span> <strong id="bubble-bobble-enemies">3</strong></span>
+                <span><span data-i18n="bubble.bubblesLabel">Bubbles</span> <strong id="bubble-bobble-bubbles">0</strong></span>
+              </div>
+              <div class="bubble-bobble-room-track" aria-hidden="true">
+                <span id="bubble-bobble-room-fill" class="bubble-bobble-room-fill"></span>
+              </div>
+            </div>
+
+            <div class="game-actions">
+              <button id="bubble-bobble-new" class="button button-primary" type="button" data-i18n="bubble.newGame">New game</button>
+            </div>
+
+            <p class="game-hint" data-i18n="bubble.controls">Left/Right or A/D move. Space or Up jumps. F or X blows a bubble. Bubbles trap monsters; touch a trapped bubble or let it reach the ceiling to pop it. R new game.</p>
+            <p class="game-hint" data-i18n="bubble.touch">Touch: hold ◀ or ▶ to move, hold Jump to leap, and hold Bubble to blow.</p>
+            <p class="game-note" data-i18n="bubble.note">The best final score is stored only in your browser.</p>
+            <p class="game-next"><a class="text-link" href="games.html" data-i18n="bubble.nextGames">More small games →</a></p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap bubble-bobble-notes" id="notes">
+      <div class="section-head">
+        <p class="kicker" data-i18n="bubble.notesKicker">Prototype notes</p>
+        <h2 data-i18n="bubble.notesTitle">What this one is teaching me</h2>
+        <p class="section-lede" data-i18n="bubble.notesLead">Two lessons from a room that is really a bubble state machine.</p>
+      </div>
+
+      <div class="note-grid">
+        <article class="note-card">
+          <span class="note-index">01</span>
+          <h3 data-i18n="bubble.note1Title">A bubble is a state</h3>
+          <p data-i18n="bubble.note1Text">The same circle travels, floats, traps a monster, and then becomes a score token. Each state has one simple rule, which keeps the room readable.</p>
+        </article>
+        <article class="note-card">
+          <span class="note-index">02</span>
+          <h3 data-i18n="bubble.note2Title">A room is a reset button</h3>
+          <p data-i18n="bubble.note2Text">Death resets the room instead of the whole run. That gives the player a clean puzzle to retry while the score and lives carry the history forward.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p data-i18n="footer.note">This site is built with plain HTML, CSS, and JavaScript. No trackers, no build step. The games can use anything.</p>
+      <p><a href="https://github.com/YouKaiGhost/Wild-lightweight-mini-game-creation" data-i18n="footer.repo">Source on GitHub</a> · <a href="games.html" data-i18n="footer.games">All games</a> · <a id="footer-assets-link" href="https://github.com/YouKaiGhost/Wild-lightweight-mini-game-creation/blob/main/assets/README.md" data-i18n="footer.assets">Assets guide</a> · <span data-i18n="footer.license">MIT licensed. Take what is useful.</span></p>
+    </div>
+  </footer>
+
+  <noscript>
+    <p class="noscript">This demo needs JavaScript for the game and the language toggle. / 本 demo 需要 JavaScript 才能运行游戏和切换语言。</p>
+  </noscript>
+
+  <script src="i18n.js"></script>
+  <script src="bubble-bobble-core.js"></script>
+  <script src="bubble-bobble.js"></script>
+</body>
+</html>
