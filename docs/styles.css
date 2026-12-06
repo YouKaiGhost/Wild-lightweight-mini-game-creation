@@ -1308,6 +1308,7 @@ a:focus-visible {
 .game-card-klax { border-top-color: #4cc9f0; }
 .game-card-spy-hunter { border-top-color: #f4a261; }
 .game-card-spacewar { border-top-color: #b197fc; }
+.game-card-bubble-bobble { border-top-color: #8ce99a; }
 
 .games-grid > .game-card:last-child:nth-child(3n + 1) {
   grid-column: 2;
@@ -14479,6 +14480,275 @@ a:focus-visible {
   margin-bottom: clamp(24px, 3vw, 34px);
 }
 
+/* Bubble Bobble */
+
+.bubble-bobble-play {
+  padding-top: clamp(44px, 6vw, 64px);
+}
+
+.bubble-bobble-layout {
+  grid-template-columns: minmax(0, 720px) minmax(280px, 340px);
+  align-items: start;
+  justify-content: center;
+}
+
+.bubble-bobble-board-shell {
+  width: 100%;
+  max-width: 720px;
+  min-width: 0;
+}
+
+.bubble-bobble-board-wrap {
+  position: relative;
+  overflow: hidden;
+  border-radius: 22px;
+  background: #0d1426;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08), 0 18px 44px rgba(2, 4, 14, 0.42);
+}
+
+.bubble-bobble-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 9 / 8;
+  background: #0d1426;
+  outline: none;
+  touch-action: manipulation;
+}
+
+.bubble-bobble-canvas:focus-visible {
+  outline: 2px solid rgba(101, 229, 239, 0.72);
+  outline-offset: -2px;
+}
+
+.bubble-bobble-touch {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr 1.2fr 1fr;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.bubble-bobble-control {
+  min-height: 46px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--paper);
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 800;
+  cursor: pointer;
+  touch-action: none;
+  user-select: none;
+  transition: background 0.1s ease, transform 0.1s ease;
+}
+
+.bubble-bobble-control:hover {
+  background: rgba(140, 233, 154, 0.18);
+}
+
+.bubble-bobble-control:active {
+  transform: translateY(1px);
+  background: rgba(140, 233, 154, 0.26);
+}
+
+.bubble-bobble-control:focus-visible {
+  outline: 3px solid var(--orange);
+  outline-offset: 2px;
+}
+
+.bubble-bobble-control:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.bubble-bobble-jump {
+  border-color: transparent;
+  background: var(--lime);
+  color: var(--green-dark);
+}
+
+.bubble-bobble-jump:hover {
+  background: #d9ff8a;
+}
+
+.bubble-bobble-jump:active {
+  background: #c7f36b;
+}
+
+.bubble-bobble-fire {
+  border-color: transparent;
+  background: #65e5ef;
+  color: #10262b;
+}
+
+.bubble-bobble-fire:hover {
+  background: #a1f2f8;
+}
+
+.bubble-bobble-fire:active {
+  background: #4cc9d3;
+}
+
+.bubble-bobble-panel {
+  justify-content: center;
+}
+
+.bubble-bobble-status-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.bubble-bobble-status-dot {
+  width: 14px;
+  height: 14px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: var(--yellow);
+  box-shadow: 0 0 0 5px rgba(246, 211, 101, 0.16);
+}
+
+.bubble-bobble-status-dot.playing {
+  background: var(--lime);
+  box-shadow: 0 0 0 5px rgba(199, 243, 107, 0.14);
+}
+
+.bubble-bobble-status-dot.lost {
+  background: var(--orange);
+  box-shadow: 0 0 0 5px rgba(228, 87, 46, 0.18);
+}
+
+.bubble-bobble-status-card span:last-child {
+  color: var(--paper);
+  font-size: 1.03rem;
+  font-weight: 800;
+  line-height: 1.35;
+}
+
+.bubble-bobble-stats {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.bubble-bobble-stats .score-box {
+  padding: 12px 8px 10px;
+}
+
+.bubble-bobble-stats .score-box strong {
+  font-size: 1.12rem;
+  letter-spacing: -0.02em;
+}
+
+.bubble-bobble-room-card {
+  padding: 14px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.055);
+}
+
+.bubble-bobble-room-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.bubble-bobble-room-head span {
+  color: rgba(247, 241, 227, 0.62);
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.bubble-bobble-room-head strong {
+  color: var(--paper);
+  font-size: 1.12rem;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+
+.bubble-bobble-room-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 8px 0 7px;
+  color: rgba(247, 241, 227, 0.55);
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+
+.bubble-bobble-room-meta strong {
+  color: rgba(247, 241, 227, 0.86);
+  font-variant-numeric: tabular-nums;
+}
+
+.bubble-bobble-room-track {
+  height: 8px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.32);
+}
+
+.bubble-bobble-room-fill {
+  display: block;
+  width: 0;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #8ce99a, #65e5ef);
+  transition: width 0.18s ease;
+}
+
+.bubble-bobble-overlay {
+  z-index: 10;
+  align-items: center;
+  justify-content: center;
+  background: rgba(4, 8, 20, 0.86);
+  transition: opacity 0.18s ease;
+}
+
+.bubble-bobble-overlay-card {
+  width: min(360px, 88%);
+  padding: 22px;
+  border: 1px solid rgba(31, 42, 36, 0.14);
+  border-radius: 22px;
+  background: rgba(247, 241, 227, 0.98);
+  box-shadow: var(--shadow);
+  text-align: center;
+}
+
+.bubble-bobble-overlay-card .overlay-title {
+  display: block;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  letter-spacing: 0.03em;
+}
+
+.bubble-bobble-overlay-card .overlay-text {
+  display: block;
+  max-width: none;
+  margin-top: 8px;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.bubble-bobble-overlay-actions {
+  margin-top: 16px;
+}
+
+.bubble-bobble-overlay-actions .button {
+  width: 100%;
+}
+
+.bubble-bobble-notes .section-head {
+  margin-bottom: clamp(24px, 3vw, 34px);
+}
+
 @media (max-width: 980px) {
   .site-nav {
     gap: 18px;
@@ -15325,6 +15595,20 @@ a:focus-visible {
     max-width: 480px;
     margin-inline: auto;
   }
+
+  .bubble-bobble-board-shell {
+    width: 100%;
+    max-width: 720px;
+    margin-inline: auto;
+  }
+
+  .bubble-bobble-panel {
+    display: flex;
+    align-items: stretch;
+    width: 100%;
+    max-width: 480px;
+    margin-inline: auto;
+  }
 }
 
 @media (max-width: 720px) {
@@ -15679,6 +15963,18 @@ a:focus-visible {
   }
 
   .spacewar-control {
+    min-height: 44px;
+  }
+
+  .bubble-bobble-stats .score-box strong {
+    font-size: 1.05rem;
+  }
+
+  .bubble-bobble-touch {
+    gap: 7px;
+  }
+
+  .bubble-bobble-control {
     min-height: 44px;
   }
 
@@ -17809,6 +18105,64 @@ a:focus-visible {
   }
 
   .spacewar-overlay-actions .button {
+    min-height: 34px;
+    padding: 7px 12px;
+    font-size: 0.75rem;
+  }
+
+  .bubble-bobble-touch {
+    gap: 5px;
+    margin-top: 8px;
+  }
+
+  .bubble-bobble-control {
+    min-height: 42px;
+    padding-inline: 4px;
+    font-size: 0.82rem;
+  }
+
+  .bubble-bobble-stats .score-box {
+    padding: 8px 6px 6px;
+  }
+
+  .bubble-bobble-stats .score-box strong {
+    font-size: 0.98rem;
+  }
+
+  .bubble-bobble-status-card {
+    padding: 14px;
+  }
+
+  .bubble-bobble-room-card {
+    padding: 12px 13px;
+  }
+
+  .bubble-bobble-overlay {
+    padding: 6px;
+  }
+
+  .bubble-bobble-overlay-card {
+    width: 96%;
+    padding: 8px 9px;
+    border-radius: 14px;
+  }
+
+  .bubble-bobble-overlay-card .overlay-title {
+    font-size: 1.12rem;
+    line-height: 1.1;
+  }
+
+  .bubble-bobble-overlay-card .overlay-text {
+    margin-top: 3px;
+    font-size: 0.7rem;
+    line-height: 1.35;
+  }
+
+  .bubble-bobble-overlay-actions {
+    margin-top: 7px;
+  }
+
+  .bubble-bobble-overlay-actions .button {
     min-height: 34px;
     padding: 7px 12px;
     font-size: 0.75rem;
