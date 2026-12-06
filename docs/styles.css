@@ -1305,6 +1305,7 @@ a:focus-visible {
 .game-card-punch-out { border-top-color: #e4572e; }
 .game-card-choplifter { border-top-color: #9ff0b1; }
 .game-card-hammurabi { border-top-color: #d9a066; }
+.game-card-klax { border-top-color: #4cc9f0; }
 
 .games-grid > .game-card:last-child:nth-child(3n + 1) {
   grid-column: 2;
@@ -13525,6 +13526,368 @@ a:focus-visible {
   margin-bottom: clamp(24px, 3vw, 34px);
 }
 
+/* Klax */
+
+.klax-play {
+  padding-top: clamp(44px, 6vw, 64px);
+}
+
+.klax-layout {
+  grid-template-columns: minmax(0, 720px) minmax(280px, 340px);
+  align-items: start;
+  justify-content: center;
+}
+
+.klax-board-shell {
+  width: 100%;
+  max-width: 720px;
+  min-width: 0;
+}
+
+.klax-board-wrap {
+  position: relative;
+  overflow: hidden;
+  border-radius: 22px;
+  background: #0b1020;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08), 0 18px 44px rgba(4, 8, 18, 0.36);
+}
+
+.klax-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 6 / 5;
+  background: #0b1020;
+  outline: none;
+  touch-action: manipulation;
+}
+
+.klax-canvas:focus-visible {
+  outline: 2px solid rgba(76, 201, 240, 0.72);
+  outline-offset: -2px;
+}
+
+.klax-tray {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 10px;
+  padding: 10px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.055);
+}
+
+.klax-tray-label {
+  flex: 0 0 auto;
+  color: rgba(247, 241, 227, 0.6);
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.klax-tray-note {
+  flex: 0 0 auto;
+  margin-left: auto;
+  color: rgba(247, 241, 227, 0.4);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+.klax-queue {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  flex: 1;
+  gap: 6px;
+  min-width: 0;
+}
+
+.klax-slot {
+  display: grid;
+  place-items: center;
+  height: 36px;
+  border: 1px dashed rgba(255, 255, 255, 0.16);
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.03);
+  color: rgba(15, 22, 36, 0.7);
+  font-size: 1rem;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.klax-slot.color-0 { border-color: #ff6b6b; border-style: solid; background: #ff6b6b; }
+.klax-slot.color-1 { border-color: #ffd166; border-style: solid; background: #ffd166; }
+.klax-slot.color-2 { border-color: #8ce99a; border-style: solid; background: #8ce99a; }
+.klax-slot.color-3 { border-color: #4cc9f0; border-style: solid; background: #4cc9f0; }
+.klax-slot.color-4 { border-color: #b197fc; border-style: solid; background: #b197fc; }
+
+.klax-slot.is-next {
+  box-shadow: 0 0 0 2px var(--lime);
+}
+
+.klax-touch {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr 1fr;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.klax-control {
+  min-height: 46px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--paper);
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 800;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background 0.1s ease, transform 0.1s ease;
+}
+
+.klax-control:hover {
+  background: rgba(76, 201, 240, 0.18);
+}
+
+.klax-control:active {
+  transform: translateY(1px);
+  background: rgba(76, 201, 240, 0.26);
+}
+
+.klax-control:focus-visible {
+  outline: 3px solid var(--orange);
+  outline-offset: 2px;
+}
+
+.klax-control:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.klax-throw {
+  border-color: transparent;
+  background: var(--lime);
+  color: var(--green-dark);
+}
+
+.klax-throw:hover {
+  background: #d9ff8a;
+}
+
+.klax-throw:active {
+  background: #c7f36b;
+}
+
+.klax-panel {
+  justify-content: center;
+}
+
+.klax-status-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.klax-status-dot {
+  width: 14px;
+  height: 14px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: var(--yellow);
+  box-shadow: 0 0 0 5px rgba(246, 211, 101, 0.16);
+}
+
+.klax-status-dot.playing {
+  background: var(--lime);
+  box-shadow: 0 0 0 5px rgba(199, 243, 107, 0.14);
+}
+
+.klax-status-dot.lost {
+  background: var(--orange);
+  box-shadow: 0 0 0 5px rgba(228, 87, 46, 0.18);
+}
+
+.klax-status-card span:last-child {
+  color: var(--paper);
+  font-size: 1.03rem;
+  font-weight: 800;
+  line-height: 1.35;
+}
+
+.klax-stats {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.klax-stats .score-box {
+  padding: 12px 8px 10px;
+}
+
+.klax-stats .score-box strong {
+  font-size: 1.12rem;
+  letter-spacing: -0.02em;
+}
+
+.klax-goal-card {
+  padding: 14px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-left: 4px solid var(--lime);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.055);
+}
+
+.klax-goal-card.is-any { border-left-color: var(--lime); }
+.klax-goal-card.is-horizontal { border-left-color: #ff6b6b; }
+.klax-goal-card.is-vertical { border-left-color: #4cc9f0; }
+.klax-goal-card.is-diagonal { border-left-color: #b197fc; }
+
+.klax-goal-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.klax-goal-head span {
+  color: rgba(247, 241, 227, 0.62);
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.klax-goal-head strong {
+  color: var(--paper);
+  font-size: 1rem;
+  line-height: 1.2;
+  text-align: right;
+}
+
+.klax-goal-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 8px 0 7px;
+  color: rgba(247, 241, 227, 0.55);
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+
+.klax-goal-count {
+  color: rgba(247, 241, 227, 0.8);
+  font-variant-numeric: tabular-nums;
+}
+
+.klax-goal-track {
+  height: 8px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.32);
+}
+
+.klax-goal-fill {
+  display: block;
+  width: 0;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--lime);
+  transition: width 0.18s ease;
+}
+
+.klax-goal-card.is-horizontal .klax-goal-fill { background: #ff6b6b; }
+.klax-goal-card.is-vertical .klax-goal-fill { background: #4cc9f0; }
+.klax-goal-card.is-diagonal .klax-goal-fill { background: #b197fc; }
+
+.klax-misses-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: rgba(247, 241, 227, 0.6);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.klax-miss-pips {
+  display: flex;
+  gap: 5px;
+  margin-left: auto;
+}
+
+.klax-pip {
+  width: 11px;
+  height: 11px;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 50%;
+  background: transparent;
+}
+
+.klax-pip.is-used {
+  border-color: var(--orange);
+  background: var(--orange);
+  box-shadow: 0 0 0 3px rgba(228, 87, 46, 0.16);
+}
+
+.klax-misses-row strong {
+  color: var(--paper);
+  font-size: 0.82rem;
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.klax-overlay {
+  z-index: 10;
+  align-items: center;
+  justify-content: center;
+  background: rgba(8, 13, 26, 0.84);
+  transition: opacity 0.18s ease;
+}
+
+.klax-overlay-card {
+  width: min(360px, 88%);
+  padding: 22px;
+  border: 1px solid rgba(31, 42, 36, 0.14);
+  border-radius: 22px;
+  background: rgba(247, 241, 227, 0.98);
+  box-shadow: var(--shadow);
+  text-align: center;
+}
+
+.klax-overlay-card .overlay-title {
+  display: block;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  letter-spacing: 0.03em;
+}
+
+.klax-overlay-card .overlay-text {
+  display: block;
+  max-width: none;
+  margin-top: 8px;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.klax-overlay-actions {
+  margin-top: 16px;
+}
+
+.klax-overlay-actions .button {
+  width: 100%;
+}
+
+.klax-notes .section-head {
+  margin-bottom: clamp(24px, 3vw, 34px);
+}
+
 @media (max-width: 980px) {
   .site-nav {
     gap: 18px;
@@ -14329,6 +14692,20 @@ a:focus-visible {
     max-width: 480px;
     margin-inline: auto;
   }
+
+  .klax-board-shell {
+    width: 100%;
+    max-width: 720px;
+    margin-inline: auto;
+  }
+
+  .klax-panel {
+    display: flex;
+    align-items: stretch;
+    width: 100%;
+    max-width: 480px;
+    margin-inline: auto;
+  }
 }
 
 @media (max-width: 720px) {
@@ -14647,6 +15024,19 @@ a:focus-visible {
 
   .hammurabi-stats .score-box strong {
     font-size: 1.05rem;
+  }
+
+  .klax-stats .score-box strong {
+    font-size: 1.05rem;
+  }
+
+  .klax-tray {
+    gap: 8px;
+    padding: 9px 12px;
+  }
+
+  .klax-slot {
+    height: 32px;
   }
 
   .game-actions {
@@ -16578,6 +16968,88 @@ a:focus-visible {
   }
 
   .hammurabi-overlay-actions .button {
+    min-height: 34px;
+    padding: 7px 12px;
+    font-size: 0.75rem;
+  }
+
+  .klax-tray {
+    flex-wrap: wrap;
+    gap: 6px 8px;
+    padding: 8px 10px;
+  }
+
+  .klax-tray-label {
+    font-size: 0.62rem;
+  }
+
+  .klax-tray-note {
+    display: none;
+  }
+
+  .klax-queue {
+    flex: 1 1 100%;
+    gap: 4px;
+  }
+
+  .klax-slot {
+    height: 28px;
+    border-radius: 7px;
+    font-size: 0.9rem;
+  }
+
+  .klax-touch {
+    gap: 6px;
+    margin-top: 8px;
+  }
+
+  .klax-control {
+    min-height: 42px;
+    font-size: 0.9rem;
+  }
+
+  .klax-stats .score-box {
+    padding: 8px 6px 6px;
+  }
+
+  .klax-stats .score-box strong {
+    font-size: 0.98rem;
+  }
+
+  .klax-status-card {
+    padding: 14px;
+  }
+
+  .klax-goal-card {
+    padding: 12px 13px;
+  }
+
+  .klax-overlay {
+    padding: 6px;
+  }
+
+  .klax-overlay-card {
+    width: 96%;
+    padding: 8px 9px;
+    border-radius: 14px;
+  }
+
+  .klax-overlay-card .overlay-title {
+    font-size: 1.12rem;
+    line-height: 1.1;
+  }
+
+  .klax-overlay-card .overlay-text {
+    margin-top: 3px;
+    font-size: 0.7rem;
+    line-height: 1.35;
+  }
+
+  .klax-overlay-actions {
+    margin-top: 7px;
+  }
+
+  .klax-overlay-actions .button {
     min-height: 34px;
     padding: 7px 12px;
     font-size: 0.75rem;
