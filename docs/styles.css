@@ -21791,6 +21791,473 @@ a:focus-visible {
   }
 }
 
+/* Dig Dug */
+
+.game-card-dig-dug { border-top-color: #d9a066; }
+
+.dig-dug-play {
+  padding-top: clamp(44px, 6vw, 64px);
+}
+
+.dig-dug-layout {
+  grid-template-columns: minmax(0, 720px) minmax(290px, 340px);
+  align-items: start;
+  justify-content: center;
+}
+
+.dig-dug-board-shell {
+  width: 100%;
+  max-width: 720px;
+  min-width: 0;
+}
+
+.dig-dug-board-wrap {
+  position: relative;
+  overflow: hidden;
+  border-radius: 22px;
+  background: #08060f;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08), 0 18px 44px rgba(2, 4, 14, 0.42);
+}
+
+.dig-dug-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 9 / 8;
+  background: #08060f;
+  outline: none;
+  touch-action: none;
+}
+
+.dig-dug-canvas:focus-visible {
+  outline: 2px solid rgba(255, 209, 102, 0.7);
+  outline-offset: -2px;
+}
+
+.dig-dug-journey {
+  margin-top: 12px;
+  padding: 18px;
+  border: 1px solid rgba(255, 209, 102, 0.3);
+  border-radius: 18px;
+  background: rgba(247, 241, 227, 0.98);
+  color: var(--ink);
+  box-shadow: 0 14px 30px rgba(2, 4, 12, 0.25);
+  text-align: center;
+}
+
+.dig-dug-journey.is-hidden {
+  display: none;
+}
+
+.dig-dug-journey-kicker {
+  display: block;
+  color: var(--green);
+  font-size: 0.68rem;
+  font-weight: 900;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.dig-dug-journey h2 {
+  margin: 2px 0 6px;
+  color: var(--green-dark);
+  font-size: clamp(1.2rem, 2.4vw, 1.6rem);
+  line-height: 1.15;
+}
+
+.dig-dug-journey p {
+  max-width: 36rem;
+  margin: 0 auto 12px;
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.dig-dug-journey-actions .button {
+  background: var(--lime);
+  color: var(--green-dark);
+  box-shadow: 0 5px 0 #94c83c;
+}
+
+.dig-dug-journey-actions .button:hover,
+.dig-dug-journey-actions .button:focus-visible {
+  box-shadow: 0 7px 0 #94c83c;
+}
+
+.dig-dug-terminal {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 18px;
+  background: rgba(6, 4, 11, 0.74);
+}
+
+.dig-dug-log {
+  display: grid;
+  gap: 5px;
+  max-height: 128px;
+  padding: 2px 4px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+.dig-dug-line {
+  margin: 0;
+  color: rgba(247, 241, 227, 0.78);
+  font-family: "Courier New", "Cascadia Mono", "Segoe UI Mono", monospace;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.dig-dug-line.is-system {
+  color: rgba(247, 241, 227, 0.55);
+  font-style: italic;
+}
+
+.dig-dug-line.is-good {
+  color: #c7f36b;
+}
+
+.dig-dug-line.is-error {
+  color: #ff9d8a;
+}
+
+.dig-dug-line.is-bad {
+  color: #ffb38a;
+  font-weight: 700;
+}
+
+.dig-dug-panel {
+  gap: 12px;
+  justify-content: flex-start;
+}
+
+.dig-dug-status-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.dig-dug-status-dot {
+  width: 14px;
+  height: 14px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: var(--yellow);
+  box-shadow: 0 0 0 5px rgba(246, 211, 101, 0.16);
+}
+
+.dig-dug-status-dot.playing {
+  background: var(--lime);
+  box-shadow: 0 0 0 5px rgba(199, 243, 107, 0.14);
+}
+
+.dig-dug-status-dot.danger {
+  background: var(--orange);
+  box-shadow: 0 0 0 5px rgba(228, 87, 46, 0.18);
+}
+
+.dig-dug-status-dot.won {
+  background: #8ce99a;
+  box-shadow: 0 0 0 5px rgba(140, 233, 154, 0.16);
+}
+
+.dig-dug-status-dot.lost {
+  background: var(--orange);
+  box-shadow: 0 0 0 5px rgba(228, 87, 46, 0.18);
+}
+
+.dig-dug-status-card span:last-child {
+  color: var(--paper);
+  font-size: 0.98rem;
+  font-weight: 800;
+  line-height: 1.35;
+}
+
+.dig-dug-stats {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.dig-dug-stats .score-box {
+  padding: 10px 12px 8px;
+}
+
+.dig-dug-stats .score-box strong {
+  font-size: 1.08rem;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+.dig-dug-controls-card {
+  padding: 12px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.055);
+}
+
+.dig-dug-pad {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+  max-width: 190px;
+  margin-inline: auto;
+}
+
+.dig-dug-pad-btn {
+  min-height: 42px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.07);
+  color: var(--paper);
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 800;
+  cursor: pointer;
+  touch-action: none;
+  user-select: none;
+}
+
+.dig-dug-pad-btn:hover {
+  background: rgba(255, 209, 102, 0.16);
+}
+
+.dig-dug-pad-btn:focus-visible {
+  outline: 3px solid var(--orange);
+  outline-offset: 2px;
+}
+
+.dig-dug-pad-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.dig-dug-pad-center {
+  display: grid;
+  place-items: center;
+  color: rgba(255, 209, 102, 0.55);
+  font-size: 0.8rem;
+}
+
+.dig-dug-pump {
+  width: 100%;
+  min-height: 44px;
+  margin-top: 8px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--lime);
+  color: var(--green-dark);
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 0 4px 0 #94c83c;
+}
+
+.dig-dug-pump:hover {
+  background: #d9ff8a;
+}
+
+.dig-dug-pump:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 #94c83c;
+}
+
+.dig-dug-pump:focus-visible {
+  outline: 3px solid var(--orange);
+  outline-offset: 2px;
+}
+
+.dig-dug-pump:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.dig-dug-legend-card {
+  padding: 12px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.055);
+}
+
+.dig-dug-legend-title {
+  margin: 0 0 7px;
+  color: rgba(247, 241, 227, 0.62);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.dig-dug-legend {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px 8px;
+}
+
+.dig-dug-legend span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+  color: rgba(247, 241, 227, 0.65);
+  font-size: 0.68rem;
+  font-weight: 700;
+}
+
+.dig-dug-glyph {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  font-size: 0.68rem;
+  font-weight: 900;
+}
+
+.dig-dug-glyph.player { background: #65e5ef; color: #10262b; }
+.dig-dug-glyph.pooka { background: #ff6b6b; color: #2b0c0c; }
+.dig-dug-glyph.fygar { background: #8ce99a; color: #102414; }
+.dig-dug-glyph.rock { background: #7b6650; color: #f7f1e3; }
+.dig-dug-glyph.dirt { background: #8b5a36; color: #f7f1e3; }
+.dig-dug-glyph.tunnel { background: #17101f; color: #c7f36b; }
+
+.dig-dug-best {
+  margin: 0;
+  color: rgba(247, 241, 227, 0.65);
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+
+.dig-dug-notes .section-head {
+  margin-bottom: clamp(24px, 3vw, 34px);
+}
+
+@media (max-width: 980px) {
+  .dig-dug-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .dig-dug-board-shell {
+    width: 100%;
+    max-width: 720px;
+    margin-inline: auto;
+  }
+
+  .dig-dug-panel {
+    display: flex;
+    align-items: stretch;
+    width: 100%;
+    max-width: 480px;
+    margin-inline: auto;
+  }
+}
+
+@media (max-width: 720px) {
+  .dig-dug-journey {
+    padding: 14px;
+  }
+
+  .dig-dug-log {
+    max-height: 116px;
+  }
+
+  .dig-dug-stats .score-box strong {
+    font-size: 1rem;
+  }
+
+  .dig-dug-pad-btn {
+    min-height: 40px;
+  }
+}
+
+@media (max-width: 430px) {
+  .dig-dug-journey {
+    padding: 12px;
+  }
+
+  .dig-dug-journey h2 {
+    font-size: 1.1rem;
+  }
+
+  .dig-dug-journey p {
+    margin-bottom: 9px;
+    font-size: 0.8rem;
+  }
+
+  .dig-dug-terminal {
+    padding: 10px 11px;
+  }
+
+  .dig-dug-log {
+    max-height: 104px;
+  }
+
+  .dig-dug-line {
+    font-size: 0.76rem;
+  }
+
+  .dig-dug-status-card {
+    padding: 13px;
+  }
+
+  .dig-dug-status-card span:last-child {
+    font-size: 0.9rem;
+  }
+
+  .dig-dug-stats .score-box {
+    padding: 8px 8px 6px;
+  }
+
+  .dig-dug-stats .score-box strong {
+    font-size: 0.94rem;
+  }
+
+  .dig-dug-controls-card,
+  .dig-dug-legend-card {
+    padding: 10px 11px;
+  }
+
+  .dig-dug-pad {
+    max-width: 176px;
+    gap: 3px;
+  }
+
+  .dig-dug-pad-btn {
+    min-height: 38px;
+  }
+
+  .dig-dug-pump {
+    min-height: 40px;
+    font-size: 0.8rem;
+  }
+
+  .dig-dug-legend {
+    gap: 4px 5px;
+  }
+
+  .dig-dug-legend span {
+    font-size: 0.62rem;
+  }
+
+  .dig-dug-glyph {
+    width: 18px;
+    height: 18px;
+    font-size: 0.62rem;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
