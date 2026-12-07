@@ -1312,6 +1312,7 @@ a:focus-visible {
 .game-card-arkanoid { border-top-color: #ffd166; }
 .game-card-columns { border-top-color: #ff6b6b; }
 .game-card-robotron { border-top-color: #f4a261; }
+.game-card-puzzle-bobble { border-top-color: #b197fc; }
 
 .games-grid > .game-card:last-child:nth-child(3n + 1) {
   grid-column: 2;
@@ -15618,6 +15619,279 @@ a:focus-visible {
   margin-bottom: clamp(24px, 3vw, 34px);
 }
 
+/* Puzzle Bobble */
+
+.puzzle-bobble-play {
+  padding-top: clamp(44px, 6vw, 64px);
+}
+
+.puzzle-bobble-layout {
+  grid-template-columns: minmax(0, 720px) minmax(280px, 340px);
+  align-items: start;
+  justify-content: center;
+}
+
+.puzzle-bobble-board-shell {
+  width: 100%;
+  max-width: 720px;
+  min-width: 0;
+}
+
+.puzzle-bobble-board-wrap {
+  position: relative;
+  overflow: hidden;
+  border-radius: 22px;
+  background: #08060f;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08), 0 18px 44px rgba(2, 4, 12, 0.45);
+}
+
+.puzzle-bobble-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 9 / 8;
+  background: #08060f;
+  outline: none;
+  touch-action: none;
+}
+
+.puzzle-bobble-canvas:focus-visible {
+  outline: 2px solid rgba(177, 151, 252, 0.75);
+  outline-offset: -2px;
+}
+
+.puzzle-bobble-touch {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr 1fr;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.puzzle-bobble-control {
+  min-height: 46px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--paper);
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 800;
+  cursor: pointer;
+  touch-action: none;
+  user-select: none;
+  transition: background 0.1s ease, transform 0.1s ease;
+}
+
+.puzzle-bobble-control:hover {
+  background: rgba(177, 151, 252, 0.2);
+}
+
+.puzzle-bobble-control:active {
+  transform: translateY(1px);
+  background: rgba(177, 151, 252, 0.28);
+}
+
+.puzzle-bobble-control:focus-visible {
+  outline: 3px solid var(--orange);
+  outline-offset: 2px;
+}
+
+.puzzle-bobble-control:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.puzzle-bobble-shoot {
+  border-color: transparent;
+  background: var(--lime);
+  color: var(--green-dark);
+}
+
+.puzzle-bobble-shoot:hover {
+  background: #d9ff8a;
+}
+
+.puzzle-bobble-shoot:active {
+  background: #c7f36b;
+}
+
+.puzzle-bobble-panel {
+  justify-content: center;
+}
+
+.puzzle-bobble-status-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.puzzle-bobble-status-dot {
+  width: 14px;
+  height: 14px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: var(--yellow);
+  box-shadow: 0 0 0 5px rgba(246, 211, 101, 0.16);
+}
+
+.puzzle-bobble-status-dot.playing {
+  background: var(--lime);
+  box-shadow: 0 0 0 5px rgba(199, 243, 107, 0.14);
+}
+
+.puzzle-bobble-status-dot.lost {
+  background: var(--orange);
+  box-shadow: 0 0 0 5px rgba(228, 87, 46, 0.18);
+}
+
+.puzzle-bobble-status-card span:last-child {
+  color: var(--paper);
+  font-size: 1.03rem;
+  font-weight: 800;
+  line-height: 1.35;
+}
+
+.puzzle-bobble-stats {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.puzzle-bobble-stats .score-box {
+  padding: 12px 8px 10px;
+}
+
+.puzzle-bobble-stats .score-box strong {
+  font-size: 1.12rem;
+  letter-spacing: -0.02em;
+}
+
+.puzzle-bobble-ammo-card {
+  padding: 14px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.055);
+}
+
+.puzzle-bobble-ammo-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  color: rgba(247, 241, 227, 0.62);
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.puzzle-bobble-ammo-head strong {
+  color: rgba(247, 241, 227, 0.8);
+  font-size: 0.78rem;
+  letter-spacing: 0.02em;
+  text-transform: none;
+}
+
+.puzzle-bobble-ammo {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 8px 0 9px;
+}
+
+.puzzle-bobble-slot-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: rgba(247, 241, 227, 0.55);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.puzzle-bobble-slot {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border: 1px dashed rgba(255, 255, 255, 0.16);
+  border-radius: 50%;
+  color: rgba(13, 20, 38, 0.7);
+  font-size: 1rem;
+  font-weight: 900;
+}
+
+.puzzle-bobble-slot.color-0 { border-color: #ff6b6b; border-style: solid; background: #ff6b6b; }
+.puzzle-bobble-slot.color-1 { border-color: #ffd166; border-style: solid; background: #ffd166; }
+.puzzle-bobble-slot.color-2 { border-color: #8ce99a; border-style: solid; background: #8ce99a; }
+.puzzle-bobble-slot.color-3 { border-color: #65e5ef; border-style: solid; background: #65e5ef; }
+.puzzle-bobble-slot.color-4 { border-color: #b197fc; border-style: solid; background: #b197fc; }
+
+.puzzle-bobble-drop-track {
+  height: 8px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.32);
+}
+
+.puzzle-bobble-drop-track span {
+  display: block;
+  width: 0;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #8ce99a, #ffd166, #ff6b6b);
+  transition: width 0.18s ease;
+}
+
+.puzzle-bobble-overlay {
+  z-index: 10;
+  align-items: center;
+  justify-content: center;
+  background: rgba(6, 4, 14, 0.87);
+  transition: opacity 0.18s ease;
+}
+
+.puzzle-bobble-overlay-card {
+  width: min(360px, 88%);
+  padding: 22px;
+  border: 1px solid rgba(31, 42, 36, 0.14);
+  border-radius: 22px;
+  background: rgba(247, 241, 227, 0.98);
+  box-shadow: var(--shadow);
+  text-align: center;
+}
+
+.puzzle-bobble-overlay-card .overlay-title {
+  display: block;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  letter-spacing: 0.03em;
+}
+
+.puzzle-bobble-overlay-card .overlay-text {
+  display: block;
+  max-width: none;
+  margin-top: 8px;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.puzzle-bobble-overlay-actions {
+  margin-top: 16px;
+}
+
+.puzzle-bobble-overlay-actions .button {
+  width: 100%;
+}
+
+.puzzle-bobble-notes .section-head {
+  margin-bottom: clamp(24px, 3vw, 34px);
+}
+
 @media (max-width: 980px) {
   .site-nav {
     gap: 18px;
@@ -16520,6 +16794,20 @@ a:focus-visible {
     max-width: 480px;
     margin-inline: auto;
   }
+
+  .puzzle-bobble-board-shell {
+    width: 100%;
+    max-width: 720px;
+    margin-inline: auto;
+  }
+
+  .puzzle-bobble-panel {
+    display: flex;
+    align-items: stretch;
+    width: 100%;
+    max-width: 480px;
+    margin-inline: auto;
+  }
 }
 
 @media (max-width: 720px) {
@@ -16921,6 +17209,18 @@ a:focus-visible {
     grid-template-rows: repeat(3, 38px);
     gap: 3px;
     padding: 5px;
+  }
+
+  .puzzle-bobble-stats .score-box strong {
+    font-size: 1.05rem;
+  }
+
+  .puzzle-bobble-touch {
+    gap: 7px;
+  }
+
+  .puzzle-bobble-control {
+    min-height: 44px;
   }
 
   .game-actions {
@@ -19297,6 +19597,70 @@ a:focus-visible {
   }
 
   .robotron-overlay-actions .button {
+    min-height: 34px;
+    padding: 7px 12px;
+    font-size: 0.75rem;
+  }
+
+  .puzzle-bobble-touch {
+    gap: 5px;
+    margin-top: 8px;
+  }
+
+  .puzzle-bobble-control {
+    min-height: 42px;
+    padding-inline: 4px;
+    font-size: 0.85rem;
+  }
+
+  .puzzle-bobble-stats .score-box {
+    padding: 8px 6px 6px;
+  }
+
+  .puzzle-bobble-stats .score-box strong {
+    font-size: 0.98rem;
+  }
+
+  .puzzle-bobble-status-card {
+    padding: 14px;
+  }
+
+  .puzzle-bobble-ammo-card {
+    padding: 12px 13px;
+  }
+
+  .puzzle-bobble-slot {
+    width: 34px;
+    height: 34px;
+    font-size: 0.9rem;
+  }
+
+  .puzzle-bobble-overlay {
+    padding: 6px;
+  }
+
+  .puzzle-bobble-overlay-card {
+    width: 96%;
+    padding: 8px 9px;
+    border-radius: 14px;
+  }
+
+  .puzzle-bobble-overlay-card .overlay-title {
+    font-size: 1.12rem;
+    line-height: 1.1;
+  }
+
+  .puzzle-bobble-overlay-card .overlay-text {
+    margin-top: 3px;
+    font-size: 0.7rem;
+    line-height: 1.35;
+  }
+
+  .puzzle-bobble-overlay-actions {
+    margin-top: 7px;
+  }
+
+  .puzzle-bobble-overlay-actions .button {
     min-height: 34px;
     padding: 7px 12px;
     font-size: 0.75rem;

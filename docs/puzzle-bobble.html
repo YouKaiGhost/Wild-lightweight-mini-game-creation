@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en" data-title-key="meta.puzzleBobbleTitle" data-description-key="meta.puzzleBobbleDescription">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#2f6b4f">
+  <meta name="description" content="A small Puzzle Bobble: aim, bounce, match three bubbles, and keep the ceiling away.">
+  <title>Puzzle Bobble, but small — Wild Lightweight Mini-Game Creation</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
+
+  <header class="site-header">
+    <div class="header-inner wrap">
+      <a class="brand" href="index.html" aria-label="Wild Lightweight Mini-Game Creation">
+        <span class="brand-mark" aria-hidden="true">W</span>
+        <span class="brand-name">wild<br><span>mini</span></span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <a href="games.html" class="is-active" data-i18n="nav.games">Games</a>
+        <a href="index.html#log" data-i18n="nav.log">Recreation log</a>
+        <a href="index.html#notes" data-i18n="nav.notes">Design notes</a>
+        <a href="index.html#assets" data-i18n="nav.assets">Assets</a>
+        <a href="index.html#maker" data-i18n="nav.about">About</a>
+      </nav>
+
+      <button id="lang-toggle" class="lang-toggle" type="button" aria-label="Switch to Chinese">
+        <span aria-hidden="true">中文</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="section play-section puzzle-bobble-play" id="play">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker" data-i18n="puzzle.kicker">Recreation 64</p>
+          <h1 data-i18n="puzzle.title">Puzzle Bobble, but small</h1>
+          <p class="section-lede" data-i18n="puzzle.lead">Aim, bounce, match three bubbles, and keep the ceiling away.</p>
+        </div>
+
+        <div class="game-layout puzzle-bobble-layout">
+          <div class="game-board puzzle-bobble-board-shell">
+            <div class="puzzle-bobble-board-wrap">
+              <canvas id="puzzle-bobble-canvas" class="puzzle-bobble-canvas" width="720" height="640" tabindex="0" role="img" aria-label="Puzzle Bobble board. A wall of colored bubbles, a shooter, and an aim line." data-i18n-aria-label="puzzle.boardLabel"></canvas>
+              <div id="puzzle-bobble-overlay" class="game-overlay puzzle-bobble-overlay is-hidden" role="dialog" aria-labelledby="puzzle-bobble-overlay-title" aria-hidden="true">
+                <div class="puzzle-bobble-overlay-card">
+                  <span class="overlay-title" id="puzzle-bobble-overlay-title"></span>
+                  <span class="overlay-text" id="puzzle-bobble-overlay-text"></span>
+                  <div class="puzzle-bobble-overlay-actions">
+                    <button id="puzzle-bobble-overlay-next" class="button button-primary" type="button" data-i18n="puzzle.startGame">Start game</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="puzzle-bobble-touch" aria-label="Puzzle Bobble controls" data-i18n-aria-label="puzzle.controlsLabel">
+              <button id="puzzle-bobble-left" class="puzzle-bobble-control" type="button" aria-label="Aim left" data-i18n-aria-label="puzzle.aimLeft">◀</button>
+              <button id="puzzle-bobble-shoot" class="puzzle-bobble-control puzzle-bobble-shoot" type="button" aria-label="Shoot" data-i18n-aria-label="puzzle.shoot" data-i18n="puzzle.shootButton">Shoot</button>
+              <button id="puzzle-bobble-right" class="puzzle-bobble-control" type="button" aria-label="Aim right" data-i18n-aria-label="puzzle.aimRight">▶</button>
+            </div>
+
+            <p class="game-caption" data-i18n="puzzle.caption">Drag to aim · arrows fine-tune · Space shoots · R new game.</p>
+          </div>
+
+          <aside class="game-panel puzzle-bobble-panel">
+            <div class="puzzle-bobble-status-card">
+              <span class="puzzle-bobble-status-dot" id="puzzle-bobble-status-dot" aria-hidden="true"></span>
+              <span id="puzzle-bobble-status-text" aria-live="polite">Ready. Aim the first bubble.</span>
+            </div>
+
+            <div class="score-row puzzle-bobble-stats">
+              <div class="score-box">
+                <span data-i18n="puzzle.score">Score</span>
+                <strong id="puzzle-bobble-score">0</strong>
+              </div>
+              <div class="score-box">
+                <span data-i18n="puzzle.shots">Shots</span>
+                <strong id="puzzle-bobble-shots">0</strong>
+              </div>
+              <div class="score-box">
+                <span data-i18n="puzzle.best">Best</span>
+                <strong id="puzzle-bobble-best">—</strong>
+              </div>
+            </div>
+
+            <div class="puzzle-bobble-ammo-card">
+              <div class="puzzle-bobble-ammo-head">
+                <span data-i18n="puzzle.ammo">Bubbles</span>
+                <strong id="puzzle-bobble-drop">Drop in 7</strong>
+              </div>
+              <div class="puzzle-bobble-ammo">
+                <div class="puzzle-bobble-slot-wrap">
+                  <span data-i18n="puzzle.now">Now</span>
+                  <span id="puzzle-bobble-current" class="puzzle-bobble-slot is-empty" role="listitem"></span>
+                </div>
+                <div class="puzzle-bobble-slot-wrap">
+                  <span data-i18n="puzzle.next">Next</span>
+                  <span id="puzzle-bobble-next" class="puzzle-bobble-slot is-empty" role="listitem"></span>
+                </div>
+              </div>
+              <div class="puzzle-bobble-drop-track" aria-hidden="true">
+                <span id="puzzle-bobble-drop-fill"></span>
+              </div>
+            </div>
+
+            <div class="game-actions">
+              <button id="puzzle-bobble-new" class="button button-primary" type="button" data-i18n="puzzle.newGame">New game</button>
+            </div>
+
+            <p class="game-hint" data-i18n="puzzle.controls">Drag on the court to aim, or use Left/Right or A/D. Space or Enter shoots. R new game. The ceiling drops every 7 shots.</p>
+            <p class="game-hint" data-i18n="puzzle.touch">Touch: drag to aim, then press Shoot. The aim line bounces off the walls.</p>
+            <p class="game-note" data-i18n="puzzle.note">The best final score is stored only in your browser.</p>
+            <p class="game-next"><a class="text-link" href="oregon-trail.html" data-i18n="puzzle.nextOregon">Also try Oregon Trail →</a></p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap puzzle-bobble-notes" id="notes">
+      <div class="section-head">
+        <p class="kicker" data-i18n="puzzle.notesKicker">Prototype notes</p>
+        <h2 data-i18n="puzzle.notesTitle">What this one is teaching me</h2>
+        <p class="section-lede" data-i18n="puzzle.notesLead">Two lessons from a wall that rewards a good bounce.</p>
+      </div>
+
+      <div class="note-grid">
+        <article class="note-card">
+          <span class="note-index">01</span>
+          <h3 data-i18n="puzzle.note1Title">Aim is a ricochet</h3>
+          <p data-i18n="puzzle.note1Text">The same shot can enter from the side after one wall bounce. The aim line is a small plan, not just a direction.</p>
+        </article>
+        <article class="note-card">
+          <span class="note-index">02</span>
+          <h3 data-i18n="puzzle.note2Title">The ceiling is a timer</h3>
+          <p data-i18n="puzzle.note2Text">Every seven shots adds a row. Clearing bubbles is not only about score; it is also how you buy room before the next drop.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p data-i18n="footer.note">This site is built with plain HTML, CSS, and JavaScript. No trackers, no build step. The games can use anything.</p>
+      <p><a href="https://github.com/YouKaiGhost/Wild-lightweight-mini-game-creation" data-i18n="footer.repo">Source on GitHub</a> · <a href="games.html" data-i18n="footer.games">All games</a> · <a id="footer-assets-link" href="https://github.com/YouKaiGhost/Wild-lightweight-mini-game-creation/blob/main/assets/README.md" data-i18n="footer.assets">Assets guide</a> · <span data-i18n="footer.license">MIT licensed. Take what is useful.</span></p>
+    </div>
+  </footer>
+
+  <noscript>
+    <p class="noscript">This demo needs JavaScript for the game and the language toggle. / 本 demo 需要 JavaScript 才能运行游戏和切换语言。</p>
+  </noscript>
+
+  <script src="i18n.js"></script>
+  <script src="puzzle-bobble-core.js"></script>
+  <script src="puzzle-bobble.js"></script>
+</body>
+</html>
