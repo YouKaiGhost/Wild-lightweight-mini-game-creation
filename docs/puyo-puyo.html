@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en" data-title-key="meta.puyoPuyoTitle" data-description-key="meta.puyoPuyoDescription">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#2f6b4f">
+  <meta name="description" content="A small Puyo Puyo: drop pairs, match four or more, and let gravity build chain combos.">
+  <title>Puyo Puyo, but small — Wild Lightweight Mini-Game Creation</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
+
+  <header class="site-header">
+    <div class="header-inner wrap">
+      <a class="brand" href="index.html" aria-label="Wild Lightweight Mini-Game Creation">
+        <span class="brand-mark" aria-hidden="true">W</span>
+        <span class="brand-name">wild<br><span>mini</span></span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <a href="games.html" class="is-active" data-i18n="nav.games">Games</a>
+        <a href="index.html#log" data-i18n="nav.log">Recreation log</a>
+        <a href="index.html#notes" data-i18n="nav.notes">Design notes</a>
+        <a href="index.html#assets" data-i18n="nav.assets">Assets</a>
+        <a href="index.html#maker" data-i18n="nav.about">About</a>
+      </nav>
+
+      <button id="lang-toggle" class="lang-toggle" type="button" aria-label="Switch to Chinese">
+        <span aria-hidden="true">中文</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="section play-section puyo-puyo-play" id="play">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker" data-i18n="puyo.kicker">Recreation 66</p>
+          <h1 data-i18n="puyo.title">Puyo Puyo, but small</h1>
+          <p class="section-lede" data-i18n="puyo.lead">Drop pairs, build chains, and make gravity do the second half of the work.</p>
+        </div>
+
+        <div class="game-layout puyo-puyo-layout">
+          <div class="game-board puyo-puyo-board-shell">
+            <div class="puyo-puyo-board-wrap">
+              <canvas id="puyo-puyo-canvas" class="puyo-puyo-canvas" width="720" height="640" tabindex="0" role="img" aria-label="Puyo Puyo board. Falling colored pairs, a stack, and a next preview." data-i18n-aria-label="puyo.boardLabel"></canvas>
+              <div id="puyo-puyo-overlay" class="game-overlay puyo-puyo-overlay is-hidden" role="dialog" aria-labelledby="puyo-puyo-overlay-title" aria-hidden="true">
+                <div class="puyo-puyo-overlay-card">
+                  <span class="overlay-title" id="puyo-puyo-overlay-title"></span>
+                  <span class="overlay-text" id="puyo-puyo-overlay-text"></span>
+                  <div class="puyo-puyo-overlay-actions">
+                    <button id="puyo-puyo-overlay-next" class="button button-primary" type="button" data-i18n="puyo.startGame">Start game</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="puyo-puyo-touch" aria-label="Puyo Puyo controls" data-i18n-aria-label="puyo.controlsLabel">
+              <button id="puyo-puyo-left" class="puyo-puyo-control" type="button" aria-label="Move left" data-i18n-aria-label="puyo.left">◀</button>
+              <button id="puyo-puyo-right" class="puyo-puyo-control" type="button" aria-label="Move right" data-i18n-aria-label="puyo.right">▶</button>
+              <button id="puyo-puyo-rotate" class="puyo-puyo-control puyo-puyo-rotate" type="button" aria-label="Rotate the pair" data-i18n-aria-label="puyo.rotate">↻</button>
+              <button id="puyo-puyo-down" class="puyo-puyo-control" type="button" aria-label="Soft drop" data-i18n-aria-label="puyo.softDrop">▼</button>
+              <button id="puyo-puyo-drop" class="puyo-puyo-control puyo-puyo-drop" type="button" aria-label="Hard drop" data-i18n-aria-label="puyo.hardDrop">⇓</button>
+            </div>
+
+            <p class="game-caption" data-i18n="puyo.caption">Arrows move · Up rotates · Down soft-drops · Space hard-drops · R new game.</p>
+          </div>
+
+          <aside class="game-panel puyo-puyo-panel">
+            <div class="puyo-puyo-status-card">
+              <span class="puyo-puyo-status-dot" id="puyo-puyo-status-dot" aria-hidden="true"></span>
+              <span id="puyo-puyo-status-text" aria-live="polite">Ready. Build a chain.</span>
+            </div>
+
+            <div class="score-row puyo-puyo-stats">
+              <div class="score-box">
+                <span data-i18n="puyo.score">Score</span>
+                <strong id="puyo-puyo-score">0</strong>
+              </div>
+              <div class="score-box">
+                <span data-i18n="puyo.chain">Chain</span>
+                <strong id="puyo-puyo-chain">0</strong>
+              </div>
+              <div class="score-box">
+                <span data-i18n="puyo.level">Level</span>
+                <strong id="puyo-puyo-level">1</strong>
+              </div>
+            </div>
+
+            <div class="puyo-puyo-next-card">
+              <div class="puyo-puyo-next-head">
+                <span data-i18n="puyo.next">Next</span>
+                <strong data-i18n="puyo.pair">Pair</strong>
+              </div>
+              <div id="puyo-puyo-next" class="puyo-puyo-next" role="list">
+                <span class="puyo-puyo-next-slot is-empty" role="listitem"></span>
+                <span class="puyo-puyo-next-slot is-empty" role="listitem"></span>
+              </div>
+            </div>
+
+            <p class="puyo-puyo-best" id="puyo-puyo-best">Best —</p>
+
+            <div class="game-actions">
+              <button id="puyo-puyo-new" class="button button-primary" type="button" data-i18n="puyo.newGame">New game</button>
+            </div>
+
+            <p class="game-hint" data-i18n="puyo.controls">Move with Left/Right or A/D. Rotate with Up/W/X. Hold Down or S to soft-drop. Space or Enter hard-drops. R new game. Match four or more connected puyos; each chain step raises the score.</p>
+            <p class="game-hint" data-i18n="puyo.touch">Touch: use the five buttons below the board. Hold the down button to soft-drop.</p>
+            <p class="game-note" data-i18n="puyo.note">The best final score is stored only in your browser.</p>
+            <p class="game-next"><a class="text-link" href="columns.html" data-i18n="puyo.nextColumns">Also try Columns →</a></p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap puyo-puyo-notes" id="notes">
+      <div class="section-head">
+        <p class="kicker" data-i18n="puyo.notesKicker">Prototype notes</p>
+        <h2 data-i18n="puyo.notesTitle">What this one is teaching me</h2>
+        <p class="section-lede" data-i18n="puyo.notesLead">Two lessons from a board that falls twice.</p>
+      </div>
+
+      <div class="note-grid">
+        <article class="note-card">
+          <span class="note-index">01</span>
+          <h3 data-i18n="puyo.note1Title">A chain is gravity's second act</h3>
+          <p data-i18n="puyo.note1Text">The first clear removes the group. The interesting part is what falls into the gap. A good chain is planned two or three clear steps ahead, not just at the current color.</p>
+        </article>
+        <article class="note-card">
+          <span class="note-index">02</span>
+          <h3 data-i18n="puyo.note2Title">A pair is a small plan</h3>
+          <p data-i18n="puyo.note2Text">Every pair asks for a position, an orientation, and a decision about which side will land on which. The board is a stack of those small plans.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p data-i18n="footer.note">This site is built with plain HTML, CSS, and JavaScript. No trackers, no build step. The games can use anything.</p>
+      <p><a href="https://github.com/YouKaiGhost/Wild-lightweight-mini-game-creation" data-i18n="footer.repo">Source on GitHub</a> · <a href="games.html" data-i18n="footer.games">All games</a> · <a id="footer-assets-link" href="https://github.com/YouKaiGhost/Wild-lightweight-mini-game-creation/blob/main/assets/README.md" data-i18n="footer.assets">Assets guide</a> · <span data-i18n="footer.license">MIT licensed. Take what is useful.</span></p>
+    </div>
+  </footer>
+
+  <noscript>
+    <p class="noscript">This demo needs JavaScript for the game and the language toggle. / 本 demo 需要 JavaScript 才能运行游戏和切换语言。</p>
+  </noscript>
+
+  <script src="i18n.js"></script>
+  <script src="puyo-puyo-core.js"></script>
+  <script src="puyo-puyo.js"></script>
+</body>
+</html>
