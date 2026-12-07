@@ -19706,6 +19706,569 @@ a:focus-visible {
   }
 }
 
+/* Oregon Trail */
+
+.game-card-oregon-trail { border-top-color: #d9a066; }
+
+.oregon-trail-play {
+  padding-top: clamp(44px, 6vw, 64px);
+}
+
+.oregon-trail-layout {
+  grid-template-columns: minmax(0, 900px) minmax(290px, 350px);
+  align-items: start;
+  justify-content: center;
+}
+
+.oregon-trail-board-shell {
+  width: 100%;
+  max-width: 900px;
+  min-width: 0;
+}
+
+.oregon-trail-board-wrap {
+  position: relative;
+  overflow: hidden;
+  border-radius: 22px;
+  background: #f3e7c9;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.15), 0 18px 44px rgba(2, 4, 12, 0.35);
+}
+
+.oregon-trail-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 5 / 2;
+  background: #f6c453;
+}
+
+.oregon-trail-journey {
+  margin-top: 12px;
+  padding: 18px;
+  border: 1px solid rgba(228, 87, 46, 0.4);
+  border-radius: 18px;
+  background: rgba(247, 241, 227, 0.98);
+  color: var(--ink);
+  box-shadow: 0 14px 30px rgba(2, 4, 12, 0.28);
+  text-align: center;
+}
+
+.oregon-trail-journey.is-hidden {
+  display: none;
+}
+
+.oregon-trail-overlay-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.oregon-trail-overlay-card .overlay-title {
+  color: var(--green);
+  font-size: clamp(1.3rem, 2.4vw, 1.8rem);
+  letter-spacing: 0.05em;
+}
+
+.oregon-trail-overlay-card .overlay-text {
+  max-width: 34rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.oregon-trail-overlay-actions {
+  margin-top: 6px;
+}
+
+.oregon-trail-overlay-actions .button {
+  background: var(--lime);
+  color: var(--green-deep);
+  box-shadow: 0 5px 0 #94c83c;
+}
+
+.oregon-trail-overlay-actions .button:hover,
+.oregon-trail-overlay-actions .button:focus-visible {
+  box-shadow: 0 7px 0 #94c83c;
+}
+
+.oregon-trail-event {
+  margin-top: 12px;
+  padding: 18px;
+  border: 1px solid rgba(228, 87, 46, 0.5);
+  border-radius: 18px;
+  background: rgba(255, 250, 240, 0.98);
+  color: var(--ink);
+  box-shadow: 0 14px 30px rgba(2, 4, 12, 0.28);
+}
+
+.oregon-trail-event.is-hidden {
+  display: none;
+}
+
+.oregon-trail-event-kicker {
+  display: block;
+  color: var(--orange);
+  font-size: 0.68rem;
+  font-weight: 900;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.oregon-trail-event h2 {
+  margin: 2px 0 6px;
+  color: var(--green-dark);
+  font-size: clamp(1.2rem, 2.4vw, 1.6rem);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+
+.oregon-trail-event p {
+  margin: 0 0 12px;
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.oregon-trail-event-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+  gap: 8px;
+}
+
+.oregon-trail-event-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 10px 12px;
+  border: 1px solid rgba(31, 42, 36, 0.16);
+  border-radius: 12px;
+  background: var(--paper);
+  color: var(--green-dark);
+  font: inherit;
+  font-size: 0.86rem;
+  font-weight: 800;
+  line-height: 1.3;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.12s ease, border-color 0.12s ease, transform 0.12s ease;
+}
+
+.oregon-trail-event-option:hover {
+  border-color: rgba(47, 107, 79, 0.35);
+  background: rgba(199, 243, 107, 0.22);
+}
+
+.oregon-trail-event-option:active {
+  transform: translateY(1px);
+}
+
+.oregon-trail-event-option:focus-visible {
+  outline: 3px solid var(--orange);
+  outline-offset: 2px;
+}
+
+.oregon-trail-event-number {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: var(--green-dark);
+  color: var(--lime);
+  font-size: 0.72rem;
+  font-weight: 900;
+}
+
+.oregon-trail-panel {
+  gap: 14px;
+  justify-content: flex-start;
+}
+
+.oregon-trail-status-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.oregon-trail-status-dot {
+  width: 14px;
+  height: 14px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: var(--yellow);
+  box-shadow: 0 0 0 5px rgba(246, 211, 101, 0.16);
+}
+
+.oregon-trail-status-dot.playing {
+  background: var(--lime);
+  box-shadow: 0 0 0 5px rgba(199, 243, 107, 0.14);
+}
+
+.oregon-trail-status-dot.event {
+  background: var(--orange);
+  box-shadow: 0 0 0 5px rgba(228, 87, 46, 0.18);
+}
+
+.oregon-trail-status-dot.won {
+  background: #8ce99a;
+  box-shadow: 0 0 0 5px rgba(140, 233, 154, 0.16);
+}
+
+.oregon-trail-status-dot.lost {
+  background: var(--orange);
+  box-shadow: 0 0 0 5px rgba(228, 87, 46, 0.18);
+}
+
+.oregon-trail-status-card span:last-child {
+  color: var(--paper);
+  font-size: 0.98rem;
+  font-weight: 800;
+  line-height: 1.35;
+}
+
+.oregon-trail-stats {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.oregon-trail-stats .score-box {
+  padding: 11px 12px 9px;
+}
+
+.oregon-trail-stats .score-box span {
+  font-size: 0.63rem;
+}
+
+.oregon-trail-stats .score-box strong {
+  font-size: clamp(0.95rem, 1.6vw, 1.15rem);
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+.oregon-trail-settings {
+  display: grid;
+  gap: 10px;
+}
+
+.oregon-trail-setting {
+  display: grid;
+  gap: 6px;
+}
+
+.oregon-trail-setting-label {
+  color: rgba(247, 241, 227, 0.55);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.oregon-trail-segment {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 14px;
+  background: rgba(0, 0, 0, 0.18);
+}
+
+.oregon-trail-segment-btn {
+  display: grid;
+  gap: 1px;
+  min-height: 46px;
+  padding: 6px 4px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: rgba(247, 241, 227, 0.65);
+  font: inherit;
+  cursor: pointer;
+  transition: background 0.12s ease, color 0.12s ease, box-shadow 0.12s ease;
+}
+
+.oregon-trail-segment-btn span {
+  font-size: 0.82rem;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.oregon-trail-segment-btn small {
+  color: rgba(247, 241, 227, 0.42);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.oregon-trail-segment-btn:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--paper);
+}
+
+.oregon-trail-segment-btn.is-active {
+  background: var(--lime);
+  color: var(--green-dark);
+  box-shadow: 0 3px 0 rgba(148, 200, 60, 0.85);
+}
+
+.oregon-trail-segment-btn.is-active small {
+  color: rgba(29, 74, 54, 0.75);
+}
+
+.oregon-trail-segment-btn:focus-visible {
+  outline: 3px solid var(--orange);
+  outline-offset: 2px;
+}
+
+.oregon-trail-segment-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.oregon-trail-actions {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr;
+  gap: 8px;
+}
+
+.oregon-trail-actions .button {
+  display: grid;
+  place-items: center;
+  min-height: 48px;
+  padding: 8px 6px;
+  font-size: 0.84rem;
+}
+
+.oregon-trail-actions .button-primary {
+  background: var(--lime);
+  color: var(--green-deep);
+  box-shadow: 0 5px 0 #94c83c;
+}
+
+.oregon-trail-actions .button-primary:hover,
+.oregon-trail-actions .button-primary:focus-visible {
+  box-shadow: 0 7px 0 #94c83c;
+}
+
+.oregon-trail-actions .button-ghost {
+  border-color: rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.07);
+  color: var(--paper);
+}
+
+.oregon-trail-actions .button-ghost:hover,
+.oregon-trail-actions .button-ghost:focus-visible {
+  border-color: rgba(199, 243, 107, 0.4);
+  background: rgba(199, 243, 107, 0.14);
+}
+
+.oregon-trail-actions .button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.oregon-trail-chronicle {
+  padding: 13px 15px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.055);
+}
+
+.oregon-trail-chronicle-title {
+  margin: 0 0 8px;
+  color: rgba(247, 241, 227, 0.55);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.oregon-trail-log {
+  display: grid;
+  gap: 7px;
+  max-height: 178px;
+  margin: 0;
+  padding: 0;
+  overflow: auto;
+  list-style: none;
+  scrollbar-width: thin;
+}
+
+.oregon-trail-log li {
+  position: relative;
+  padding-left: 14px;
+  color: rgba(247, 241, 227, 0.68);
+  font-size: 0.79rem;
+  line-height: 1.4;
+}
+
+.oregon-trail-log li::before {
+  position: absolute;
+  top: 0.5em;
+  left: 0;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: rgba(247, 241, 227, 0.3);
+  content: "";
+}
+
+.oregon-trail-log li.is-latest {
+  color: var(--paper);
+  font-weight: 700;
+}
+
+.oregon-trail-log li.is-latest::before {
+  background: var(--lime);
+  box-shadow: 0 0 0 3px rgba(199, 243, 107, 0.14);
+}
+
+.oregon-trail-best {
+  margin: 0;
+  color: rgba(247, 241, 227, 0.65);
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+
+.oregon-trail-notes .section-head {
+  margin-bottom: clamp(24px, 3vw, 34px);
+}
+
+@media (max-width: 980px) {
+  .oregon-trail-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .oregon-trail-board-shell {
+    width: 100%;
+    max-width: 900px;
+    margin-inline: auto;
+  }
+
+  .oregon-trail-panel {
+    display: flex;
+    align-items: stretch;
+    width: 100%;
+    max-width: 480px;
+    margin-inline: auto;
+  }
+}
+
+@media (max-width: 720px) {
+  .oregon-trail-event {
+    padding: 14px;
+  }
+
+  .oregon-trail-event-options {
+    grid-template-columns: 1fr;
+  }
+
+  .oregon-trail-journey {
+    padding: 14px;
+  }
+
+  .oregon-trail-overlay-card .overlay-text {
+    font-size: 0.84rem;
+  }
+
+  .oregon-trail-stats .score-box {
+    padding: 9px 10px 7px;
+  }
+
+  .oregon-trail-stats .score-box strong {
+    font-size: 1rem;
+  }
+
+  .oregon-trail-actions .button {
+    min-height: 44px;
+    font-size: 0.8rem;
+  }
+}
+
+@media (max-width: 430px) {
+  .oregon-trail-panel {
+    gap: 12px;
+  }
+
+  .oregon-trail-journey,
+  .oregon-trail-event {
+    padding: 12px;
+  }
+
+  .oregon-trail-overlay-card .overlay-title {
+    font-size: 1.18rem;
+  }
+
+  .oregon-trail-overlay-card .overlay-text {
+    font-size: 0.78rem;
+  }
+
+  .oregon-trail-event h2 {
+    font-size: 1.08rem;
+  }
+
+  .oregon-trail-event p {
+    margin-bottom: 9px;
+    font-size: 0.8rem;
+  }
+
+  .oregon-trail-event-option {
+    min-height: 44px;
+    padding: 8px 10px;
+    font-size: 0.8rem;
+  }
+
+  .oregon-trail-stats .score-box span {
+    font-size: 0.58rem;
+  }
+
+  .oregon-trail-stats .score-box strong {
+    font-size: 0.92rem;
+  }
+
+  .oregon-trail-segment-btn {
+    min-height: 42px;
+  }
+
+  .oregon-trail-segment-btn span {
+    font-size: 0.76rem;
+  }
+
+  .oregon-trail-actions {
+    gap: 6px;
+  }
+
+  .oregon-trail-actions .button {
+    padding-inline: 4px;
+    font-size: 0.76rem;
+  }
+
+  .oregon-trail-status-card {
+    padding: 13px;
+  }
+
+  .oregon-trail-status-card span:last-child {
+    font-size: 0.9rem;
+  }
+
+  .oregon-trail-chronicle {
+    padding: 11px 12px;
+  }
+
+  .oregon-trail-log {
+    max-height: 150px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
