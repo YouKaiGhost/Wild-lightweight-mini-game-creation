@@ -20637,6 +20637,582 @@ a:focus-visible {
   }
 }
 
+/* Zork */
+
+.game-card-zork { border-top-color: #d4b483; }
+
+.zork-play {
+  padding-top: clamp(44px, 6vw, 64px);
+}
+
+.zork-layout {
+  grid-template-columns: minmax(0, 760px) minmax(280px, 340px);
+  align-items: start;
+  justify-content: center;
+}
+
+.zork-board-shell {
+  width: 100%;
+  max-width: 760px;
+  min-width: 0;
+}
+
+.zork-scene-wrap {
+  position: relative;
+  overflow: hidden;
+  border-radius: 22px;
+  background: #08060f;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08), 0 18px 44px rgba(2, 4, 12, 0.42);
+}
+
+.zork-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 18 / 7;
+  background: #08060f;
+}
+
+.zork-scene-caption {
+  position: absolute;
+  left: 16px;
+  bottom: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  max-width: calc(100% - 32px);
+  padding: 10px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 14px;
+  background: rgba(6, 4, 11, 0.74);
+  backdrop-filter: blur(4px);
+}
+
+.zork-scene-caption span:first-child {
+  color: var(--paper);
+  font-size: 1.15rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  line-height: 1.1;
+}
+
+.zork-scene-caption span:last-child {
+  color: rgba(247, 241, 227, 0.6);
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.zork-journey {
+  margin-top: 12px;
+  padding: 18px;
+  border: 1px solid rgba(199, 243, 107, 0.28);
+  border-radius: 18px;
+  background: rgba(247, 241, 227, 0.98);
+  color: var(--ink);
+  box-shadow: 0 14px 30px rgba(2, 4, 12, 0.25);
+  text-align: center;
+}
+
+.zork-journey.is-hidden {
+  display: none;
+}
+
+.zork-journey-kicker {
+  display: block;
+  color: var(--green);
+  font-size: 0.68rem;
+  font-weight: 900;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.zork-journey h2 {
+  margin: 2px 0 6px;
+  color: var(--green-dark);
+  font-size: clamp(1.2rem, 2.4vw, 1.6rem);
+  line-height: 1.15;
+}
+
+.zork-journey p {
+  max-width: 36rem;
+  margin: 0 auto 12px;
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.zork-journey-actions .button {
+  background: var(--lime);
+  color: var(--green-dark);
+  box-shadow: 0 5px 0 #94c83c;
+}
+
+.zork-journey-actions .button:hover,
+.zork-journey-actions .button:focus-visible {
+  box-shadow: 0 7px 0 #94c83c;
+}
+
+.zork-terminal {
+  margin-top: 12px;
+  padding: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 18px;
+  background: rgba(6, 4, 11, 0.74);
+}
+
+.zork-log {
+  display: grid;
+  gap: 6px;
+  max-height: 292px;
+  padding: 4px 6px 8px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+.zork-line {
+  margin: 0;
+  color: rgba(247, 241, 227, 0.78);
+  font-family: "Courier New", "Cascadia Mono", "Segoe UI Mono", monospace;
+  font-size: 0.86rem;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.zork-line.is-room {
+  margin-top: 6px;
+  color: var(--lime);
+  font-size: 0.76rem;
+  font-weight: 900;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.zork-line.is-narration {
+  color: rgba(247, 241, 227, 0.86);
+}
+
+.zork-line.is-detail {
+  color: rgba(247, 241, 227, 0.55);
+}
+
+.zork-line.is-system {
+  color: rgba(247, 241, 227, 0.55);
+  font-style: italic;
+}
+
+.zork-line.is-good {
+  color: #c7f36b;
+  font-weight: 700;
+}
+
+.zork-line.is-error {
+  color: #ff9d8a;
+}
+
+.zork-line.is-bad {
+  color: #ffb38a;
+  font-weight: 700;
+}
+
+.zork-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px;
+  align-items: center;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.zork-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.zork-input {
+  width: 100%;
+  min-width: 0;
+  height: 44px;
+  padding: 0 12px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--paper);
+  font: inherit;
+  font-family: "Courier New", "Cascadia Mono", "Segoe UI Mono", monospace;
+  font-size: 0.9rem;
+}
+
+.zork-input::placeholder {
+  color: rgba(247, 241, 227, 0.38);
+}
+
+.zork-input:focus-visible {
+  outline: 3px solid var(--orange);
+  outline-offset: 2px;
+}
+
+.zork-input:disabled {
+  opacity: 0.45;
+}
+
+.zork-submit {
+  min-height: 44px;
+  padding: 0 18px;
+  background: var(--lime);
+  color: var(--green-dark);
+  box-shadow: 0 5px 0 #94c83c;
+  font-size: 0.84rem;
+}
+
+.zork-submit:hover,
+.zork-submit:focus-visible {
+  box-shadow: 0 7px 0 #94c83c;
+}
+
+.zork-submit:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.zork-panel {
+  gap: 14px;
+  justify-content: flex-start;
+}
+
+.zork-status-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.zork-status-dot {
+  width: 14px;
+  height: 14px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: var(--yellow);
+  box-shadow: 0 0 0 5px rgba(246, 211, 101, 0.16);
+}
+
+.zork-status-dot.playing {
+  background: var(--lime);
+  box-shadow: 0 0 0 5px rgba(199, 243, 107, 0.14);
+}
+
+.zork-status-dot.danger {
+  background: var(--orange);
+  box-shadow: 0 0 0 5px rgba(228, 87, 46, 0.18);
+}
+
+.zork-status-dot.won {
+  background: #8ce99a;
+  box-shadow: 0 0 0 5px rgba(140, 233, 154, 0.16);
+}
+
+.zork-status-dot.lost {
+  background: var(--orange);
+  box-shadow: 0 0 0 5px rgba(228, 87, 46, 0.18);
+}
+
+.zork-status-card span:last-child {
+  color: var(--paper);
+  font-size: 0.98rem;
+  font-weight: 800;
+  line-height: 1.35;
+}
+
+.zork-stats {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.zork-stats .score-box {
+  padding: 11px 12px 9px;
+}
+
+.zork-stats .score-box strong {
+  font-size: 1.08rem;
+  letter-spacing: -0.02em;
+}
+
+.zork-inventory-card,
+.zork-map-card {
+  padding: 13px 15px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.055);
+}
+
+.zork-inventory-head,
+.zork-map-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 9px;
+  color: rgba(247, 241, 227, 0.62);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.zork-inventory-head strong,
+.zork-map-head strong {
+  color: rgba(247, 241, 227, 0.8);
+  font-size: 0.78rem;
+  letter-spacing: 0.02em;
+  text-transform: none;
+}
+
+.zork-inventory {
+  display: grid;
+  gap: 5px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.zork-inventory li {
+  position: relative;
+  padding-left: 14px;
+  color: rgba(247, 241, 227, 0.8);
+  font-size: 0.82rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.zork-inventory li::before {
+  position: absolute;
+  top: 0.5em;
+  left: 0;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--lime);
+  content: "";
+}
+
+.zork-inventory li.is-empty {
+  padding-left: 0;
+  color: rgba(247, 241, 227, 0.4);
+  font-weight: 700;
+}
+
+.zork-inventory li.is-empty::before {
+  display: none;
+}
+
+.zork-map {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 11;
+  border-radius: 12px;
+  background: #08060f;
+}
+
+.zork-quick,
+.zork-directions {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.zork-command {
+  min-height: 42px;
+  padding: 6px 4px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.07);
+  color: var(--paper);
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background 0.1s ease, transform 0.1s ease;
+}
+
+.zork-command:hover {
+  background: rgba(199, 243, 107, 0.14);
+}
+
+.zork-command:active {
+  transform: translateY(1px);
+  background: rgba(199, 243, 107, 0.22);
+}
+
+.zork-command:focus-visible {
+  outline: 3px solid var(--orange);
+  outline-offset: 2px;
+}
+
+.zork-command:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.zork-direction {
+  min-height: 38px;
+  font-size: 0.76rem;
+}
+
+.zork-best {
+  margin: 0;
+  color: rgba(247, 241, 227, 0.65);
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+
+.zork-notes .section-head {
+  margin-bottom: clamp(24px, 3vw, 34px);
+}
+
+@media (max-width: 980px) {
+  .zork-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .zork-board-shell {
+    width: 100%;
+    max-width: 760px;
+    margin-inline: auto;
+  }
+
+  .zork-panel {
+    display: flex;
+    align-items: stretch;
+    width: 100%;
+    max-width: 480px;
+    margin-inline: auto;
+  }
+}
+
+@media (max-width: 720px) {
+  .zork-journey {
+    padding: 14px;
+  }
+
+  .zork-log {
+    max-height: 250px;
+  }
+
+  .zork-scene-caption {
+    left: 12px;
+    bottom: 10px;
+    padding: 8px 11px;
+  }
+
+  .zork-scene-caption span:first-child {
+    font-size: 1rem;
+  }
+
+  .zork-stats .score-box strong {
+    font-size: 1rem;
+  }
+
+  .zork-command {
+    min-height: 40px;
+  }
+}
+
+@media (max-width: 430px) {
+  .zork-scene-caption {
+    left: 9px;
+    bottom: 8px;
+    padding: 7px 9px;
+  }
+
+  .zork-scene-caption span:first-child {
+    font-size: 0.92rem;
+  }
+
+  .zork-scene-caption span:last-child {
+    font-size: 0.66rem;
+  }
+
+  .zork-journey {
+    padding: 12px;
+  }
+
+  .zork-journey h2 {
+    font-size: 1.1rem;
+  }
+
+  .zork-journey p {
+    margin-bottom: 9px;
+    font-size: 0.8rem;
+  }
+
+  .zork-log {
+    max-height: 220px;
+    font-size: 0.8rem;
+  }
+
+  .zork-line {
+    font-size: 0.78rem;
+  }
+
+  .zork-form {
+    gap: 6px;
+  }
+
+  .zork-submit {
+    padding: 0 12px;
+    font-size: 0.76rem;
+  }
+
+  .zork-stats .score-box {
+    padding: 8px 6px 6px;
+  }
+
+  .zork-stats .score-box strong {
+    font-size: 0.92rem;
+  }
+
+  .zork-status-card {
+    padding: 13px;
+  }
+
+  .zork-status-card span:last-child {
+    font-size: 0.9rem;
+  }
+
+  .zork-inventory-card,
+  .zork-map-card {
+    padding: 11px 12px;
+  }
+
+  .zork-quick,
+  .zork-directions {
+    gap: 4px;
+  }
+
+  .zork-command {
+    min-height: 38px;
+    font-size: 0.72rem;
+  }
+
+  .zork-direction {
+    font-size: 0.7rem;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
