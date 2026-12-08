@@ -22258,6 +22258,429 @@ a:focus-visible {
   }
 }
 
+/* Tron */
+
+.game-card-tron { border-top-color: #65e5ef; }
+
+.tron-play {
+  padding-top: clamp(44px, 6vw, 64px);
+}
+
+.tron-layout {
+  grid-template-columns: minmax(0, 720px) minmax(290px, 340px);
+  align-items: start;
+  justify-content: center;
+}
+
+.tron-board-shell {
+  width: 100%;
+  max-width: 720px;
+  min-width: 0;
+}
+
+.tron-board-wrap {
+  position: relative;
+  overflow: hidden;
+  border-radius: 22px;
+  background: #03060d;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08), 0 18px 44px rgba(2, 4, 14, 0.46);
+}
+
+.tron-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 9 / 8;
+  background: #03060d;
+  outline: none;
+  touch-action: manipulation;
+}
+
+.tron-canvas:focus-visible {
+  outline: 2px solid rgba(101, 229, 239, 0.7);
+  outline-offset: -2px;
+}
+
+.tron-journey {
+  margin-top: 12px;
+  padding: 18px;
+  border: 1px solid rgba(101, 229, 239, 0.28);
+  border-radius: 18px;
+  background: rgba(247, 241, 227, 0.98);
+  color: var(--ink);
+  box-shadow: 0 14px 30px rgba(2, 4, 12, 0.25);
+  text-align: center;
+}
+
+.tron-journey.is-hidden {
+  display: none;
+}
+
+.tron-journey-kicker {
+  display: block;
+  color: var(--green);
+  font-size: 0.68rem;
+  font-weight: 900;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.tron-journey h2 {
+  margin: 2px 0 6px;
+  color: var(--green-dark);
+  font-size: clamp(1.2rem, 2.4vw, 1.6rem);
+  line-height: 1.15;
+}
+
+.tron-journey p {
+  max-width: 36rem;
+  margin: 0 auto 12px;
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.tron-journey-actions .button {
+  background: var(--lime);
+  color: var(--green-dark);
+  box-shadow: 0 5px 0 #94c83c;
+}
+
+.tron-journey-actions .button:hover,
+.tron-journey-actions .button:focus-visible {
+  box-shadow: 0 7px 0 #94c83c;
+}
+
+.tron-terminal {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 18px;
+  background: rgba(3, 6, 13, 0.78);
+}
+
+.tron-log {
+  display: grid;
+  gap: 5px;
+  max-height: 128px;
+  padding: 2px 4px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+.tron-line {
+  margin: 0;
+  color: rgba(247, 241, 227, 0.78);
+  font-family: "Courier New", "Cascadia Mono", "Segoe UI Mono", monospace;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.tron-line.is-system {
+  color: rgba(247, 241, 227, 0.55);
+  font-style: italic;
+}
+
+.tron-line.is-good {
+  color: #c7f36b;
+}
+
+.tron-line.is-bad {
+  color: #ff9d8a;
+  font-weight: 700;
+}
+
+.tron-panel {
+  gap: 12px;
+  justify-content: flex-start;
+}
+
+.tron-status-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.tron-status-dot {
+  width: 14px;
+  height: 14px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: var(--yellow);
+  box-shadow: 0 0 0 5px rgba(246, 211, 101, 0.16);
+}
+
+.tron-status-dot.playing {
+  background: #65e5ef;
+  box-shadow: 0 0 0 5px rgba(101, 229, 239, 0.14);
+}
+
+.tron-status-dot.danger {
+  background: var(--orange);
+  box-shadow: 0 0 0 5px rgba(228, 87, 46, 0.18);
+}
+
+.tron-status-dot.won {
+  background: #8ce99a;
+  box-shadow: 0 0 0 5px rgba(140, 233, 154, 0.16);
+}
+
+.tron-status-dot.lost {
+  background: var(--orange);
+  box-shadow: 0 0 0 5px rgba(228, 87, 46, 0.18);
+}
+
+.tron-status-card span:last-child {
+  color: var(--paper);
+  font-size: 0.98rem;
+  font-weight: 800;
+  line-height: 1.35;
+}
+
+.tron-stats {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.tron-stats .score-box {
+  padding: 10px 12px 8px;
+}
+
+.tron-stats .score-box strong {
+  font-size: 1.08rem;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+.tron-controls-card {
+  padding: 12px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.055);
+}
+
+.tron-pad {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+  max-width: 190px;
+  margin-inline: auto;
+}
+
+.tron-pad-btn {
+  min-height: 42px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.07);
+  color: var(--paper);
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 800;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+}
+
+.tron-pad-btn:hover {
+  background: rgba(101, 229, 239, 0.16);
+}
+
+.tron-pad-btn:focus-visible {
+  outline: 3px solid var(--orange);
+  outline-offset: 2px;
+}
+
+.tron-pad-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.tron-pad-center {
+  display: grid;
+  place-items: center;
+  color: rgba(101, 229, 239, 0.55);
+  font-size: 0.8rem;
+}
+
+.tron-legend-card {
+  padding: 12px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.055);
+}
+
+.tron-legend-title {
+  margin: 0 0 7px;
+  color: rgba(247, 241, 227, 0.62);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.tron-legend {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px 8px;
+}
+
+.tron-legend span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+  color: rgba(247, 241, 227, 0.65);
+  font-size: 0.68rem;
+  font-weight: 700;
+}
+
+.tron-glyph {
+  display: block;
+  width: 20px;
+  height: 8px;
+  flex: 0 0 auto;
+  border-radius: 3px;
+}
+
+.tron-glyph.you { background: #65e5ef; box-shadow: 0 0 8px rgba(101, 229, 239, 0.7); }
+.tron-glyph.ai { background: #ff8a5c; box-shadow: 0 0 8px rgba(255, 138, 92, 0.7); }
+.tron-glyph.head {
+  width: 16px;
+  height: 16px;
+  border: 3px solid #f7f1e3;
+  border-radius: 50%;
+  background: transparent;
+}
+
+.tron-best {
+  margin: 0;
+  color: rgba(247, 241, 227, 0.65);
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+
+.tron-notes .section-head {
+  margin-bottom: clamp(24px, 3vw, 34px);
+}
+
+@media (max-width: 980px) {
+  .tron-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .tron-board-shell {
+    width: 100%;
+    max-width: 720px;
+    margin-inline: auto;
+  }
+
+  .tron-panel {
+    display: flex;
+    align-items: stretch;
+    width: 100%;
+    max-width: 480px;
+    margin-inline: auto;
+  }
+}
+
+@media (max-width: 720px) {
+  .tron-journey {
+    padding: 14px;
+  }
+
+  .tron-log {
+    max-height: 116px;
+  }
+
+  .tron-stats .score-box strong {
+    font-size: 1rem;
+  }
+
+  .tron-pad-btn {
+    min-height: 40px;
+  }
+}
+
+@media (max-width: 430px) {
+  .tron-journey {
+    padding: 12px;
+  }
+
+  .tron-journey h2 {
+    font-size: 1.1rem;
+  }
+
+  .tron-journey p {
+    margin-bottom: 9px;
+    font-size: 0.8rem;
+  }
+
+  .tron-terminal {
+    padding: 10px 11px;
+  }
+
+  .tron-log {
+    max-height: 104px;
+  }
+
+  .tron-line {
+    font-size: 0.76rem;
+  }
+
+  .tron-status-card {
+    padding: 13px;
+  }
+
+  .tron-status-card span:last-child {
+    font-size: 0.9rem;
+  }
+
+  .tron-stats .score-box {
+    padding: 8px 8px 6px;
+  }
+
+  .tron-stats .score-box strong {
+    font-size: 0.94rem;
+  }
+
+  .tron-controls-card,
+  .tron-legend-card {
+    padding: 10px 11px;
+  }
+
+  .tron-pad {
+    max-width: 176px;
+    gap: 3px;
+  }
+
+  .tron-pad-btn {
+    min-height: 38px;
+  }
+
+  .tron-legend {
+    gap: 4px 5px;
+  }
+
+  .tron-legend span {
+    font-size: 0.62rem;
+  }
+
+  .tron-glyph {
+    width: 18px;
+    height: 7px;
+  }
+
+  .tron-glyph.head {
+    width: 15px;
+    height: 15px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
