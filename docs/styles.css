@@ -22681,6 +22681,484 @@ a:focus-visible {
   }
 }
 
+/* Paperboy */
+
+.game-card-paperboy { border-top-color: #ff8a5c; }
+
+.paperboy-play {
+  padding-top: clamp(44px, 6vw, 64px);
+}
+
+.paperboy-layout {
+  grid-template-columns: minmax(0, 720px) minmax(290px, 340px);
+  align-items: start;
+  justify-content: center;
+}
+
+.paperboy-board-shell {
+  width: 100%;
+  max-width: 720px;
+  min-width: 0;
+}
+
+.paperboy-board-wrap {
+  position: relative;
+  overflow: hidden;
+  border-radius: 22px;
+  background: #08060f;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08), 0 18px 44px rgba(2, 4, 14, 0.42);
+}
+
+.paperboy-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 9 / 8;
+  background: #08060f;
+  outline: none;
+  touch-action: none;
+}
+
+.paperboy-canvas:focus-visible {
+  outline: 2px solid rgba(255, 138, 92, 0.7);
+  outline-offset: -2px;
+}
+
+.paperboy-journey {
+  margin-top: 12px;
+  padding: 18px;
+  border: 1px solid rgba(255, 138, 92, 0.3);
+  border-radius: 18px;
+  background: rgba(247, 241, 227, 0.98);
+  color: var(--ink);
+  box-shadow: 0 14px 30px rgba(2, 4, 12, 0.25);
+  text-align: center;
+}
+
+.paperboy-journey.is-hidden {
+  display: none;
+}
+
+.paperboy-journey-kicker {
+  display: block;
+  color: var(--green);
+  font-size: 0.68rem;
+  font-weight: 900;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.paperboy-journey h2 {
+  margin: 2px 0 6px;
+  color: var(--green-dark);
+  font-size: clamp(1.2rem, 2.4vw, 1.6rem);
+  line-height: 1.15;
+}
+
+.paperboy-journey p {
+  max-width: 36rem;
+  margin: 0 auto 12px;
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.paperboy-journey-actions .button {
+  background: var(--lime);
+  color: var(--green-dark);
+  box-shadow: 0 5px 0 #94c83c;
+}
+
+.paperboy-journey-actions .button:hover,
+.paperboy-journey-actions .button:focus-visible {
+  box-shadow: 0 7px 0 #94c83c;
+}
+
+.paperboy-terminal {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 18px;
+  background: rgba(6, 4, 11, 0.74);
+}
+
+.paperboy-log {
+  display: grid;
+  gap: 5px;
+  max-height: 128px;
+  padding: 2px 4px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+.paperboy-line {
+  margin: 0;
+  color: rgba(247, 241, 227, 0.78);
+  font-family: "Courier New", "Cascadia Mono", "Segoe UI Mono", monospace;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.paperboy-line.is-system {
+  color: rgba(247, 241, 227, 0.55);
+  font-style: italic;
+}
+
+.paperboy-line.is-good {
+  color: #c7f36b;
+}
+
+.paperboy-line.is-bad {
+  color: #ff9d8a;
+  font-weight: 700;
+}
+
+.paperboy-panel {
+  gap: 12px;
+  justify-content: flex-start;
+}
+
+.paperboy-status-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.paperboy-status-dot {
+  width: 14px;
+  height: 14px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: var(--yellow);
+  box-shadow: 0 0 0 5px rgba(246, 211, 101, 0.16);
+}
+
+.paperboy-status-dot.playing {
+  background: var(--lime);
+  box-shadow: 0 0 0 5px rgba(199, 243, 107, 0.14);
+}
+
+.paperboy-status-dot.danger {
+  background: var(--orange);
+  box-shadow: 0 0 0 5px rgba(228, 87, 46, 0.18);
+}
+
+.paperboy-status-dot.won {
+  background: #8ce99a;
+  box-shadow: 0 0 0 5px rgba(140, 233, 154, 0.16);
+}
+
+.paperboy-status-dot.lost {
+  background: var(--orange);
+  box-shadow: 0 0 0 5px rgba(228, 87, 46, 0.18);
+}
+
+.paperboy-status-card span:last-child {
+  color: var(--paper);
+  font-size: 0.98rem;
+  font-weight: 800;
+  line-height: 1.35;
+}
+
+.paperboy-stats {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.paperboy-stats .score-box {
+  padding: 10px 12px 8px;
+}
+
+.paperboy-stats .score-box strong {
+  font-size: 1.08rem;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+.paperboy-controls-card {
+  padding: 12px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.055);
+}
+
+.paperboy-controls-label {
+  display: block;
+  margin: 0 0 6px;
+  color: rgba(247, 241, 227, 0.55);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.paperboy-controls-label + .paperboy-move-row {
+  margin-bottom: 10px;
+}
+
+.paperboy-move-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+.paperboy-move-btn {
+  min-height: 44px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.07);
+  color: var(--paper);
+  font: inherit;
+  font-size: 1.1rem;
+  font-weight: 800;
+  cursor: pointer;
+  touch-action: none;
+  user-select: none;
+}
+
+.paperboy-move-btn:hover {
+  background: rgba(255, 138, 92, 0.16);
+}
+
+.paperboy-move-btn:focus-visible {
+  outline: 3px solid var(--orange);
+  outline-offset: 2px;
+}
+
+.paperboy-move-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.paperboy-throw-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+.paperboy-throw-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 6px 8px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--lime);
+  color: var(--green-dark);
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 900;
+  cursor: pointer;
+  box-shadow: 0 3px 0 #94c83c;
+}
+
+.paperboy-throw-btn:hover {
+  background: #d9ff8a;
+}
+
+.paperboy-throw-btn:active {
+  transform: translateY(1px);
+  box-shadow: 0 2px 0 #94c83c;
+}
+
+.paperboy-throw-btn:focus-visible {
+  outline: 3px solid var(--orange);
+  outline-offset: 2px;
+}
+
+.paperboy-throw-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.paperboy-throw-left {
+  background: #ffd166;
+  box-shadow: 0 3px 0 #c9a13c;
+}
+
+.paperboy-throw-left:hover {
+  background: #ffe3a0;
+}
+
+.paperboy-throw-right {
+  background: #ffb38a;
+  box-shadow: 0 3px 0 #d18a5c;
+}
+
+.paperboy-throw-right:hover {
+  background: #ffcbb0;
+}
+
+.paperboy-legend-card {
+  padding: 12px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.055);
+}
+
+.paperboy-legend-title {
+  margin: 0 0 7px;
+  color: rgba(247, 241, 227, 0.62);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.paperboy-legend {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px 8px;
+}
+
+.paperboy-legend span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  color: rgba(247, 241, 227, 0.65);
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+.paperboy-glyph {
+  display: block;
+  width: 18px;
+  height: 14px;
+  flex: 0 0 auto;
+  border-radius: 3px;
+}
+
+.paperboy-glyph.mailbox { background: #65e5ef; }
+.paperboy-glyph.house { background: #d8c5a3; }
+.paperboy-glyph.car { background: #d94f4f; }
+.paperboy-glyph.dog { background: #a77b4d; }
+
+.paperboy-best {
+  margin: 0;
+  color: rgba(247, 241, 227, 0.65);
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+
+.paperboy-notes .section-head {
+  margin-bottom: clamp(24px, 3vw, 34px);
+}
+
+@media (max-width: 980px) {
+  .paperboy-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .paperboy-board-shell {
+    width: 100%;
+    max-width: 720px;
+    margin-inline: auto;
+  }
+
+  .paperboy-panel {
+    display: flex;
+    align-items: stretch;
+    width: 100%;
+    max-width: 480px;
+    margin-inline: auto;
+  }
+}
+
+@media (max-width: 720px) {
+  .paperboy-journey {
+    padding: 14px;
+  }
+
+  .paperboy-log {
+    max-height: 116px;
+  }
+
+  .paperboy-stats .score-box strong {
+    font-size: 1rem;
+  }
+
+  .paperboy-move-btn,
+  .paperboy-throw-btn {
+    min-height: 42px;
+  }
+}
+
+@media (max-width: 430px) {
+  .paperboy-journey {
+    padding: 12px;
+  }
+
+  .paperboy-journey h2 {
+    font-size: 1.1rem;
+  }
+
+  .paperboy-journey p {
+    margin-bottom: 9px;
+    font-size: 0.8rem;
+  }
+
+  .paperboy-terminal {
+    padding: 10px 11px;
+  }
+
+  .paperboy-log {
+    max-height: 104px;
+  }
+
+  .paperboy-line {
+    font-size: 0.76rem;
+  }
+
+  .paperboy-status-card {
+    padding: 13px;
+  }
+
+  .paperboy-status-card span:last-child {
+    font-size: 0.9rem;
+  }
+
+  .paperboy-stats .score-box {
+    padding: 8px 8px 6px;
+  }
+
+  .paperboy-stats .score-box strong {
+    font-size: 0.94rem;
+  }
+
+  .paperboy-controls-card,
+  .paperboy-legend-card {
+    padding: 10px 11px;
+  }
+
+  .paperboy-move-btn {
+    min-height: 40px;
+  }
+
+  .paperboy-throw-btn {
+    min-height: 40px;
+    font-size: 0.72rem;
+  }
+
+  .paperboy-legend span {
+    font-size: 0.64rem;
+  }
+
+  .paperboy-glyph {
+    width: 16px;
+    height: 12px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

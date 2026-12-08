@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en" data-title-key="meta.paperboyTitle" data-description-key="meta.paperboyDescription">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#2f6b4f">
+  <meta name="description" content="A small Paperboy: ride a scrolling street, time your throws, and finish three days of deliveries.">
+  <title>Paperboy, but small — Wild Lightweight Mini-Game Creation</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
+
+  <header class="site-header">
+    <div class="header-inner wrap">
+      <a class="brand" href="index.html" aria-label="Wild Lightweight Mini-Game Creation">
+        <span class="brand-mark" aria-hidden="true">W</span>
+        <span class="brand-name">wild<br><span>mini</span></span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <a href="games.html" class="is-active" data-i18n="nav.games">Games</a>
+        <a href="index.html#log" data-i18n="nav.log">Recreation log</a>
+        <a href="index.html#notes" data-i18n="nav.notes">Design notes</a>
+        <a href="index.html#assets" data-i18n="nav.assets">Assets</a>
+        <a href="index.html#maker" data-i18n="nav.about">About</a>
+      </nav>
+
+      <button id="lang-toggle" class="lang-toggle" type="button" aria-label="Switch to Chinese">
+        <span aria-hidden="true">中文</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="section play-section paperboy-play" id="play">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker" data-i18n="paper.kicker">Recreation 71</p>
+          <h1 data-i18n="paper.title">Paperboy, but small</h1>
+          <p class="section-lede" data-i18n="paper.lead">A scrolling street, three days of deliveries, and one well-timed throw.</p>
+        </div>
+
+        <div class="game-layout paperboy-layout">
+          <div class="game-board paperboy-board-shell">
+            <div class="paperboy-board-wrap">
+              <canvas id="paperboy-canvas" class="paperboy-canvas" width="720" height="640" tabindex="0" role="img" aria-label="Scrolling street. A bicycle, houses, mailboxes, cars, and dogs." data-i18n-aria-label="paper.boardLabel"></canvas>
+            </div>
+
+            <div id="paperboy-journey" class="paperboy-journey">
+              <span class="paperboy-journey-kicker" data-i18n="paper.journeyKicker">A small paper route</span>
+              <h2 id="paperboy-journey-title">The corner start</h2>
+              <p id="paperboy-journey-text">Ride along the street. Throw a paper left or right when a blue mailbox is close. Hitting a subscriber delivers; breaking a non-subscriber's window costs points. Dodge cars and dogs. Finish three days.</p>
+              <div class="paperboy-journey-actions">
+                <button id="paperboy-journey-next" class="button button-primary" type="button" data-i18n="paper.enterRoute">Start the route</button>
+              </div>
+            </div>
+
+            <div class="paperboy-terminal">
+              <div id="paperboy-log" class="paperboy-log" role="log" aria-label="Delivery log" aria-live="polite" data-i18n-aria-label="paper.logLabel"></div>
+            </div>
+
+            <p class="game-caption" data-i18n="paper.caption">← → / A D ride · Q throws left · E throws right · R new game.</p>
+          </div>
+
+          <aside class="game-panel paperboy-panel">
+            <div class="paperboy-status-card">
+              <span class="paperboy-status-dot" id="paperboy-status-dot" aria-hidden="true"></span>
+              <span id="paperboy-status-text" aria-live="polite">Ready. Start the route.</span>
+            </div>
+
+            <div class="score-row paperboy-stats">
+              <div class="score-box">
+                <span data-i18n="paper.score">Score</span>
+                <strong id="paperboy-score">0</strong>
+              </div>
+              <div class="score-box">
+                <span data-i18n="paper.day">Day</span>
+                <strong id="paperboy-day">1 / 3</strong>
+              </div>
+              <div class="score-box">
+                <span data-i18n="paper.lives">Lives</span>
+                <strong id="paperboy-lives">3</strong>
+              </div>
+              <div class="score-box">
+                <span data-i18n="paper.deliveries">Delivered</span>
+                <strong id="paperboy-deliveries">0</strong>
+              </div>
+            </div>
+
+            <div class="paperboy-controls-card">
+              <span class="paperboy-controls-label" data-i18n="paper.moveLabel">Ride</span>
+              <div class="paperboy-move-row" role="group" aria-label="Ride" data-i18n-aria-label="paper.moveLabel">
+                <button id="paperboy-left" class="paperboy-move-btn" type="button" aria-label="Ride left" data-i18n-aria-label="paper.left">◀</button>
+                <button id="paperboy-right" class="paperboy-move-btn" type="button" aria-label="Ride right" data-i18n-aria-label="paper.right">▶</button>
+              </div>
+              <span class="paperboy-controls-label" data-i18n="paper.throwLabel">Throw</span>
+              <div class="paperboy-throw-row" role="group" aria-label="Throw" data-i18n-aria-label="paper.throwLabel">
+                <button id="paperboy-throw-left" class="paperboy-throw-btn paperboy-throw-left" type="button" aria-label="Throw left" data-i18n-aria-label="paper.throwLeft">← <span data-i18n="paper.throwShort">Paper</span></button>
+                <button id="paperboy-throw-right" class="paperboy-throw-btn paperboy-throw-right" type="button" aria-label="Throw right" data-i18n-aria-label="paper.throwRight"><span data-i18n="paper.throwShort">Paper</span> →</button>
+              </div>
+            </div>
+
+            <div class="paperboy-legend-card">
+              <p class="paperboy-legend-title" data-i18n="paper.legendTitle">Legend</p>
+              <div class="paperboy-legend">
+                <span><b class="paperboy-glyph mailbox"></b><span data-i18n="paper.legendSubscriber">Subscriber mailbox</span></span>
+                <span><b class="paperboy-glyph house"></b><span data-i18n="paper.legendHouse">House</span></span>
+                <span><b class="paperboy-glyph car"></b><span data-i18n="paper.legendCar">Car</span></span>
+                <span><b class="paperboy-glyph dog"></b><span data-i18n="paper.legendDog">Dog</span></span>
+              </div>
+            </div>
+
+            <p class="paperboy-best" id="paperboy-best">Best —</p>
+
+            <div class="game-actions">
+              <button id="paperboy-new" class="button button-primary" type="button" data-i18n="paper.newGame">New game</button>
+            </div>
+
+            <p class="game-hint" data-i18n="paper.controls">Ride with the left and right arrows or A/D. Press Q to throw left, E to throw right. Deliver to blue mailboxes; hitting a non-subscriber's window costs points. Dodge cars and dogs. R new game.</p>
+            <p class="game-hint" data-i18n="paper.touch">Touch: hold the ride buttons, then tap Throw left or Throw right. Blue mailboxes are subscribers.</p>
+            <p class="game-note" data-i18n="paper.note">The best final score is stored only in your browser.</p>
+            <p class="game-next"><a class="text-link" href="tron.html" data-i18n="paper.nextTron">Also try Tron →</a></p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap paperboy-notes" id="notes">
+      <div class="section-head">
+        <p class="kicker" data-i18n="paper.notesKicker">Prototype notes</p>
+        <h2 data-i18n="paper.notesTitle">What this one is teaching me</h2>
+        <p class="section-lede" data-i18n="paper.notesLead">Two lessons from a street that keeps moving.</p>
+      </div>
+
+      <div class="note-grid">
+        <article class="note-card">
+          <span class="note-index">01</span>
+          <h3 data-i18n="paper.note1Title">A throw is a timing window</h3>
+          <p data-i18n="paper.note1Text">The houses scroll past. A paper only connects when the mailbox is near the bicycle, so delivery is a rhythm game, not a clicking game.</p>
+        </article>
+        <article class="note-card">
+          <span class="note-index">02</span>
+          <h3 data-i18n="paper.note2Title">The route is a schedule</h3>
+          <p data-i18n="paper.note2Text">Subscribers, cars, and dogs arrange the street into a rhythm. The player is always choosing between one more delivery and getting out of the way.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p data-i18n="footer.note">This site is built with plain HTML, CSS, and JavaScript. No trackers, no build step. The games can use anything.</p>
+      <p><a href="https://github.com/YouKaiGhost/Wild-lightweight-mini-game-creation" data-i18n="footer.repo">Source on GitHub</a> · <a href="games.html" data-i18n="footer.games">All games</a> · <a id="footer-assets-link" href="https://github.com/YouKaiGhost/Wild-lightweight-mini-game-creation/blob/main/assets/README.md" data-i18n="footer.assets">Assets guide</a> · <span data-i18n="footer.license">MIT licensed. Take what is useful.</span></p>
+    </div>
+  </footer>
+
+  <noscript>
+    <p class="noscript">This demo needs JavaScript for the game and the language toggle. / 本 demo 需要 JavaScript 才能运行游戏和切换语言。</p>
+  </noscript>
+
+  <script src="i18n.js"></script>
+  <script src="paperboy-core.js"></script>
+  <script src="paperboy.js"></script>
+</body>
+</html>
