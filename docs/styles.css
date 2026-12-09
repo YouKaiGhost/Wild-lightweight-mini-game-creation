@@ -25505,6 +25505,482 @@ a:focus-visible {
   }
 }
 
+/* Berzerk */
+
+.game-card-berzerk { border-top-color: #ff5c8a; }
+
+.berzerk-play {
+  padding-top: clamp(44px, 6vw, 64px);
+}
+
+.berzerk-layout {
+  grid-template-columns: minmax(0, 720px) minmax(290px, 340px);
+  align-items: start;
+  justify-content: center;
+}
+
+.berzerk-board-shell {
+  width: 100%;
+  max-width: 720px;
+  min-width: 0;
+}
+
+.berzerk-board-wrap {
+  position: relative;
+  overflow: hidden;
+  border-radius: 22px;
+  background: #081220;
+  box-shadow: inset 0 0 0 1px rgba(140, 245, 255, 0.14), 0 18px 44px rgba(2, 8, 16, 0.48);
+}
+
+.berzerk-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 9 / 8;
+  background: #081220;
+  outline: none;
+  touch-action: none;
+}
+
+.berzerk-canvas:focus-visible {
+  outline: 2px solid rgba(140, 245, 255, 0.8);
+  outline-offset: -2px;
+}
+
+.berzerk-journey {
+  margin-top: 12px;
+  padding: 18px;
+  border: 1px solid rgba(255, 92, 138, 0.35);
+  border-radius: 18px;
+  background: rgba(247, 241, 227, 0.98);
+  color: var(--ink);
+  box-shadow: 0 14px 30px rgba(2, 8, 16, 0.25);
+  text-align: center;
+}
+
+.berzerk-journey.is-hidden {
+  display: none;
+}
+
+.berzerk-journey-kicker {
+  display: block;
+  color: var(--green);
+  font-size: 0.68rem;
+  font-weight: 900;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.berzerk-journey h2 {
+  margin: 2px 0 6px;
+  color: var(--green-dark);
+  font-size: clamp(1.2rem, 2.4vw, 1.6rem);
+  line-height: 1.15;
+}
+
+.berzerk-journey p {
+  max-width: 38rem;
+  margin: 0 auto 12px;
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.berzerk-journey-actions .button {
+  background: #8cf5ff;
+  color: #06232b;
+  box-shadow: 0 5px 0 #49bfcb;
+}
+
+.berzerk-journey-actions .button:hover,
+.berzerk-journey-actions .button:focus-visible {
+  box-shadow: 0 7px 0 #49bfcb;
+}
+
+.berzerk-terminal {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border: 1px solid rgba(140, 245, 255, 0.16);
+  border-radius: 18px;
+  background: rgba(4, 12, 21, 0.8);
+}
+
+.berzerk-log {
+  display: grid;
+  gap: 5px;
+  max-height: 128px;
+  padding: 2px 4px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+.berzerk-line {
+  margin: 0;
+  color: rgba(216, 251, 255, 0.8);
+  font-family: "Courier New", "Cascadia Mono", "Segoe UI Mono", monospace;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.berzerk-line.is-system {
+  color: rgba(216, 251, 255, 0.56);
+  font-style: italic;
+}
+
+.berzerk-line.is-good {
+  color: #8bff9a;
+}
+
+.berzerk-line.is-error {
+  color: #ff9d8a;
+}
+
+.berzerk-line.is-bad {
+  color: #ffb38a;
+  font-weight: 700;
+}
+
+.berzerk-panel {
+  gap: 12px;
+  justify-content: flex-start;
+}
+
+.berzerk-status-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid rgba(140, 245, 255, 0.16);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.065);
+}
+
+.berzerk-status-dot {
+  width: 14px;
+  height: 14px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: #8cf5ff;
+  box-shadow: 0 0 0 5px rgba(140, 245, 255, 0.14);
+}
+
+.berzerk-status-dot.playing {
+  background: var(--lime);
+  box-shadow: 0 0 0 5px rgba(199, 243, 107, 0.14);
+}
+
+.berzerk-status-dot.danger {
+  background: var(--orange);
+  box-shadow: 0 0 0 5px rgba(228, 87, 46, 0.18);
+}
+
+.berzerk-status-dot.won {
+  background: #8ce99a;
+  box-shadow: 0 0 0 5px rgba(140, 233, 154, 0.16);
+}
+
+.berzerk-status-dot.lost {
+  background: var(--orange);
+  box-shadow: 0 0 0 5px rgba(228, 87, 46, 0.18);
+}
+
+.berzerk-status-card span:last-child {
+  color: var(--paper);
+  font-size: 0.96rem;
+  font-weight: 800;
+  line-height: 1.35;
+}
+
+.berzerk-stats {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.berzerk-stats .score-box {
+  padding: 10px 12px 8px;
+}
+
+.berzerk-stats .score-box strong {
+  font-size: 1.05rem;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+.berzerk-controls-card {
+  padding: 12px 14px;
+  border: 1px solid rgba(140, 245, 255, 0.15);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.045);
+}
+
+.berzerk-pad {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+  max-width: 202px;
+  margin-inline: auto;
+}
+
+.berzerk-pad-btn {
+  min-height: 42px;
+  border: 1px solid rgba(140, 245, 255, 0.24);
+  border-radius: 10px;
+  background: rgba(140, 245, 255, 0.07);
+  color: var(--paper);
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 800;
+  cursor: pointer;
+  touch-action: none;
+  user-select: none;
+}
+
+.berzerk-pad-btn:hover,
+.berzerk-pad-btn.is-active {
+  background: rgba(140, 245, 255, 0.22);
+  border-color: rgba(140, 245, 255, 0.55);
+}
+
+.berzerk-pad-btn:focus-visible {
+  outline: 3px solid var(--orange);
+  outline-offset: 2px;
+}
+
+.berzerk-pad-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.berzerk-pad-center {
+  display: grid;
+  place-items: center;
+  color: rgba(140, 245, 255, 0.65);
+  font-size: 0.78rem;
+}
+
+.berzerk-fire {
+  width: 100%;
+  min-height: 44px;
+  margin-top: 8px;
+  border: 0;
+  border-radius: 12px;
+  background: #ff5c8a;
+  color: #2b0714;
+  font: inherit;
+  font-size: 0.86rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  touch-action: none;
+  user-select: none;
+  box-shadow: 0 4px 0 #bd3862;
+}
+
+.berzerk-fire:hover {
+  background: #ff8aaa;
+}
+
+.berzerk-fire.is-active,
+.berzerk-fire:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 #bd3862;
+}
+
+.berzerk-fire:focus-visible {
+  outline: 3px solid var(--orange);
+  outline-offset: 2px;
+}
+
+.berzerk-fire:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.berzerk-legend-card {
+  padding: 12px 14px;
+  border: 1px solid rgba(140, 245, 255, 0.15);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.045);
+}
+
+.berzerk-legend-title {
+  margin: 0 0 7px;
+  color: rgba(247, 241, 227, 0.62);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.berzerk-legend {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px 8px;
+}
+
+.berzerk-legend span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+  color: rgba(247, 241, 227, 0.65);
+  font-size: 0.68rem;
+  font-weight: 700;
+}
+
+.berzerk-glyph {
+  display: block;
+  width: 18px;
+  height: 14px;
+  flex: 0 0 auto;
+  border-radius: 4px;
+}
+
+.berzerk-glyph.mark-hero { background: #d8fbff; }
+.berzerk-glyph.mark-robot { background: #ff7666; }
+.berzerk-glyph.mark-exit { background: #8bff9a; }
+.berzerk-glyph.mark-otto { background: #ffcf4d; }
+
+.berzerk-best {
+  margin: 0;
+  color: rgba(247, 241, 227, 0.65);
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+
+.berzerk-notes .section-head {
+  margin-bottom: clamp(24px, 3vw, 34px);
+}
+
+@media (max-width: 980px) {
+  .berzerk-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .berzerk-board-shell {
+    width: 100%;
+    max-width: 720px;
+    margin-inline: auto;
+  }
+
+  .berzerk-panel {
+    display: flex;
+    align-items: stretch;
+    width: 100%;
+    max-width: 480px;
+    margin-inline: auto;
+  }
+}
+
+@media (max-width: 720px) {
+  .berzerk-journey {
+    padding: 14px;
+  }
+
+  .berzerk-log {
+    max-height: 116px;
+  }
+
+  .berzerk-stats .score-box strong {
+    font-size: 1rem;
+  }
+
+  .berzerk-pad-btn {
+    min-height: 40px;
+  }
+}
+
+@media (max-width: 430px) {
+  .berzerk-board-shell .game-caption {
+    display: none;
+  }
+
+  .berzerk-journey {
+    padding: 12px;
+  }
+
+  .berzerk-journey h2 {
+    font-size: 1.1rem;
+  }
+
+  .berzerk-journey p {
+    margin-bottom: 9px;
+    font-size: 0.8rem;
+  }
+
+  .berzerk-terminal {
+    padding: 10px 11px;
+  }
+
+  .berzerk-log {
+    max-height: 104px;
+  }
+
+  .berzerk-line {
+    font-size: 0.76rem;
+  }
+
+  .berzerk-status-card {
+    padding: 11px;
+    gap: 9px;
+  }
+
+  .berzerk-status-card span:last-child {
+    font-size: 0.84rem;
+  }
+
+  .berzerk-stats {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .berzerk-stats .score-box {
+    padding: 6px 6px 5px;
+  }
+
+  .berzerk-stats .score-box span {
+    font-size: 0.6rem;
+    letter-spacing: 0.08em;
+  }
+
+  .berzerk-stats .score-box strong {
+    font-size: 0.86rem;
+  }
+
+  .berzerk-controls-card,
+  .berzerk-legend-card {
+    padding: 10px 11px;
+  }
+
+  .berzerk-pad {
+    max-width: 178px;
+    gap: 3px;
+  }
+
+  .berzerk-pad-btn {
+    min-height: 38px;
+  }
+
+  .berzerk-fire {
+    min-height: 40px;
+    font-size: 0.8rem;
+  }
+
+  .berzerk-legend span {
+    font-size: 0.62rem;
+  }
+
+  .berzerk-glyph {
+    width: 16px;
+    height: 12px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
