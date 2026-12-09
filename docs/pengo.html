@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en" data-title-key="meta.pengoTitle" data-description-key="meta.pengoDescription">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102b43">
+  <meta name="description" content="A small Pengo: push ice blocks through a frozen maze and crush the Sno-Bees.">
+  <title>Pengo, but small — Wild Lightweight Mini-Game Creation</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
+
+  <header class="site-header">
+    <div class="header-inner wrap">
+      <a class="brand" href="index.html" aria-label="Wild Lightweight Mini-Game Creation">
+        <span class="brand-mark" aria-hidden="true">W</span>
+        <span class="brand-name">wild<br><span>mini</span></span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <a href="games.html" class="is-active" data-i18n="nav.games">Games</a>
+        <a href="index.html#log" data-i18n="nav.log">Recreation log</a>
+        <a href="index.html#notes" data-i18n="nav.notes">Design notes</a>
+        <a href="index.html#assets" data-i18n="nav.assets">Assets</a>
+        <a href="index.html#maker" data-i18n="nav.about">About</a>
+      </nav>
+
+      <button id="lang-toggle" class="lang-toggle" type="button" aria-label="Switch to Chinese">
+        <span aria-hidden="true">中文</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="section play-section pengo-play" id="play">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker" data-i18n="pengo.kicker">Recreation 75</p>
+          <h1 data-i18n="pengo.title">Pengo, but small</h1>
+          <p class="section-lede" data-i18n="pengo.lead">Push the ice, crush the Sno-Bees, and clear a tiny frozen maze.</p>
+        </div>
+
+        <div class="game-layout pengo-layout">
+          <div class="game-board pengo-board-shell">
+            <div class="pengo-board-wrap">
+              <canvas id="pengo-canvas" class="pengo-canvas" width="720" height="640" tabindex="0" role="img" aria-label="Pengo ice maze. Ice blocks, the diamond block, Pengo, and the Sno-Bees." data-i18n-aria-label="pengo.boardLabel"></canvas>
+            </div>
+
+            <div id="pengo-journey" class="pengo-journey">
+              <span class="pengo-journey-kicker" data-i18n="pengo.journeyKicker">A small ice maze</span>
+              <h2 id="pengo-journey-title">A small ice maze</h2>
+              <p id="pengo-journey-text">Move with Arrows or WASD. Walk into an ice block to push it; it slides until it hits a wall or another block. Any Sno-Bee in the path is crushed. The diamond block is worth extra points. Clear three rounds without letting the Sno-Bees touch you.</p>
+              <div class="pengo-journey-actions">
+                <button id="pengo-journey-next" class="button button-primary" type="button" data-i18n="pengo.enterIce">Enter the ice</button>
+              </div>
+            </div>
+
+            <div class="pengo-terminal">
+              <div id="pengo-log" class="pengo-log" role="log" aria-label="Ice maze log" aria-live="polite" data-i18n-aria-label="pengo.logLabel"></div>
+            </div>
+
+            <p class="game-caption" data-i18n="pengo.caption">Arrows / WASD move and push · R new game.</p>
+          </div>
+
+          <aside class="game-panel pengo-panel">
+            <div class="pengo-status-card">
+              <span class="pengo-status-dot" id="pengo-status-dot" aria-hidden="true"></span>
+              <span id="pengo-status-text" aria-live="polite">Ready. Enter the ice.</span>
+            </div>
+
+            <div class="score-row pengo-stats">
+              <div class="score-box">
+                <span data-i18n="pengo.score">Score</span>
+                <strong id="pengo-score">0</strong>
+              </div>
+              <div class="score-box">
+                <span data-i18n="pengo.round">Round</span>
+                <strong id="pengo-round">1 / 3</strong>
+              </div>
+              <div class="score-box">
+                <span data-i18n="pengo.lives">Lives</span>
+                <strong id="pengo-lives">3</strong>
+              </div>
+              <div class="score-box">
+                <span data-i18n="pengo.enemies">Sno-Bees</span>
+                <strong id="pengo-enemies">3</strong>
+              </div>
+            </div>
+
+            <div class="pengo-controls-card">
+              <div class="pengo-pad" role="group" aria-label="Move and push" data-i18n-aria-label="pengo.dpadLabel">
+                <span></span>
+                <button class="pengo-pad-btn" type="button" data-pengo-move="0,-1" aria-label="Move up" data-i18n-aria-label="pengo.dir.north">↑</button>
+                <span></span>
+                <button class="pengo-pad-btn" type="button" data-pengo-move="-1,0" aria-label="Move left" data-i18n-aria-label="pengo.dir.west">←</button>
+                <span class="pengo-pad-center" aria-hidden="true">✦</span>
+                <button class="pengo-pad-btn" type="button" data-pengo-move="1,0" aria-label="Move right" data-i18n-aria-label="pengo.dir.east">→</button>
+                <span></span>
+                <button class="pengo-pad-btn" type="button" data-pengo-move="0,1" aria-label="Move down" data-i18n-aria-label="pengo.dir.south">↓</button>
+                <span></span>
+              </div>
+              <p class="pengo-push-hint" data-i18n="pengo.pushHint">Move into a block to push it.</p>
+            </div>
+
+            <div class="pengo-legend-card">
+              <p class="pengo-legend-title" data-i18n="pengo.legendTitle">Legend</p>
+              <div class="pengo-legend">
+                <span><b class="pengo-glyph pengo"></b><span data-i18n="pengo.legendPengo">Pengo</span></span>
+                <span><b class="pengo-glyph sno-bee"></b><span data-i18n="pengo.legendSnoBee">Sno-Bee</span></span>
+                <span><b class="pengo-glyph block"></b><span data-i18n="pengo.legendBlock">Ice block</span></span>
+                <span><b class="pengo-glyph diamond"></b><span data-i18n="pengo.legendDiamond">Diamond</span></span>
+              </div>
+            </div>
+
+            <p class="pengo-best" id="pengo-best">Best —</p>
+
+            <div class="game-actions">
+              <button id="pengo-new" class="button button-primary" type="button" data-i18n="pengo.newGame">New game</button>
+            </div>
+
+            <p class="game-hint" data-i18n="pengo.controls">Move with Arrows or WASD. Walk into a block to push it; it slides until it hits a wall or another block. Crush every Sno-Bee. R new game.</p>
+            <p class="game-hint" data-i18n="pengo.touch">Touch: hold a direction to move. Moving into a block pushes it.</p>
+            <p class="game-note" data-i18n="pengo.note">The best final score is stored only in your browser.</p>
+            <p class="game-next"><a class="text-link" href="mappy.html" data-i18n="pengo.nextMappy">Also try Mappy →</a></p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap pengo-notes" id="notes">
+      <div class="section-head">
+        <p class="kicker" data-i18n="pengo.notesKicker">Prototype notes</p>
+        <h2 data-i18n="pengo.notesTitle">What this one is teaching me</h2>
+        <p class="section-lede" data-i18n="pengo.notesLead">Two lessons from a maze where the walls are also ammunition.</p>
+      </div>
+
+      <div class="note-grid">
+        <article class="note-card">
+          <span class="note-index">01</span>
+          <h3 data-i18n="pengo.note1Title">A push is a whole plan</h3>
+          <p data-i18n="pengo.note1Text">The block travels farther than the penguin. The best move clears a lane and still leaves an escape.</p>
+        </article>
+        <article class="note-card">
+          <span class="note-index">02</span>
+          <h3 data-i18n="pengo.note2Title">The maze is the ammunition</h3>
+          <p data-i18n="pengo.note2Text">Every block is both a wall and a projectile. Pushing one changes the board for you and the Sno-Bees.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p data-i18n="footer.note">This site is built with plain HTML, CSS, and JavaScript. No trackers, no build step. The games can use anything.</p>
+      <p><a href="https://github.com/YouKaiGhost/Wild-lightweight-mini-game-creation" data-i18n="footer.repo">Source on GitHub</a> · <a href="games.html" data-i18n="footer.games">All games</a> · <a id="footer-assets-link" href="https://github.com/YouKaiGhost/Wild-lightweight-mini-game-creation/blob/main/assets/README.md" data-i18n="footer.assets">Assets guide</a> · <span data-i18n="footer.license">MIT licensed. Take what is useful.</span></p>
+    </div>
+  </footer>
+
+  <noscript>
+    <p class="noscript">This demo needs JavaScript for the game and the language toggle. / 本 demo 需要 JavaScript 才能运行游戏和切换语言。</p>
+  </noscript>
+
+  <script src="i18n.js"></script>
+  <script src="pengo-core.js"></script>
+  <script src="pengo.js"></script>
+</body>
+</html>
