@@ -8,19 +8,19 @@
 - **工期标记：** `XS` = 一个下午；`S` = 一两天；`M` = 三到五天；`L` = 先别碰。
 - **年份：** 发行年或最早可考年份的近似值，只用来标记年代，不是发行数据库。
 - **这份清单之前已经做过：** 贪吃蛇、乒乓、记忆翻牌、打砖块、中国象棋、国际象棋、扫雷、2048、俄罗斯方块、四子棋、台球、围棋、五子棋、跳一跳、小恐龙、吃豆人、太空侵略者、推箱子、数独、割绳子。
-- **从这份清单里做出来的：** [珠玑妙算](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/mastermind.html)、[小行星](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/asteroids.html)、[Q*bert](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/qbert.html)、[管道梦](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/pipe-dream.html)、[柠檬水摊](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/lemonade.html)、[青蛙过河](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/frogger.html)、[淘金者](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/lode-runner.html)、[疯狂弹珠](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/marble-madness.html)、[炸弹人](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/bomberman.html)、[登月舱](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/lunar-lander.html)、[寻找 Wumpus](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/wumpus.html)、[十五数码](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/15-puzzle.html)、[黑白棋](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/othello.html)、[马里奥医生](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/dr-mario.html)、[滚石](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/boulder.html)、[点格棋](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/dots.html)、[导弹指挥官](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/missile.html)、[西洋跳棋](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/checkers.html)、[骑士对决](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/joust.html)、[芯片挑战](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/chips.html)、[尼姆游戏](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/nim.html)、[海战棋](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/battleship.html)、[蜈蚣](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/centipede.html)、[纸牌接龙](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/klondike.html)、[越野摩托](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/excitebike.html)、[关灯游戏](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/lights-out.html)、[井字棋](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/tic-tac-toe.html)、[生命游戏](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/life.html)、[同色消除](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/samegame.html)、[打鸭子](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/duck-hunt.html)、[坦克](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/tank.html)、[田径](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/track.html)、[麻将接龙](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/mahjong.html)、[拳无虚发](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/punch-out.html)、[救援直升机](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/choplifter.html)、[汉谟拉比](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/hammurabi.html)、[Klax](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/klax.html)、[间谍猎人](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/spy-hunter.html)、[太空大战](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/spacewar.html)、[泡泡龙](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/bubble-bobble.html)、[打砖块进阶](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/arkanoid.html)、[Columns](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/columns.html)、[机器人 2084](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/robotron.html)、[泡泡龙益智](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/puzzle-bobble.html)、[俄勒冈之旅](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/oregon-trail.html)、[魔法气泡](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/puyo-puyo.html)、[Zork](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/zork.html)、[Rogue](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/rogue.html)、[挖地小子](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/dig-dug.html)、[光轮](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/tron.html)、[送报男孩](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/paperboy.html) 和 [汉堡时间](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/burger-time.html)。下面表格里对应的行标了**已做**；快速推荐现在只列还没做的。
+- **从这份清单里做出来的：** [珠玑妙算](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/mastermind.html)、[小行星](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/asteroids.html)、[Q*bert](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/qbert.html)、[管道梦](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/pipe-dream.html)、[柠檬水摊](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/lemonade.html)、[青蛙过河](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/frogger.html)、[淘金者](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/lode-runner.html)、[疯狂弹珠](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/marble-madness.html)、[炸弹人](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/bomberman.html)、[登月舱](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/lunar-lander.html)、[寻找 Wumpus](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/wumpus.html)、[十五数码](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/15-puzzle.html)、[黑白棋](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/othello.html)、[马里奥医生](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/dr-mario.html)、[滚石](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/boulder.html)、[点格棋](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/dots.html)、[导弹指挥官](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/missile.html)、[西洋跳棋](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/checkers.html)、[骑士对决](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/joust.html)、[芯片挑战](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/chips.html)、[尼姆游戏](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/nim.html)、[海战棋](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/battleship.html)、[蜈蚣](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/centipede.html)、[纸牌接龙](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/klondike.html)、[越野摩托](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/excitebike.html)、[关灯游戏](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/lights-out.html)、[井字棋](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/tic-tac-toe.html)、[生命游戏](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/life.html)、[同色消除](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/samegame.html)、[打鸭子](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/duck-hunt.html)、[坦克](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/tank.html)、[田径](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/track.html)、[麻将接龙](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/mahjong.html)、[拳无虚发](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/punch-out.html)、[救援直升机](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/choplifter.html)、[汉谟拉比](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/hammurabi.html)、[Klax](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/klax.html)、[间谍猎人](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/spy-hunter.html)、[太空大战](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/spacewar.html)、[泡泡龙](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/bubble-bobble.html)、[打砖块进阶](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/arkanoid.html)、[Columns](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/columns.html)、[机器人 2084](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/robotron.html)、[泡泡龙益智](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/puzzle-bobble.html)、[俄勒冈之旅](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/oregon-trail.html)、[魔法气泡](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/puyo-puyo.html)、[Zork](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/zork.html)、[Rogue](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/rogue.html)、[挖地小子](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/dig-dug.html)、[光轮](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/tron.html)、[送报男孩](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/paperboy.html)、[汉堡时间](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/burger-time.html) 和 [保卫者](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/defender.html)。下面表格里对应的行标了**已做**；快速推荐现在只列还没做的。
 
 ## 快速推荐：剩下的最强点子
 
 | 选择 | 年份 | 能学到什么新东西 | 工期 |
 | --- | --- | --- | --- |
-| **保卫者（Defender）** | 1981 | 滚动射击、雷达和救援压力。 | M |
 | **快乐猫（Mappy）** | 1983 | 垂直追逐、蹦床和门的路线。 | M |
 | **企鹅推冰（Pengo）** | 1982 | 方块推动和敌人路线。 | S |
 | **大破坏（Rampage）** | 1986 | 建筑破坏和共享生命。 | S |
 | **疯狂机器人（Berzerk）** | 1980 | 逐房间追逐、机器人火力和逃离迷宫。 | S |
+| **星堡（Star Castle）** | 1980 | 旋转护盾和瞄准射击。 | S |
 
-清单又清空了。如果只做一款：**保卫者**的雷达射击最完整。如果想要蹦床追逐：**快乐猫**。如果想要砸东西：**大破坏**。
+清单又清空了。如果只做一款：**快乐猫**的蹦床追逐最完整。如果想要推块迷宫：**企鹅推冰**。如果想要砸东西：**大破坏**。
 
 ## 1. 一屏街机动作
 
@@ -32,6 +32,7 @@
 | **登月舱（Lunar Lander）**（1979，已做） | 旋转、烧燃料、轻轻落地。 | 重力、燃料，以及“宽容但公平”的着陆判定。 | S |
 | **导弹指挥官（Missile Command）**（1980，已做） | 点击拦截点，拦住落向城市的弹道。 | 压力下的目标选择和有限弹药。 | S |
 | **蜈蚣（Centipede）**（1980，已做） | 在蘑菇地里射击一条会分节的蜈蚣。 | 跟随路径的身体和会变化的场地。 | M |
+| **星堡（Star Castle）**（1980） | 穿过旋转护盾的缺口，击破核心。 | 旋转护盾和角度判断。 | S |
 | **疯狂机器人（Berzerk）**（1980） | 穿过一间间机器人房间，躲开子弹并逃出迷宫。 | 房间切换和射击追逐。 | S |
 | **青蛙过河（Frogger）**（1981，已做） | 先跳过车流，再踩木头过河。 | 移动车道、安全区和碰撞窗口。 | S |
 | **Q*bert**（1982，已做） | 在等距金字塔上斜跳，把每块砖都踩变色。 | 等距移动和逐格状态。 | M |
@@ -40,7 +41,7 @@
 | **炸弹人（Bomberman）**（1983，已做） | 放炸弹、炸墙、把敌人卷进连锁爆炸。 | 网格爆炸和连锁反应。 | M |
 | **疯狂弹珠（Marble Madness）**（1984，已做） | 让弹珠滚过等距斜坡和落差。 | 摩擦、斜坡和滚动动量。 | M |
 | **泡泡龙（Bubble Bobble）**（1986，已做） | 吐泡泡、困住敌人、再戳破。 | 投射物捕获和清房间循环。 | M |
-| **保卫者（Defender）**（1981） | 驾驶滚动射击飞船，读雷达，救回人类。 | 雷达意识和救援压力。 | M |
+| **保卫者（Defender）**（1981，已做） | 驾驶滚动射击飞船，读雷达，救回人类。 | 雷达意识和救援压力。 | M |
 | **挖地小子（Dig Dug）**（1982，已做） | 挖隧道、给敌人充气，把它们引进陷阱。 | 地形改变和敌人路线。 | S |
 | **光轮（Tron / Light Cycles）**（1982，已做） | 把光轮变成墙，在竞技场里活下来。 | 轨迹碰撞和竞技场压力。 | S/M |
 | **汉堡时间（BurgerTime）**（1982，已做） | 走过食材，把它们从平台上一层层踩下去。 | 平台迷宫和食材堆叠。 | M |
@@ -111,9 +112,9 @@
 
 ## 按心情挑
 
-- **想要动起来：** 保卫者。
+- **想要动起来：** 星堡。
 - **想要解谜：** 企鹅推冰。
-- **想要新界面：** 快乐猫。
+- **想要蹦床追逐：** 快乐猫。
 - **想要快速完成：** 企鹅推冰。
 - **想要破坏：** 大破坏。
 - **想要逐房间推进：** 疯狂机器人。
@@ -122,7 +123,7 @@
 
 | 已有系统 | 做过的游戏 | 可以支撑 |
 | --- | --- | --- |
-| 固定步物理 | 乒乓、打砖块、太空侵略者、割绳子、小行星、青蛙过河、登月舱、疯狂弹珠、导弹指挥官、骑士对决、越野摩托、打鸭子、田径、救援直升机、机器人 2084、打砖块进阶、送报男孩 | 保卫者 |
+| 固定步物理 | 乒乓、打砖块、太空侵略者、割绳子、小行星、青蛙过河、登月舱、疯狂弹珠、导弹指挥官、骑士对决、越野摩托、打鸭子、田径、救援直升机、机器人 2084、打砖块进阶、送报男孩、保卫者 | 星堡 |
 | 网格和瓦片地图 | 扫雷、推箱子、2048、俄罗斯方块、Q*bert、管道梦、淘金者、炸弹人、滚石、马里奥医生、芯片挑战、同色消除、麻将接龙、泡泡龙益智、汉堡时间 | Mappy、Pengo、疯狂机器人 |
 | 回合制 AI | 国际象棋、中国象棋、围棋、五子棋、四子棋、黑白棋、西洋跳棋、海战棋、尼姆游戏、井字棋 | 暂无开放点子；未来的战术游戏 |
 | 下落和堆叠 | 俄罗斯方块、2048、马里奥医生、Columns | 暂无开放点子；这一类已经比较完整 |
@@ -138,18 +139,19 @@
 | 轨迹墙和竞技场生存 | 光轮 | 未来的光轮游戏 |
 | 滚动车道和时机 | 送报男孩 | 未来的送达或跑酷游戏 |
 | 平台迷宫和食材下落 | 汉堡时间 | 未来的攀爬或堆叠游戏 |
+| 雷达和救援路线 | 保卫者 | 未来的雷达或护送游戏 |
 
 最快的做法通常是 **一个新系统 + 两个复用系统**。例如：海战棋是隐藏网格 + 搜索/锁定 AI + 舰队放置界面；蜈蚣是跟随路径的身体 + 蘑菇场 + 波次生成。
 
 ## 建议的下一组顺序
 
-1. **保卫者（Defender）**——M。滚动射击、雷达和救援压力。
-2. **快乐猫（Mappy）**——M。蹦床、开门和垂直追逐。
-3. **企鹅推冰（Pengo）**——S。推冰块并引导敌人。
-4. **大破坏（Rampage）**——S。爬楼并砸毁城市。
-5. **疯狂机器人（Berzerk）**——S。逐房间躲子弹并逃离迷宫。
+1. **快乐猫（Mappy）**——M。蹦床、开门和垂直追逐。
+2. **企鹅推冰（Pengo）**——S。推冰块并引导敌人。
+3. **大破坏（Rampage）**——S。爬楼并砸毁城市。
+4. **疯狂机器人（Berzerk）**——S。逐房间躲子弹并逃离迷宫。
+5. **星堡（Star Castle）**——S。穿过旋转护盾的缺口。
 
-这组经过带雷达的滚动射击、蹦床追逐、推块迷宫、城市破坏攀爬和逐房间的机器人迷宫。
+这组经过蹦床追逐、推块迷宫、城市破坏攀爬、逐房间的机器人迷宫和旋转护盾对决。
 
 ## 先别从这些开始
 
