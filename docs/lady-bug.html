@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en" data-title-key="meta.ladyBugTitle" data-description-key="meta.ladyBugDescription">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#160a16">
+  <meta name="description" content="A small Lady Bug: collect flowers in a maze where the gates rotate and the bugs chase.">
+  <title>Lady Bug, but small — Wild Lightweight Mini-Game Creation</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
+
+  <header class="site-header">
+    <div class="header-inner wrap">
+      <a class="brand" href="index.html" aria-label="Wild Lightweight Mini-Game Creation">
+        <span class="brand-mark" aria-hidden="true">W</span>
+        <span class="brand-name">wild<br><span>mini</span></span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <a href="games.html" class="is-active" data-i18n="nav.games">Games</a>
+        <a href="index.html#log" data-i18n="nav.log">Recreation log</a>
+        <a href="index.html#notes" data-i18n="nav.notes">Design notes</a>
+        <a href="index.html#assets" data-i18n="nav.assets">Assets</a>
+        <a href="index.html#maker" data-i18n="nav.about">About</a>
+      </nav>
+
+      <button id="lang-toggle" class="lang-toggle" type="button" aria-label="Switch to Chinese">
+        <span aria-hidden="true">中文</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="section play-section lady-bug-play" id="play">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker" data-i18n="ladybug.kicker">Recreation 81</p>
+          <h1 data-i18n="ladybug.title">Lady Bug, but small</h1>
+          <p class="section-lede" data-i18n="ladybug.lead">Collect every flower in a maze where the doors rotate and the bugs are always hungry.</p>
+        </div>
+
+        <div class="game-layout lady-bug-layout">
+          <div class="game-board lady-bug-board-shell">
+            <div class="lady-bug-board-wrap">
+              <canvas id="lady-bug-canvas" class="lady-bug-canvas" width="720" height="640" tabindex="0" role="img" aria-label="Lady Bug maze. Hedges, rotating gates, flowers, the ladybug, and chasing bugs." data-i18n-aria-label="ladybug.boardLabel"></canvas>
+            </div>
+
+            <div id="lady-bug-journey" class="lady-bug-journey">
+              <span class="lady-bug-journey-kicker" data-i18n="ladybug.journeyKicker">A garden with revolving doors</span>
+              <h2 id="lady-bug-journey-title">Collect the flowers</h2>
+              <p id="lady-bug-journey-text">Move with Arrows or WASD. The three center gates rotate open and closed; time your route through them. Collect every flower to clear the round. Bugs chase you through the maze. Three rounds. Three lives.</p>
+              <div class="lady-bug-journey-actions">
+                <button id="lady-bug-journey-next" class="button button-primary" type="button" data-i18n="ladybug.enterGarden">Enter the garden</button>
+              </div>
+            </div>
+
+            <div class="lady-bug-terminal">
+              <div id="lady-bug-log" class="lady-bug-log" role="log" aria-label="Garden log" aria-live="polite" data-i18n-aria-label="ladybug.logLabel"></div>
+            </div>
+
+            <p class="game-caption" data-i18n="ladybug.caption">Arrows / WASD move · R new game.</p>
+          </div>
+
+          <aside class="game-panel lady-bug-panel">
+            <div class="lady-bug-status-card">
+              <span class="lady-bug-status-dot" id="lady-bug-status-dot" aria-hidden="true"></span>
+              <span id="lady-bug-status-text" aria-live="polite">Ready. Enter the garden.</span>
+            </div>
+
+            <div class="score-row lady-bug-stats">
+              <div class="score-box">
+                <span data-i18n="ladybug.score">Score</span>
+                <strong id="lady-bug-score">0</strong>
+              </div>
+              <div class="score-box">
+                <span data-i18n="ladybug.roundStat">Round</span>
+                <strong id="lady-bug-round">1 / 3</strong>
+              </div>
+              <div class="score-box">
+                <span data-i18n="ladybug.livesStat">Lives</span>
+                <strong id="lady-bug-lives">3</strong>
+              </div>
+              <div class="score-box">
+                <span data-i18n="ladybug.flowersStat">Flowers</span>
+                <strong id="lady-bug-flowers">52</strong>
+              </div>
+            </div>
+
+            <div class="lady-bug-controls-card">
+              <div class="lady-bug-pad" role="group" aria-label="Move" data-i18n-aria-label="ladybug.dpadLabel">
+                <span></span>
+                <button class="lady-bug-pad-btn" type="button" data-lady-bug-move="0,-1" aria-label="Move up" data-i18n-aria-label="ladybug.dir.north">↑</button>
+                <span></span>
+                <button class="lady-bug-pad-btn" type="button" data-lady-bug-move="-1,0" aria-label="Move left" data-i18n-aria-label="ladybug.dir.west">←</button>
+                <span class="lady-bug-pad-center" aria-hidden="true">✦</span>
+                <button class="lady-bug-pad-btn" type="button" data-lady-bug-move="1,0" aria-label="Move right" data-i18n-aria-label="ladybug.dir.east">→</button>
+                <span></span>
+                <button class="lady-bug-pad-btn" type="button" data-lady-bug-move="0,1" aria-label="Move down" data-i18n-aria-label="ladybug.dir.south">↓</button>
+                <span></span>
+              </div>
+              <p class="lady-bug-gate-note" data-i18n="ladybug.gateNote">The three gates rotate on a four-second cycle.</p>
+            </div>
+
+            <div class="lady-bug-legend-card">
+              <p class="lady-bug-legend-title" data-i18n="ladybug.legendTitle">Legend</p>
+              <div class="lady-bug-legend">
+                <span><b class="lady-bug-glyph mark-hero"></b><span data-i18n="ladybug.legendHero">Ladybug</span></span>
+                <span><b class="lady-bug-glyph mark-flower"></b><span data-i18n="ladybug.legendFlower">Flower</span></span>
+                <span><b class="lady-bug-glyph mark-gate"></b><span data-i18n="ladybug.legendGate">Gate</span></span>
+                <span><b class="lady-bug-glyph mark-bug"></b><span data-i18n="ladybug.legendBug">Bug</span></span>
+              </div>
+            </div>
+
+            <p class="lady-bug-best" id="lady-bug-best">Best —</p>
+
+            <div class="game-actions">
+              <button id="lady-bug-new" class="button button-primary" type="button" data-i18n="ladybug.newGame">New game</button>
+            </div>
+
+            <p class="game-hint" data-i18n="ladybug.controls">Move with Arrows or WASD. Collect every flower to clear the round. The three center gates open and close on a cycle; bugs chase you through the maze. R new game.</p>
+            <p class="game-hint" data-i18n="ladybug.touch">Touch: hold a direction to move.</p>
+            <p class="game-note" data-i18n="ladybug.note">The best final score is stored only in your browser.</p>
+            <p class="game-next"><a class="text-link" href="qix.html" data-i18n="ladybug.nextQix">Also try Qix →</a></p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap lady-bug-notes" id="notes">
+      <div class="section-head">
+        <p class="kicker" data-i18n="ladybug.notesKicker">Prototype notes</p>
+        <h2 data-i18n="ladybug.notesTitle">What this one is teaching me</h2>
+        <p class="section-lede" data-i18n="ladybug.notesLead">Two lessons from a maze where the doors are also a clock.</p>
+      </div>
+
+      <div class="note-grid">
+        <article class="note-card">
+          <span class="note-index">01</span>
+          <h3 data-i18n="ladybug.note1Title">The gate is a rhythm</h3>
+          <p data-i18n="ladybug.note1Text">A rotating door turns a shortcut into a timing decision. The maze is not just where you can go; it is when you can go there.</p>
+        </article>
+        <article class="note-card">
+          <span class="note-index">02</span>
+          <h3 data-i18n="ladybug.note2Title">Every flower is a route</h3>
+          <p data-i18n="ladybug.note2Text">Collecting in a neat sweep is efficient until a bug cuts the line. The route is always a negotiation between the flowers left and the bugs behind.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p data-i18n="footer.note">This site is built with plain HTML, CSS, and JavaScript. No trackers, no build step. The games can use anything.</p>
+      <p><a href="https://github.com/YouKaiGhost/Wild-lightweight-mini-game-creation" data-i18n="footer.repo">Source on GitHub</a> · <a href="games.html" data-i18n="footer.games">All games</a> · <a id="footer-assets-link" href="https://github.com/YouKaiGhost/Wild-lightweight-mini-game-creation/blob/main/assets/README.md" data-i18n="footer.assets">Assets guide</a> · <span data-i18n="footer.license">MIT licensed. Take what is useful.</span></p>
+    </div>
+  </footer>
+
+  <noscript>
+    <p class="noscript">This demo needs JavaScript for the game and the language toggle. / 本 demo 需要 JavaScript 才能运行游戏和切换语言。</p>
+  </noscript>
+
+  <script src="i18n.js"></script>
+  <script src="lady-bug-core.js"></script>
+  <script src="lady-bug.js"></script>
+</body>
+</html>
