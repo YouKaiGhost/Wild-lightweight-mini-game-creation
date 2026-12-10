@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en" data-title-key="meta.solarFoxTitle" data-description-key="meta.solarFoxDescription">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#160f08">
+  <meta name="description" content="A small Solar Fox: sweep a grid of stars while smooth-moving foxes fire back.">
+  <title>Solar Fox, but small — Wild Lightweight Mini-Game Creation</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
+
+  <header class="site-header">
+    <div class="header-inner wrap">
+      <a class="brand" href="index.html" aria-label="Wild Lightweight Mini-Game Creation">
+        <span class="brand-mark" aria-hidden="true">W</span>
+        <span class="brand-name">wild<br><span>mini</span></span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <a href="games.html" class="is-active" data-i18n="nav.games">Games</a>
+        <a href="index.html#log" data-i18n="nav.log">Recreation log</a>
+        <a href="index.html#notes" data-i18n="nav.notes">Design notes</a>
+        <a href="index.html#assets" data-i18n="nav.assets">Assets</a>
+        <a href="index.html#maker" data-i18n="nav.about">About</a>
+      </nav>
+
+      <button id="lang-toggle" class="lang-toggle" type="button" aria-label="Switch to Chinese">
+        <span aria-hidden="true">中文</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="section play-section solar-fox-play" id="play">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker" data-i18n="solarfox.kicker">Recreation 79</p>
+          <h1 data-i18n="solarfox.title">Solar Fox, but small</h1>
+          <p class="section-lede" data-i18n="solarfox.lead">Sweep a grid of stars while smooth-moving foxes cut across the lanes and fire back.</p>
+        </div>
+
+        <div class="game-layout solar-fox-layout">
+          <div class="game-board solar-fox-board-shell">
+            <div class="solar-fox-board-wrap">
+              <canvas id="solar-fox-canvas" class="solar-fox-canvas" width="720" height="640" tabindex="0" role="img" aria-label="Solar Fox grid. A ship, a field of stars, smooth-moving foxes, and their shots." data-i18n-aria-label="solarfox.boardLabel"></canvas>
+            </div>
+
+            <div id="solar-fox-journey" class="solar-fox-journey">
+              <span class="solar-fox-journey-kicker" data-i18n="solarfox.journeyKicker">A grid with teeth</span>
+              <h2 id="solar-fox-journey-title">Collect every star</h2>
+              <p id="solar-fox-journey-text">Move with Arrows or WASD; your last direction is your aim. Hold Space to fire. Collect every star to clear the wave. Foxes cross the grid and shoot; you can shoot them back, or cancel their shots. Clear three waves. Three lives.</p>
+              <div class="solar-fox-journey-actions">
+                <button id="solar-fox-journey-next" class="button button-primary" type="button" data-i18n="solarfox.enterGrid">Enter the grid</button>
+              </div>
+            </div>
+
+            <div class="solar-fox-terminal">
+              <div id="solar-fox-log" class="solar-fox-log" role="log" aria-label="Wave log" aria-live="polite" data-i18n-aria-label="solarfox.logLabel"></div>
+            </div>
+
+            <p class="game-caption" data-i18n="solarfox.caption">Arrows / WASD move and aim · Space fire · R new game.</p>
+          </div>
+
+          <aside class="game-panel solar-fox-panel">
+            <div class="solar-fox-status-card">
+              <span class="solar-fox-status-dot" id="solar-fox-status-dot" aria-hidden="true"></span>
+              <span id="solar-fox-status-text" aria-live="polite">Ready. Enter the grid.</span>
+            </div>
+
+            <div class="score-row solar-fox-stats">
+              <div class="score-box">
+                <span data-i18n="solarfox.score">Score</span>
+                <strong id="solar-fox-score">0</strong>
+              </div>
+              <div class="score-box">
+                <span data-i18n="solarfox.waveStat">Wave</span>
+                <strong id="solar-fox-wave">1 / 3</strong>
+              </div>
+              <div class="score-box">
+                <span data-i18n="solarfox.livesStat">Lives</span>
+                <strong id="solar-fox-lives">3</strong>
+              </div>
+              <div class="score-box">
+                <span data-i18n="solarfox.starsStat">Stars</span>
+                <strong id="solar-fox-stars">53</strong>
+              </div>
+            </div>
+
+            <div class="solar-fox-controls-card">
+              <div class="solar-fox-pad" role="group" aria-label="Move and aim" data-i18n-aria-label="solarfox.dpadLabel">
+                <span></span>
+                <button class="solar-fox-pad-btn" type="button" data-solar-fox-move="0,-1" aria-label="Move or aim up" data-i18n-aria-label="solarfox.dir.north">↑</button>
+                <span></span>
+                <button class="solar-fox-pad-btn" type="button" data-solar-fox-move="-1,0" aria-label="Move or aim left" data-i18n-aria-label="solarfox.dir.west">←</button>
+                <span class="solar-fox-pad-center" aria-hidden="true">✦</span>
+                <button class="solar-fox-pad-btn" type="button" data-solar-fox-move="1,0" aria-label="Move or aim right" data-i18n-aria-label="solarfox.dir.east">→</button>
+                <span></span>
+                <button class="solar-fox-pad-btn" type="button" data-solar-fox-move="0,1" aria-label="Move or aim down" data-i18n-aria-label="solarfox.dir.south">↓</button>
+                <span></span>
+              </div>
+              <button id="solar-fox-fire" class="solar-fox-fire" type="button" data-i18n="solarfox.fire">Fire</button>
+            </div>
+
+            <div class="solar-fox-legend-card">
+              <p class="solar-fox-legend-title" data-i18n="solarfox.legendTitle">Legend</p>
+              <div class="solar-fox-legend">
+                <span><b class="solar-fox-glyph mark-ship"></b><span data-i18n="solarfox.legendShip">Ship</span></span>
+                <span><b class="solar-fox-glyph mark-star"></b><span data-i18n="solarfox.legendStar">Star</span></span>
+                <span><b class="solar-fox-glyph mark-fox"></b><span data-i18n="solarfox.legendFox">Solar fox</span></span>
+                <span><b class="solar-fox-glyph mark-shot"></b><span data-i18n="solarfox.legendShot">Fox shot</span></span>
+              </div>
+            </div>
+
+            <p class="solar-fox-best" id="solar-fox-best">Best —</p>
+
+            <div class="game-actions">
+              <button id="solar-fox-new" class="button button-primary" type="button" data-i18n="solarfox.newGame">New game</button>
+            </div>
+
+            <p class="game-hint" data-i18n="solarfox.controls">Move with Arrows or WASD; your last direction is your aim. Hold Space to fire. Collect every star to clear the wave; shoot foxes or cancel their shots. Clear three waves. R new game.</p>
+            <p class="game-hint" data-i18n="solarfox.touch">Touch: hold a direction to move or aim, and hold Fire to shoot.</p>
+            <p class="game-note" data-i18n="solarfox.note">The best final score is stored only in your browser.</p>
+            <p class="game-next"><a class="text-link" href="star-castle.html" data-i18n="solarfox.nextStarCastle">Also try Star Castle →</a></p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap solar-fox-notes" id="notes">
+      <div class="section-head">
+        <p class="kicker" data-i18n="solarfox.notesKicker">Prototype notes</p>
+        <h2 data-i18n="solarfox.notesTitle">What this one is teaching me</h2>
+        <p class="section-lede" data-i18n="solarfox.notesLead">Two lessons from a star field that rewards greed and punishes standing still.</p>
+      </div>
+
+      <div class="note-grid">
+        <article class="note-card">
+          <span class="note-index">01</span>
+          <h3 data-i18n="solarfox.note1Title">The grid is the clock</h3>
+          <p data-i18n="solarfox.note1Text">Every star you leave is another reason to cross an open lane. The collection route and the dodging route keep arguing with each other.</p>
+        </article>
+        <article class="note-card">
+          <span class="note-index">02</span>
+          <h3 data-i18n="solarfox.note2Title">Two kinds of motion</h3>
+          <p data-i18n="solarfox.note2Text">You move one cell at a time; the foxes move smoothly through the same space. The mismatch is the whole game: their paths are readable, but never quite on your beat.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p data-i18n="footer.note">This site is built with plain HTML, CSS, and JavaScript. No trackers, no build step. The games can use anything.</p>
+      <p><a href="https://github.com/YouKaiGhost/Wild-lightweight-mini-game-creation" data-i18n="footer.repo">Source on GitHub</a> · <a href="games.html" data-i18n="footer.games">All games</a> · <a id="footer-assets-link" href="https://github.com/YouKaiGhost/Wild-lightweight-mini-game-creation/blob/main/assets/README.md" data-i18n="footer.assets">Assets guide</a> · <span data-i18n="footer.license">MIT licensed. Take what is useful.</span></p>
+    </div>
+  </footer>
+
+  <noscript>
+    <p class="noscript">This demo needs JavaScript for the game and the language toggle. / 本 demo 需要 JavaScript 才能运行游戏和切换语言。</p>
+  </noscript>
+
+  <script src="i18n.js"></script>
+  <script src="solar-fox-core.js"></script>
+  <script src="solar-fox.js"></script>
+</body>
+</html>
