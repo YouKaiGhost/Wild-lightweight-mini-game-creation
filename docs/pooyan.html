@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en" data-title-key="meta.pooyanTitle" data-description-key="meta.pooyanDescription">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0c0a1c">
+  <meta name="description" content="A small Pooyan: ride the elevator, line up the bow, and keep the wolves off the cliff.">
+  <title>Pooyan, but small — Wild Lightweight Mini-Game Creation</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
+
+  <header class="site-header">
+    <div class="header-inner wrap">
+      <a class="brand" href="index.html" aria-label="Wild Lightweight Mini-Game Creation">
+        <span class="brand-mark" aria-hidden="true">W</span>
+        <span class="brand-name">wild<br><span>mini</span></span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <a href="games.html" class="is-active" data-i18n="nav.games">Games</a>
+        <a href="index.html#log" data-i18n="nav.log">Recreation log</a>
+        <a href="index.html#notes" data-i18n="nav.notes">Design notes</a>
+        <a href="index.html#assets" data-i18n="nav.assets">Assets</a>
+        <a href="index.html#maker" data-i18n="nav.about">About</a>
+      </nav>
+
+      <button id="lang-toggle" class="lang-toggle" type="button" aria-label="Switch to Chinese">
+        <span aria-hidden="true">中文</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="section play-section pooyan-play" id="play">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker" data-i18n="pooyan.kicker">Recreation 87</p>
+          <h1 data-i18n="pooyan.title">Pooyan, but small</h1>
+          <p class="section-lede" data-i18n="pooyan.lead">Ride the elevator, line up the bow, and keep the wolves off the cliff.</p>
+        </div>
+
+        <div class="game-layout pooyan-layout">
+          <div class="game-board pooyan-board-shell">
+            <div class="pooyan-board-wrap">
+              <canvas id="pooyan-canvas" class="pooyan-canvas" width="720" height="640" tabindex="0" role="img" aria-label="Pooyan cliff. An elevator, the pig archer, wolves on balloons, arrows, and falling rocks." data-i18n-aria-label="pooyan.boardLabel"></canvas>
+            </div>
+
+            <div id="pooyan-journey" class="pooyan-journey">
+              <span class="pooyan-journey-kicker" data-i18n="pooyan.journeyKicker">An elevator and a cliff</span>
+              <h2 id="pooyan-journey-title">Hold the cliff</h2>
+              <p id="pooyan-journey-text">Move the elevator up and down with Arrows or W/S. Fire arrows with Space. Wolves rise on balloons and throw rocks; shoot them before they reach the top. Clear three waves. Three lives.</p>
+              <div class="pooyan-journey-actions">
+                <button id="pooyan-journey-next" class="button button-primary" type="button" data-i18n="pooyan.ride">Ride the elevator</button>
+              </div>
+            </div>
+
+            <div class="pooyan-terminal">
+              <div id="pooyan-log" class="pooyan-log" role="log" aria-label="Wave log" aria-live="polite" data-i18n-aria-label="pooyan.logLabel"></div>
+            </div>
+
+            <p class="game-caption" data-i18n="pooyan.caption">Up / Down or W / S move · Space fire · R new game.</p>
+          </div>
+
+          <aside class="game-panel pooyan-panel">
+            <div class="pooyan-status-card">
+              <span class="pooyan-status-dot" id="pooyan-status-dot" aria-hidden="true"></span>
+              <span id="pooyan-status-text" aria-live="polite">Ready. Ride the elevator.</span>
+            </div>
+
+            <div class="score-row pooyan-stats">
+              <div class="score-box">
+                <span data-i18n="pooyan.score">Score</span>
+                <strong id="pooyan-score">0</strong>
+              </div>
+              <div class="score-box">
+                <span data-i18n="pooyan.waveStat">Wave</span>
+                <strong id="pooyan-wave">1 / 3</strong>
+              </div>
+              <div class="score-box">
+                <span data-i18n="pooyan.livesStat">Lives</span>
+                <strong id="pooyan-lives">3</strong>
+              </div>
+              <div class="score-box">
+                <span data-i18n="pooyan.wolvesStat">Wolves</span>
+                <strong id="pooyan-wolves">0 / 8</strong>
+              </div>
+            </div>
+
+            <div class="pooyan-controls-card">
+              <div class="pooyan-lift" role="group" aria-label="Move the elevator" data-i18n-aria-label="pooyan.liftLabel">
+                <button class="pooyan-lift-btn" type="button" data-pooyan-move="-1" aria-label="Move up" data-i18n-aria-label="pooyan.moveUp">↑</button>
+                <span class="pooyan-lift-center" aria-hidden="true">✦</span>
+                <button class="pooyan-lift-btn" type="button" data-pooyan-move="1" aria-label="Move down" data-i18n-aria-label="pooyan.moveDown">↓</button>
+              </div>
+              <button id="pooyan-fire" class="pooyan-fire" type="button" data-i18n="pooyan.fire">Fire</button>
+            </div>
+
+            <div class="pooyan-legend-card">
+              <p class="pooyan-legend-title" data-i18n="pooyan.legendTitle">Legend</p>
+              <div class="pooyan-legend">
+                <span><b class="pooyan-glyph mark-pig"></b><span data-i18n="pooyan.legendPig">Pig</span></span>
+                <span><b class="pooyan-glyph mark-wolf"></b><span data-i18n="pooyan.legendWolf">Wolf</span></span>
+                <span><b class="pooyan-glyph mark-rock"></b><span data-i18n="pooyan.legendRock">Rock</span></span>
+                <span><b class="pooyan-glyph mark-arrow"></b><span data-i18n="pooyan.legendArrow">Arrow</span></span>
+              </div>
+            </div>
+
+            <p class="pooyan-best" id="pooyan-best">Best —</p>
+
+            <div class="game-actions">
+              <button id="pooyan-new" class="button button-primary" type="button" data-i18n="pooyan.newGame">New game</button>
+            </div>
+
+            <p class="game-hint" data-i18n="pooyan.controls">Move the elevator with Up/Down or W/S, and fire arrows with Space. Wolves rise on balloons and throw rocks; shoot them before they reach the top. Clear three waves. R new game.</p>
+            <p class="game-hint" data-i18n="pooyan.touch">Touch: hold an up or down button, and hold Fire to shoot.</p>
+            <p class="game-note" data-i18n="pooyan.note">The best final score is stored only in your browser.</p>
+            <p class="game-next"><a class="text-link" href="galaga.html" data-i18n="pooyan.nextGalaga">Also try Galaga →</a></p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap pooyan-notes" id="notes">
+      <div class="section-head">
+        <p class="kicker" data-i18n="pooyan.notesKicker">Prototype notes</p>
+        <h2 data-i18n="pooyan.notesTitle">What this one is teaching me</h2>
+        <p class="section-lede" data-i18n="pooyan.notesLead">Two lessons from a defense where the only movement is up and down.</p>
+      </div>
+
+      <div class="note-grid">
+        <article class="note-card">
+          <span class="note-index">01</span>
+          <h3 data-i18n="pooyan.note1Title">Height is the aim</h3>
+          <p data-i18n="pooyan.note1Text">The bow only points one way, so the elevator does the aiming. Moving up and down is both dodging and target selection.</p>
+        </article>
+        <article class="note-card">
+          <span class="note-index">02</span>
+          <h3 data-i18n="pooyan.note2Title">The cliff is the clock</h3>
+          <p data-i18n="pooyan.note2Text">Every wolf is a small countdown toward the top. The wave is not about clearing the screen; it is about keeping the number of climbers under control.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p data-i18n="footer.note">This site is built with plain HTML, CSS, and JavaScript. No trackers, no build step. The games can use anything.</p>
+      <p><a href="https://github.com/YouKaiGhost/Wild-lightweight-mini-game-creation" data-i18n="footer.repo">Source on GitHub</a> · <a href="games.html" data-i18n="footer.games">All games</a> · <a id="footer-assets-link" href="https://github.com/YouKaiGhost/Wild-lightweight-mini-game-creation/blob/main/assets/README.md" data-i18n="footer.assets">Assets guide</a> · <span data-i18n="footer.license">MIT licensed. Take what is useful.</span></p>
+    </div>
+  </footer>
+
+  <noscript>
+    <p class="noscript">This demo needs JavaScript for the game and the language toggle. / 本 demo 需要 JavaScript 才能运行游戏和切换语言。</p>
+  </noscript>
+
+  <script src="i18n.js"></script>
+  <script src="pooyan-core.js"></script>
+  <script src="pooyan.js"></script>
+</body>
+</html>
