@@ -28979,6 +28979,393 @@ a:focus-visible {
   .rally-x-glyph { width: 16px; height: 12px; }
 }
 
+/* Galaga */
+
+.game-card-galaga { border-top-color: #8cf5ff; }
+
+.galaga-play {
+  padding-top: clamp(44px, 6vw, 64px);
+}
+
+.galaga-layout {
+  grid-template-columns: minmax(0, 720px) minmax(290px, 340px);
+  align-items: start;
+  justify-content: center;
+}
+
+.galaga-board-shell {
+  width: 100%;
+  max-width: 720px;
+  min-width: 0;
+}
+
+.galaga-board-wrap {
+  position: relative;
+  overflow: hidden;
+  border-radius: 22px;
+  background: #070b1a;
+  box-shadow: inset 0 0 0 1px rgba(140, 245, 255, 0.18), 0 18px 44px rgba(2, 4, 12, 0.5);
+}
+
+.galaga-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 9 / 8;
+  background: #070b1a;
+  outline: none;
+  touch-action: none;
+}
+
+.galaga-canvas:focus-visible {
+  outline: 2px solid rgba(140, 245, 255, 0.85);
+  outline-offset: -2px;
+}
+
+.galaga-journey {
+  margin-top: 12px;
+  padding: 18px;
+  border: 1px solid rgba(140, 245, 255, 0.4);
+  border-radius: 18px;
+  background: rgba(247, 241, 227, 0.98);
+  color: var(--ink);
+  box-shadow: 0 14px 30px rgba(2, 4, 12, 0.28);
+  text-align: center;
+}
+
+.galaga-journey.is-hidden {
+  display: none;
+}
+
+.galaga-journey-kicker {
+  display: block;
+  color: var(--green);
+  font-size: 0.68rem;
+  font-weight: 900;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.galaga-journey h2 {
+  margin: 2px 0 6px;
+  color: var(--green-dark);
+  font-size: clamp(1.2rem, 2.4vw, 1.6rem);
+  line-height: 1.15;
+}
+
+.galaga-journey p {
+  max-width: 40rem;
+  margin: 0 auto 12px;
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.galaga-journey-actions .button {
+  background: #a5f3fc;
+  color: #06222b;
+  box-shadow: 0 5px 0 #4fb5c8;
+}
+
+.galaga-journey-actions .button:hover,
+.galaga-journey-actions .button:focus-visible {
+  box-shadow: 0 7px 0 #4fb5c8;
+}
+
+.galaga-terminal {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border: 1px solid rgba(140, 245, 255, 0.2);
+  border-radius: 18px;
+  background: rgba(4, 7, 16, 0.82);
+}
+
+.galaga-log {
+  display: grid;
+  gap: 5px;
+  max-height: 128px;
+  padding: 2px 4px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+.galaga-line {
+  margin: 0;
+  color: rgba(224, 240, 255, 0.82);
+  font-family: "Courier New", "Cascadia Mono", "Segoe UI Mono", monospace;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.galaga-line.is-system { color: rgba(224, 240, 255, 0.56); font-style: italic; }
+.galaga-line.is-good { color: #8cf5ff; }
+.galaga-line.is-bad { color: #ffb38a; font-weight: 700; }
+
+.galaga-panel {
+  gap: 12px;
+  justify-content: flex-start;
+}
+
+.galaga-status-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid rgba(140, 245, 255, 0.2);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.065);
+}
+
+.galaga-status-dot {
+  width: 14px;
+  height: 14px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: #8cf5ff;
+  box-shadow: 0 0 0 5px rgba(140, 245, 255, 0.16);
+}
+
+.galaga-status-dot.playing {
+  background: var(--lime);
+  box-shadow: 0 0 0 5px rgba(199, 243, 107, 0.14);
+}
+
+.galaga-status-dot.danger {
+  background: var(--orange);
+  box-shadow: 0 0 0 5px rgba(228, 87, 46, 0.18);
+}
+
+.galaga-status-dot.won {
+  background: #8ce99a;
+  box-shadow: 0 0 0 5px rgba(140, 233, 154, 0.16);
+}
+
+.galaga-status-dot.lost {
+  background: var(--orange);
+  box-shadow: 0 0 0 5px rgba(228, 87, 46, 0.18);
+}
+
+.galaga-status-card span:last-child {
+  color: var(--paper);
+  font-size: 0.96rem;
+  font-weight: 800;
+  line-height: 1.35;
+}
+
+.galaga-stats {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.galaga-stats .score-box {
+  padding: 10px 12px 8px;
+}
+
+.galaga-stats .score-box strong {
+  font-size: 1.05rem;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+.galaga-controls-card {
+  padding: 12px 14px;
+  border: 1px solid rgba(140, 245, 255, 0.18);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.045);
+}
+
+.galaga-lane {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+  max-width: 202px;
+  margin-inline: auto;
+  align-items: center;
+}
+
+.galaga-lane-btn {
+  min-height: 42px;
+  border: 1px solid rgba(165, 243, 252, 0.3);
+  border-radius: 10px;
+  background: rgba(140, 245, 255, 0.08);
+  color: var(--paper);
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 800;
+  cursor: pointer;
+  touch-action: none;
+  user-select: none;
+}
+
+.galaga-lane-btn:hover,
+.galaga-lane-btn.is-active {
+  background: rgba(140, 245, 255, 0.26);
+  border-color: rgba(165, 243, 252, 0.65);
+}
+
+.galaga-lane-btn:focus-visible {
+  outline: 3px solid var(--orange);
+  outline-offset: 2px;
+}
+
+.galaga-lane-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.galaga-lane-center {
+  display: grid;
+  place-items: center;
+  color: rgba(165, 243, 252, 0.7);
+  font-size: 0.78rem;
+}
+
+.galaga-fire {
+  width: 100%;
+  min-height: 44px;
+  margin-top: 8px;
+  border: 0;
+  border-radius: 12px;
+  background: #8cf5ff;
+  color: #071f26;
+  font: inherit;
+  font-size: 0.86rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  touch-action: none;
+  user-select: none;
+  box-shadow: 0 4px 0 #4aa7b5;
+}
+
+.galaga-fire:hover { background: #bdfaff; }
+
+.galaga-fire.is-active,
+.galaga-fire:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 #4aa7b5;
+}
+
+.galaga-fire:focus-visible {
+  outline: 3px solid var(--orange);
+  outline-offset: 2px;
+}
+
+.galaga-fire:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.galaga-legend-card {
+  padding: 12px 14px;
+  border: 1px solid rgba(140, 245, 255, 0.18);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.045);
+}
+
+.galaga-legend-title {
+  margin: 0 0 7px;
+  color: rgba(247, 241, 227, 0.62);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.galaga-legend {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px 8px;
+}
+
+.galaga-legend span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+  color: rgba(247, 241, 227, 0.65);
+  font-size: 0.68rem;
+  font-weight: 700;
+}
+
+.galaga-glyph {
+  display: block;
+  width: 18px;
+  height: 14px;
+  flex: 0 0 auto;
+  border-radius: 4px;
+}
+
+.galaga-glyph.mark-ship { background: #8cf5ff; }
+.galaga-glyph.mark-enemy { background: #f472b6; }
+.galaga-glyph.mark-boss { background: #c084fc; }
+.galaga-glyph.mark-wing { background: #ffd166; }
+
+.galaga-best {
+  margin: 0;
+  color: rgba(247, 241, 227, 0.65);
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+
+.galaga-notes .section-head {
+  margin-bottom: clamp(24px, 3vw, 34px);
+}
+
+@media (max-width: 980px) {
+  .galaga-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .galaga-board-shell {
+    width: 100%;
+    max-width: 720px;
+    margin-inline: auto;
+  }
+
+  .galaga-panel {
+    display: flex;
+    align-items: stretch;
+    width: 100%;
+    max-width: 480px;
+    margin-inline: auto;
+  }
+}
+
+@media (max-width: 720px) {
+  .galaga-journey { padding: 14px; }
+  .galaga-log { max-height: 116px; }
+  .galaga-stats .score-box strong { font-size: 1rem; }
+  .galaga-lane-btn { min-height: 40px; }
+}
+
+@media (max-width: 430px) {
+  .galaga-board-shell .game-caption { display: none; }
+  .galaga-journey { padding: 12px; }
+  .galaga-journey h2 { font-size: 1.1rem; }
+  .galaga-journey p { margin-bottom: 9px; font-size: 0.8rem; }
+  .galaga-terminal { padding: 10px 11px; }
+  .galaga-log { max-height: 104px; }
+  .galaga-line { font-size: 0.76rem; }
+  .galaga-status-card { padding: 11px; gap: 9px; }
+  .galaga-status-card span:last-child { font-size: 0.84rem; }
+  .galaga-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+  .galaga-stats .score-box { padding: 6px 6px 5px; }
+  .galaga-stats .score-box span { font-size: 0.6rem; letter-spacing: 0.08em; }
+  .galaga-stats .score-box strong { font-size: 0.86rem; }
+  .galaga-controls-card,
+  .galaga-legend-card { padding: 10px 11px; }
+  .galaga-lane { max-width: 178px; gap: 3px; }
+  .galaga-lane-btn { min-height: 38px; }
+  .galaga-fire { min-height: 40px; font-size: 0.8rem; }
+  .galaga-legend span { font-size: 0.62rem; }
+  .galaga-glyph { width: 16px; height: 12px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
