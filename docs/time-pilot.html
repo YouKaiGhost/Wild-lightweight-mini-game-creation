@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en" data-title-key="meta.timePilotTitle" data-description-key="meta.timePilotDescription">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a1224">
+  <meta name="description" content="A small Time Pilot: fly through five eras, scatter the formations, and rescue parachutists.">
+  <title>Time Pilot, but small — Wild Lightweight Mini-Game Creation</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
+
+  <header class="site-header">
+    <div class="header-inner wrap">
+      <a class="brand" href="index.html" aria-label="Wild Lightweight Mini-Game Creation">
+        <span class="brand-mark" aria-hidden="true">W</span>
+        <span class="brand-name">wild<br><span>mini</span></span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <a href="games.html" class="is-active" data-i18n="nav.games">Games</a>
+        <a href="index.html#log" data-i18n="nav.log">Recreation log</a>
+        <a href="index.html#notes" data-i18n="nav.notes">Design notes</a>
+        <a href="index.html#assets" data-i18n="nav.assets">Assets</a>
+        <a href="index.html#maker" data-i18n="nav.about">About</a>
+      </nav>
+
+      <button id="lang-toggle" class="lang-toggle" type="button" aria-label="Switch to Chinese">
+        <span aria-hidden="true">中文</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="section play-section time-pilot-play" id="play">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker" data-i18n="timepilot.kicker">Recreation 82</p>
+          <h1 data-i18n="timepilot.title">Time Pilot, but small</h1>
+          <p class="section-lede" data-i18n="timepilot.lead">Fly through five eras of sky, scatter the formations, and rescue every parachutist you can.</p>
+        </div>
+
+        <div class="game-layout time-pilot-layout">
+          <div class="game-board time-pilot-board-shell">
+            <div class="time-pilot-board-wrap">
+              <canvas id="time-pilot-canvas" class="time-pilot-canvas" width="720" height="640" tabindex="0" role="img" aria-label="Time Pilot sky. The player plane in the center, enemy planes, shots, and a drifting parachutist." data-i18n-aria-label="timepilot.boardLabel"></canvas>
+            </div>
+
+            <div id="time-pilot-journey" class="time-pilot-journey">
+              <span class="time-pilot-journey-kicker" data-i18n="timepilot.journeyKicker">A sky with no edges</span>
+              <h2 id="time-pilot-journey-title">Five eras of sky</h2>
+              <p id="time-pilot-journey-text">Move with Arrows or WASD; your last direction is your aim. Hold Space to fire. Enemies spawn around you, dive, weave, and shoot. Destroy eight planes to advance an era; touch parachutists to rescue them. Clear five eras. Three lives.</p>
+              <div class="time-pilot-journey-actions">
+                <button id="time-pilot-journey-next" class="button button-primary" type="button" data-i18n="timepilot.takeOff">Take off</button>
+              </div>
+            </div>
+
+            <div class="time-pilot-terminal">
+              <div id="time-pilot-log" class="time-pilot-log" role="log" aria-label="Era log" aria-live="polite" data-i18n-aria-label="timepilot.logLabel"></div>
+            </div>
+
+            <p class="game-caption" data-i18n="timepilot.caption">Arrows / WASD move and aim · Space fire · R new game.</p>
+          </div>
+
+          <aside class="game-panel time-pilot-panel">
+            <div class="time-pilot-status-card">
+              <span class="time-pilot-status-dot" id="time-pilot-status-dot" aria-hidden="true"></span>
+              <span id="time-pilot-status-text" aria-live="polite">Ready. Take off.</span>
+            </div>
+
+            <div class="score-row time-pilot-stats">
+              <div class="score-box">
+                <span data-i18n="timepilot.score">Score</span>
+                <strong id="time-pilot-score">0</strong>
+              </div>
+              <div class="score-box">
+                <span data-i18n="timepilot.eraStat">Era</span>
+                <strong id="time-pilot-era">1 / 5</strong>
+              </div>
+              <div class="score-box">
+                <span data-i18n="timepilot.livesStat">Lives</span>
+                <strong id="time-pilot-lives">3</strong>
+              </div>
+              <div class="score-box">
+                <span data-i18n="timepilot.killsStat">Kills</span>
+                <strong id="time-pilot-kills">0 / 8</strong>
+              </div>
+            </div>
+
+            <div class="time-pilot-controls-card">
+              <div class="time-pilot-pad" role="group" aria-label="Move and aim" data-i18n-aria-label="timepilot.dpadLabel">
+                <span></span>
+                <button class="time-pilot-pad-btn" type="button" data-time-pilot-move="0,-1" aria-label="Move or aim up" data-i18n-aria-label="timepilot.dir.north">↑</button>
+                <span></span>
+                <button class="time-pilot-pad-btn" type="button" data-time-pilot-move="-1,0" aria-label="Move or aim left" data-i18n-aria-label="timepilot.dir.west">←</button>
+                <span class="time-pilot-pad-center" aria-hidden="true">✦</span>
+                <button class="time-pilot-pad-btn" type="button" data-time-pilot-move="1,0" aria-label="Move or aim right" data-i18n-aria-label="timepilot.dir.east">→</button>
+                <span></span>
+                <button class="time-pilot-pad-btn" type="button" data-time-pilot-move="0,1" aria-label="Move or aim down" data-i18n-aria-label="timepilot.dir.south">↓</button>
+                <span></span>
+              </div>
+              <button id="time-pilot-fire" class="time-pilot-fire" type="button" data-i18n="timepilot.fire">Fire</button>
+            </div>
+
+            <div class="time-pilot-legend-card">
+              <p class="time-pilot-legend-title" data-i18n="timepilot.legendTitle">Legend</p>
+              <div class="time-pilot-legend">
+                <span><b class="time-pilot-glyph mark-plane"></b><span data-i18n="timepilot.legendPlane">Plane</span></span>
+                <span><b class="time-pilot-glyph mark-enemy"></b><span data-i18n="timepilot.legendEnemy">Enemy</span></span>
+                <span><b class="time-pilot-glyph mark-chute"></b><span data-i18n="timepilot.legendChute">Parachutist</span></span>
+                <span><b class="time-pilot-glyph mark-shot"></b><span data-i18n="timepilot.legendShot">Enemy shot</span></span>
+              </div>
+            </div>
+
+            <p class="time-pilot-best" id="time-pilot-best">Best —</p>
+
+            <div class="game-actions">
+              <button id="time-pilot-new" class="button button-primary" type="button" data-i18n="timepilot.newGame">New game</button>
+            </div>
+
+            <p class="game-hint" data-i18n="timepilot.controls">Move with Arrows or WASD; your last direction is your aim. Hold Space to fire. Destroy eight planes to advance an era; touch parachutists to rescue them. Clear five eras. R new game.</p>
+            <p class="game-hint" data-i18n="timepilot.touch">Touch: hold a direction to move or aim, and hold Fire to shoot.</p>
+            <p class="game-note" data-i18n="timepilot.note">The best final score is stored only in your browser.</p>
+            <p class="game-next"><a class="text-link" href="lady-bug.html" data-i18n="timepilot.nextLadyBug">Also try Lady Bug →</a></p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap time-pilot-notes" id="notes">
+      <div class="section-head">
+        <p class="kicker" data-i18n="timepilot.notesKicker">Prototype notes</p>
+        <h2 data-i18n="timepilot.notesTitle">What this one is teaching me</h2>
+        <p class="section-lede" data-i18n="timepilot.notesLead">Two lessons from a wrapping sky that keeps changing its accent.</p>
+      </div>
+
+      <div class="note-grid">
+        <article class="note-card">
+          <span class="note-index">01</span>
+          <h3 data-i18n="timepilot.note1Title">The camera is the world</h3>
+          <p data-i18n="timepilot.note1Text">You stay in the middle while the sky slides past. The wrap means there is no wall to hide behind, only a direction to keep moving.</p>
+        </article>
+        <article class="note-card">
+          <span class="note-index">02</span>
+          <h3 data-i18n="timepilot.note2Title">Five eras, one verb</h3>
+          <p data-i18n="timepilot.note2Text">The enemies change shape and pattern, but the verb stays the same: point, shoot, rescue. The era is a coat of paint on a familiar decision.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p data-i18n="footer.note">This site is built with plain HTML, CSS, and JavaScript. No trackers, no build step. The games can use anything.</p>
+      <p><a href="https://github.com/YouKaiGhost/Wild-lightweight-mini-game-creation" data-i18n="footer.repo">Source on GitHub</a> · <a href="games.html" data-i18n="footer.games">All games</a> · <a id="footer-assets-link" href="https://github.com/YouKaiGhost/Wild-lightweight-mini-game-creation/blob/main/assets/README.md" data-i18n="footer.assets">Assets guide</a> · <span data-i18n="footer.license">MIT licensed. Take what is useful.</span></p>
+    </div>
+  </footer>
+
+  <noscript>
+    <p class="noscript">This demo needs JavaScript for the game and the language toggle. / 本 demo 需要 JavaScript 才能运行游戏和切换语言。</p>
+  </noscript>
+
+  <script src="i18n.js"></script>
+  <script src="time-pilot-core.js"></script>
+  <script src="time-pilot.js"></script>
+</body>
+</html>
