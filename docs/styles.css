@@ -30517,6 +30517,284 @@ a:focus-visible {
   .congo-bongo-glyph { width: 16px; height: 12px; }
 }
 
+/* Tutankham */
+
+.game-card-tutankham { border-top-color: #facc15; }
+
+.tutankham-play { padding-top: clamp(44px, 6vw, 64px); }
+
+.tutankham-layout {
+  grid-template-columns: minmax(0, 720px) minmax(290px, 340px);
+  align-items: start;
+  justify-content: center;
+}
+
+.tutankham-board-shell { width: 100%; max-width: 720px; min-width: 0; }
+
+.tutankham-board-wrap {
+  position: relative;
+  overflow: hidden;
+  border-radius: 22px;
+  background: #1a1106;
+  box-shadow: inset 0 0 0 1px rgba(250, 204, 21, 0.18), 0 18px 44px rgba(8, 4, 0, 0.5);
+}
+
+.tutankham-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 9 / 8;
+  background: #1a1106;
+  outline: none;
+  touch-action: none;
+}
+
+.tutankham-canvas:focus-visible {
+  outline: 2px solid rgba(250, 204, 21, 0.85);
+  outline-offset: -2px;
+}
+
+.tutankham-journey {
+  margin-top: 12px;
+  padding: 18px;
+  border: 1px solid rgba(250, 204, 21, 0.4);
+  border-radius: 18px;
+  background: rgba(247, 241, 227, 0.98);
+  color: var(--ink);
+  box-shadow: 0 14px 30px rgba(8, 4, 0, 0.28);
+  text-align: center;
+}
+
+.tutankham-journey.is-hidden { display: none; }
+
+.tutankham-journey-kicker {
+  display: block;
+  color: var(--green);
+  font-size: 0.68rem;
+  font-weight: 900;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.tutankham-journey h2 {
+  margin: 2px 0 6px;
+  color: var(--green-dark);
+  font-size: clamp(1.2rem, 2.4vw, 1.6rem);
+  line-height: 1.15;
+}
+
+.tutankham-journey p {
+  max-width: 40rem;
+  margin: 0 auto 12px;
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.tutankham-journey-actions .button {
+  background: #fde047;
+  color: #261f05;
+  box-shadow: 0 5px 0 #c7a812;
+}
+
+.tutankham-journey-actions .button:hover,
+.tutankham-journey-actions .button:focus-visible { box-shadow: 0 7px 0 #c7a812; }
+
+.tutankham-terminal {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border: 1px solid rgba(250, 204, 21, 0.2);
+  border-radius: 18px;
+  background: rgba(10, 6, 2, 0.82);
+}
+
+.tutankham-log {
+  display: grid;
+  gap: 5px;
+  max-height: 128px;
+  padding: 2px 4px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+.tutankham-line {
+  margin: 0;
+  color: rgba(255, 245, 220, 0.82);
+  font-family: "Courier New", "Cascadia Mono", "Segoe UI Mono", monospace;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.tutankham-line.is-system { color: rgba(255, 245, 220, 0.56); font-style: italic; }
+.tutankham-line.is-good { color: #facc15; }
+.tutankham-line.is-bad { color: #ffb38a; font-weight: 700; }
+
+.tutankham-panel { gap: 12px; justify-content: flex-start; }
+
+.tutankham-status-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid rgba(250, 204, 21, 0.2);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.065);
+}
+
+.tutankham-status-dot {
+  width: 14px;
+  height: 14px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: #facc15;
+  box-shadow: 0 0 0 5px rgba(250, 204, 21, 0.16);
+}
+
+.tutankham-status-dot.playing { background: var(--lime); box-shadow: 0 0 0 5px rgba(199, 243, 107, 0.14); }
+.tutankham-status-dot.danger { background: var(--orange); box-shadow: 0 0 0 5px rgba(228, 87, 46, 0.18); }
+.tutankham-status-dot.won { background: #8ce99a; box-shadow: 0 0 0 5px rgba(140, 233, 154, 0.16); }
+.tutankham-status-dot.lost { background: var(--orange); box-shadow: 0 0 0 5px rgba(228, 87, 46, 0.18); }
+
+.tutankham-status-card span:last-child {
+  color: var(--paper);
+  font-size: 0.96rem;
+  font-weight: 800;
+  line-height: 1.35;
+}
+
+.tutankham-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.tutankham-stats .score-box { padding: 10px 12px 8px; }
+.tutankham-stats .score-box strong { font-size: 1.05rem; letter-spacing: -0.02em; white-space: nowrap; }
+
+.tutankham-controls-card {
+  padding: 12px 14px;
+  border: 1px solid rgba(250, 204, 21, 0.18);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.045);
+}
+
+.tutankham-pad {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+  max-width: 202px;
+  margin-inline: auto;
+}
+
+.tutankham-pad-btn {
+  min-height: 42px;
+  border: 1px solid rgba(253, 224, 71, 0.3);
+  border-radius: 10px;
+  background: rgba(250, 204, 21, 0.08);
+  color: var(--paper);
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 800;
+  cursor: pointer;
+  touch-action: none;
+  user-select: none;
+}
+
+.tutankham-pad-btn:hover,
+.tutankham-pad-btn.is-active { background: rgba(250, 204, 21, 0.26); border-color: rgba(253, 224, 71, 0.65); }
+.tutankham-pad-btn:focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
+.tutankham-pad-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+
+.tutankham-pad-center {
+  display: grid;
+  place-items: center;
+  color: rgba(253, 224, 71, 0.7);
+  font-size: 0.78rem;
+}
+
+.tutankham-fire {
+  width: 100%;
+  min-height: 44px;
+  margin-top: 8px;
+  border: 0;
+  border-radius: 12px;
+  background: #facc15;
+  color: #261f05;
+  font: inherit;
+  font-size: 0.86rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  touch-action: none;
+  user-select: none;
+  box-shadow: 0 4px 0 #c7a812;
+}
+
+.tutankham-fire:hover { background: #fde047; }
+.tutankham-fire.is-active, .tutankham-fire:active { transform: translateY(2px); box-shadow: 0 2px 0 #c7a812; }
+.tutankham-fire:focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
+.tutankham-fire:disabled { opacity: 0.35; cursor: not-allowed; transform: none; box-shadow: none; }
+
+.tutankham-legend-card {
+  padding: 12px 14px;
+  border: 1px solid rgba(250, 204, 21, 0.18);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.045);
+}
+
+.tutankham-legend-title {
+  margin: 0 0 7px;
+  color: rgba(247, 241, 227, 0.62);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.tutankham-legend { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 8px; }
+.tutankham-legend span { display: flex; align-items: center; gap: 5px; min-width: 0; color: rgba(247, 241, 227, 0.65); font-size: 0.68rem; font-weight: 700; }
+
+.tutankham-glyph { display: block; width: 18px; height: 14px; flex: 0 0 auto; border-radius: 4px; }
+.tutankham-glyph.mark-hero { background: #fde047; }
+.tutankham-glyph.mark-key { background: #facc15; }
+.tutankham-glyph.mark-treasure { background: #67e8f9; }
+.tutankham-glyph.mark-enemy { background: #a3e635; }
+
+.tutankham-best { margin: 0; color: rgba(247, 241, 227, 0.65); font-size: 0.8rem; font-weight: 800; }
+.tutankham-notes .section-head { margin-bottom: clamp(24px, 3vw, 34px); }
+
+@media (max-width: 980px) {
+  .tutankham-layout { grid-template-columns: minmax(0, 1fr); }
+  .tutankham-board-shell { width: 100%; max-width: 720px; margin-inline: auto; }
+  .tutankham-panel { display: flex; align-items: stretch; width: 100%; max-width: 480px; margin-inline: auto; }
+}
+
+@media (max-width: 720px) {
+  .tutankham-journey { padding: 14px; }
+  .tutankham-log { max-height: 116px; }
+  .tutankham-stats .score-box strong { font-size: 1rem; }
+  .tutankham-pad-btn { min-height: 40px; }
+}
+
+@media (max-width: 430px) {
+  .tutankham-board-shell .game-caption { display: none; }
+  .tutankham-journey { padding: 12px; }
+  .tutankham-journey h2 { font-size: 1.1rem; }
+  .tutankham-journey p { margin-bottom: 9px; font-size: 0.8rem; }
+  .tutankham-terminal { padding: 10px 11px; }
+  .tutankham-log { max-height: 104px; }
+  .tutankham-line { font-size: 0.76rem; }
+  .tutankham-status-card { padding: 11px; gap: 9px; }
+  .tutankham-status-card span:last-child { font-size: 0.84rem; }
+  .tutankham-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+  .tutankham-stats .score-box { padding: 6px 6px 5px; }
+  .tutankham-stats .score-box span { font-size: 0.6rem; letter-spacing: 0.08em; }
+  .tutankham-stats .score-box strong { font-size: 0.86rem; }
+  .tutankham-controls-card, .tutankham-legend-card { padding: 10px 11px; }
+  .tutankham-pad { max-width: 178px; gap: 3px; }
+  .tutankham-pad-btn { min-height: 38px; }
+  .tutankham-fire { min-height: 40px; font-size: 0.8rem; }
+  .tutankham-legend span { font-size: 0.62rem; }
+  .tutankham-glyph { width: 16px; height: 12px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
