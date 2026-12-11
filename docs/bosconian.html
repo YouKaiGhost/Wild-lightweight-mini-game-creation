@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en" data-title-key="meta.bosconianTitle" data-description-key="meta.bosconianDescription">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071018">
+  <meta name="description" content="A small Bosconian: fly a wrapped sector, read the radar, and destroy every space station.">
+  <title>Bosconian, but small — Wild Lightweight Mini-Game Creation</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
+
+  <header class="site-header">
+    <div class="header-inner wrap">
+      <a class="brand" href="index.html" aria-label="Wild Lightweight Mini-Game Creation">
+        <span class="brand-mark" aria-hidden="true">W</span>
+        <span class="brand-name">wild<br><span>mini</span></span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <a href="games.html" class="is-active" data-i18n="nav.games">Games</a>
+        <a href="index.html#log" data-i18n="nav.log">Recreation log</a>
+        <a href="index.html#notes" data-i18n="nav.notes">Design notes</a>
+        <a href="index.html#assets" data-i18n="nav.assets">Assets</a>
+        <a href="index.html#maker" data-i18n="nav.about">About</a>
+      </nav>
+
+      <button id="lang-toggle" class="lang-toggle" type="button" aria-label="Switch to Chinese">
+        <span aria-hidden="true">中文</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="section play-section bosconian-play" id="play">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker" data-i18n="bosconian.kicker">Recreation 91</p>
+          <h1 data-i18n="bosconian.title">Bosconian, but small</h1>
+          <p class="section-lede" data-i18n="bosconian.lead">Fly a wrapped sector, read the radar, and destroy every space station.</p>
+        </div>
+
+        <div class="game-layout bosconian-layout">
+          <div class="game-board bosconian-board-shell">
+            <div class="bosconian-board-wrap">
+              <canvas id="bosconian-canvas" class="bosconian-canvas" width="720" height="640" tabindex="0" role="img" aria-label="Bosconian sector. The player at the center, space stations, fighters, shots, and a radar strip." data-i18n-aria-label="bosconian.boardLabel"></canvas>
+            </div>
+
+            <div id="bosconian-journey" class="bosconian-journey">
+              <span class="bosconian-journey-kicker" data-i18n="bosconian.journeyKicker">A radar and five stations</span>
+              <h2 id="bosconian-journey-title">Break the stations</h2>
+              <p id="bosconian-journey-text">Move with Arrows or WASD; your last direction is your aim. Hold Space to fire. Destroy five stations per sector while fighters chase you. The radar below shows stations and enemies around you. Clear three sectors. Three lives.</p>
+              <div class="bosconian-journey-actions">
+                <button id="bosconian-journey-next" class="button button-primary" type="button" data-i18n="bosconian.launch">Launch</button>
+              </div>
+            </div>
+
+            <div class="bosconian-terminal">
+              <div id="bosconian-log" class="bosconian-log" role="log" aria-label="Sector log" aria-live="polite" data-i18n-aria-label="bosconian.logLabel"></div>
+            </div>
+
+            <p class="game-caption" data-i18n="bosconian.caption">Arrows / WASD move and aim · Space fire · R new game.</p>
+          </div>
+
+          <aside class="game-panel bosconian-panel">
+            <div class="bosconian-status-card">
+              <span class="bosconian-status-dot" id="bosconian-status-dot" aria-hidden="true"></span>
+              <span id="bosconian-status-text" aria-live="polite">Ready. Launch.</span>
+            </div>
+
+            <div class="score-row bosconian-stats">
+              <div class="score-box">
+                <span data-i18n="bosconian.score">Score</span>
+                <strong id="bosconian-score">0</strong>
+              </div>
+              <div class="score-box">
+                <span data-i18n="bosconian.sectorStat">Sector</span>
+                <strong id="bosconian-sector">1 / 3</strong>
+              </div>
+              <div class="score-box">
+                <span data-i18n="bosconian.livesStat">Lives</span>
+                <strong id="bosconian-lives">3</strong>
+              </div>
+              <div class="score-box">
+                <span data-i18n="bosconian.stationsStat">Stations</span>
+                <strong id="bosconian-stations">5</strong>
+              </div>
+            </div>
+
+            <div class="bosconian-controls-card">
+              <div class="bosconian-pad" role="group" aria-label="Move and aim" data-i18n-aria-label="bosconian.dpadLabel">
+                <span></span>
+                <button class="bosconian-pad-btn" type="button" data-bosconian-move="0,-1" aria-label="Move or aim up" data-i18n-aria-label="bosconian.dir.north">↑</button>
+                <span></span>
+                <button class="bosconian-pad-btn" type="button" data-bosconian-move="-1,0" aria-label="Move or aim left" data-i18n-aria-label="bosconian.dir.west">←</button>
+                <span class="bosconian-pad-center" aria-hidden="true">✦</span>
+                <button class="bosconian-pad-btn" type="button" data-bosconian-move="1,0" aria-label="Move or aim right" data-i18n-aria-label="bosconian.dir.east">→</button>
+                <span></span>
+                <button class="bosconian-pad-btn" type="button" data-bosconian-move="0,1" aria-label="Move or aim down" data-i18n-aria-label="bosconian.dir.south">↓</button>
+                <span></span>
+              </div>
+              <button id="bosconian-fire" class="bosconian-fire" type="button" data-i18n="bosconian.fire">Fire</button>
+            </div>
+
+            <div class="bosconian-legend-card">
+              <p class="bosconian-legend-title" data-i18n="bosconian.legendTitle">Legend</p>
+              <div class="bosconian-legend">
+                <span><b class="bosconian-glyph mark-ship"></b><span data-i18n="bosconian.legendShip">Ship</span></span>
+                <span><b class="bosconian-glyph mark-station"></b><span data-i18n="bosconian.legendStation">Station</span></span>
+                <span><b class="bosconian-glyph mark-fighter"></b><span data-i18n="bosconian.legendFighter">Fighter</span></span>
+                <span><b class="bosconian-glyph mark-shot"></b><span data-i18n="bosconian.legendShot">Shot</span></span>
+              </div>
+            </div>
+
+            <p class="bosconian-best" id="bosconian-best">Best —</p>
+
+            <div class="game-actions">
+              <button id="bosconian-new" class="button button-primary" type="button" data-i18n="bosconian.newGame">New game</button>
+            </div>
+
+            <p class="game-hint" data-i18n="bosconian.controls">Move with Arrows or WASD; your last direction is your aim. Hold Space to fire. Destroy every station in a sector while fighters chase you; the radar shows the way. Clear three sectors. R new game.</p>
+            <p class="game-hint" data-i18n="bosconian.touch">Touch: hold a direction to move or aim, and hold Fire to shoot.</p>
+            <p class="game-note" data-i18n="bosconian.note">The best final score is stored only in your browser.</p>
+            <p class="game-next"><a class="text-link" href="tutankham.html" data-i18n="bosconian.nextTutankham">Also try Tutankham →</a></p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap bosconian-notes" id="notes">
+      <div class="section-head">
+        <p class="kicker" data-i18n="bosconian.notesKicker">Prototype notes</p>
+        <h2 data-i18n="bosconian.notesTitle">What this one is teaching me</h2>
+        <p class="section-lede" data-i18n="bosconian.notesLead">Two lessons from a sector where the map is always at the bottom of the screen.</p>
+      </div>
+
+      <div class="note-grid">
+        <article class="note-card">
+          <span class="note-index">01</span>
+          <h3 data-i18n="bosconian.note1Title">The radar is the map</h3>
+          <p data-i18n="bosconian.note1Text">The cockpit shows what is close; the radar shows what matters next. Deciding which one to trust is the whole navigation problem.</p>
+        </article>
+        <article class="note-card">
+          <span class="note-index">02</span>
+          <h3 data-i18n="bosconian.note2Title">Stations make you commit</h3>
+          <p data-i18n="bosconian.note2Text">A station takes three hits, so every attack is a small commitment. The sector is not cleared by moving; it is cleared by finishing something.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p data-i18n="footer.note">This site is built with plain HTML, CSS, and JavaScript. No trackers, no build step. The games can use anything.</p>
+      <p><a href="https://github.com/YouKaiGhost/Wild-lightweight-mini-game-creation" data-i18n="footer.repo">Source on GitHub</a> · <a href="games.html" data-i18n="footer.games">All games</a> · <a id="footer-assets-link" href="https://github.com/YouKaiGhost/Wild-lightweight-mini-game-creation/blob/main/assets/README.md" data-i18n="footer.assets">Assets guide</a> · <span data-i18n="footer.license">MIT licensed. Take what is useful.</span></p>
+    </div>
+  </footer>
+
+  <noscript>
+    <p class="noscript">This demo needs JavaScript for the game and the language toggle. / 本 demo 需要 JavaScript 才能运行游戏和切换语言。</p>
+  </noscript>
+
+  <script src="i18n.js"></script>
+  <script src="bosconian-core.js"></script>
+  <script src="bosconian.js"></script>
+</body>
+</html>
