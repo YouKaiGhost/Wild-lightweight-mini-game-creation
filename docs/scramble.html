@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en" data-title-key="meta.scrambleTitle" data-description-key="meta.scrambleDescription">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a0f14">
+  <meta name="description" content="A small Scramble: fly a forced-scrolling cave, bomb fuel tanks, and keep the gauge alive.">
+  <title>Scramble, but small — Wild Lightweight Mini-Game Creation</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
+
+  <header class="site-header">
+    <div class="header-inner wrap">
+      <a class="brand" href="index.html" aria-label="Wild Lightweight Mini-Game Creation">
+        <span class="brand-mark" aria-hidden="true">W</span>
+        <span class="brand-name">wild<br><span>mini</span></span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <a href="games.html" class="is-active" data-i18n="nav.games">Games</a>
+        <a href="index.html#log" data-i18n="nav.log">Recreation log</a>
+        <a href="index.html#notes" data-i18n="nav.notes">Design notes</a>
+        <a href="index.html#assets" data-i18n="nav.assets">Assets</a>
+        <a href="index.html#maker" data-i18n="nav.about">About</a>
+      </nav>
+
+      <button id="lang-toggle" class="lang-toggle" type="button" aria-label="Switch to Chinese">
+        <span aria-hidden="true">中文</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="section play-section scramble-play" id="play">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker" data-i18n="scramble.kicker">Recreation 88</p>
+          <h1 data-i18n="scramble.title">Scramble, but small</h1>
+          <p class="section-lede" data-i18n="scramble.lead">Fly a forced-scrolling cave, bomb fuel tanks, and keep the gauge alive.</p>
+        </div>
+
+        <div class="game-layout scramble-layout">
+          <div class="game-board scramble-board-shell">
+            <div class="scramble-board-wrap">
+              <canvas id="scramble-canvas" class="scramble-canvas" width="720" height="640" tabindex="0" role="img" aria-label="Scramble cave. Rock walls, the player ship, enemy drones, fuel tanks, bullets, and bombs." data-i18n-aria-label="scramble.boardLabel"></canvas>
+            </div>
+
+            <div id="scramble-journey" class="scramble-journey">
+              <span class="scramble-journey-kicker" data-i18n="scramble.journeyKicker">A cave with a fuel gauge</span>
+              <h2 id="scramble-journey-title">Ride the cave</h2>
+              <p id="scramble-journey-text">Move up and down with Arrows or W/S. Fire with Space, drop bombs with B. The cave scrolls by itself; avoid the rock walls and enemy fire. Bomb fuel tanks to refill. Reach the end of three caves. Three lives.</p>
+              <div class="scramble-journey-actions">
+                <button id="scramble-journey-next" class="button button-primary" type="button" data-i18n="scramble.takeOff">Take off</button>
+              </div>
+            </div>
+
+            <div class="scramble-terminal">
+              <div id="scramble-log" class="scramble-log" role="log" aria-label="Stage log" aria-live="polite" data-i18n-aria-label="scramble.logLabel"></div>
+            </div>
+
+            <p class="game-caption" data-i18n="scramble.caption">Up / Down or W / S move · Space fire · B bomb · R new game.</p>
+          </div>
+
+          <aside class="game-panel scramble-panel">
+            <div class="scramble-status-card">
+              <span class="scramble-status-dot" id="scramble-status-dot" aria-hidden="true"></span>
+              <span id="scramble-status-text" aria-live="polite">Ready. Take off.</span>
+            </div>
+
+            <div class="score-row scramble-stats">
+              <div class="score-box">
+                <span data-i18n="scramble.score">Score</span>
+                <strong id="scramble-score">0</strong>
+              </div>
+              <div class="score-box">
+                <span data-i18n="scramble.stageStat">Cave</span>
+                <strong id="scramble-stage">1 / 3</strong>
+              </div>
+              <div class="score-box">
+                <span data-i18n="scramble.livesStat">Lives</span>
+                <strong id="scramble-lives">3</strong>
+              </div>
+              <div class="score-box">
+                <span data-i18n="scramble.fuelStat">Fuel</span>
+                <strong id="scramble-fuel">100</strong>
+              </div>
+            </div>
+
+            <div class="scramble-controls-card">
+              <div class="scramble-lift" role="group" aria-label="Move" data-i18n-aria-label="scramble.liftLabel">
+                <button class="scramble-lift-btn" type="button" data-scramble-move="-1" aria-label="Move up" data-i18n-aria-label="scramble.moveUp">↑</button>
+                <span class="scramble-lift-center" aria-hidden="true">✦</span>
+                <button class="scramble-lift-btn" type="button" data-scramble-move="1" aria-label="Move down" data-i18n-aria-label="scramble.moveDown">↓</button>
+              </div>
+              <div class="scramble-actions">
+                <button id="scramble-fire" class="scramble-fire" type="button" data-i18n="scramble.fire">Fire</button>
+                <button id="scramble-bomb" class="scramble-bomb" type="button" data-i18n="scramble.bomb">Bomb</button>
+              </div>
+            </div>
+
+            <div class="scramble-legend-card">
+              <p class="scramble-legend-title" data-i18n="scramble.legendTitle">Legend</p>
+              <div class="scramble-legend">
+                <span><b class="scramble-glyph mark-ship"></b><span data-i18n="scramble.legendShip">Ship</span></span>
+                <span><b class="scramble-glyph mark-enemy"></b><span data-i18n="scramble.legendEnemy">Enemy</span></span>
+                <span><b class="scramble-glyph mark-fuel"></b><span data-i18n="scramble.legendFuel">Fuel tank</span></span>
+                <span><b class="scramble-glyph mark-rock"></b><span data-i18n="scramble.legendRock">Rock</span></span>
+              </div>
+            </div>
+
+            <p class="scramble-best" id="scramble-best">Best —</p>
+
+            <div class="game-actions">
+              <button id="scramble-new" class="button button-primary" type="button" data-i18n="scramble.newGame">New game</button>
+            </div>
+
+            <p class="game-hint" data-i18n="scramble.controls">Move with Up/Down or W/S. Fire with Space, drop bombs with B. The cave scrolls by itself; avoid rocks and fire. Bomb fuel tanks to refill. Reach the end of three caves. R new game.</p>
+            <p class="game-hint" data-i18n="scramble.touch">Touch: hold up/down to move, and hold Fire or Bomb.</p>
+            <p class="game-note" data-i18n="scramble.note">The best final score is stored only in your browser.</p>
+            <p class="game-next"><a class="text-link" href="pooyan.html" data-i18n="scramble.nextPooyan">Also try Pooyan →</a></p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap scramble-notes" id="notes">
+      <div class="section-head">
+        <p class="kicker" data-i18n="scramble.notesKicker">Prototype notes</p>
+        <h2 data-i18n="scramble.notesTitle">What this one is teaching me</h2>
+        <p class="section-lede" data-i18n="scramble.notesLead">Two lessons from a cave that keeps moving whether you are ready or not.</p>
+      </div>
+
+      <div class="note-grid">
+        <article class="note-card">
+          <span class="note-index">01</span>
+          <h3 data-i18n="scramble.note1Title">The cave is the clock</h3>
+          <p data-i18n="scramble.note1Text">You do not decide when the next rock arrives. Forced scrolling turns positioning into a constant, small negotiation with the future.</p>
+        </article>
+        <article class="note-card">
+          <span class="note-index">02</span>
+          <h3 data-i18n="scramble.note2Title">Bombs are a second verb</h3>
+          <p data-i18n="scramble.note2Text">Shooting clears the air; bombing feeds the tank. One button defends, the other extends the run, and both compete for the same moments.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p data-i18n="footer.note">This site is built with plain HTML, CSS, and JavaScript. No trackers, no build step. The games can use anything.</p>
+      <p><a href="https://github.com/YouKaiGhost/Wild-lightweight-mini-game-creation" data-i18n="footer.repo">Source on GitHub</a> · <a href="games.html" data-i18n="footer.games">All games</a> · <a id="footer-assets-link" href="https://github.com/YouKaiGhost/Wild-lightweight-mini-game-creation/blob/main/assets/README.md" data-i18n="footer.assets">Assets guide</a> · <span data-i18n="footer.license">MIT licensed. Take what is useful.</span></p>
+    </div>
+  </footer>
+
+  <noscript>
+    <p class="noscript">This demo needs JavaScript for the game and the language toggle. / 本 demo 需要 JavaScript 才能运行游戏和切换语言。</p>
+  </noscript>
+
+  <script src="i18n.js"></script>
+  <script src="scramble-core.js"></script>
+  <script src="scramble.js"></script>
+</body>
+</html>
