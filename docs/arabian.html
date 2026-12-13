@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en" data-title-key="meta.arabianTitle" data-description-key="meta.arabianDescription">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d1a2b">
+  <meta name="description" content="A small Arabian: climb the palace, collect the oil lamps, and kick the falcons away.">
+  <title>Arabian, but small — Wild Lightweight Mini-Game Creation</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
+
+  <header class="site-header">
+    <div class="header-inner wrap">
+      <a class="brand" href="index.html" aria-label="Wild Lightweight Mini-Game Creation">
+        <span class="brand-mark" aria-hidden="true">W</span>
+        <span class="brand-name">wild<br><span>mini</span></span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <a href="games.html" class="is-active" data-i18n="nav.games">Games</a>
+        <a href="index.html#log" data-i18n="nav.log">Recreation log</a>
+        <a href="index.html#notes" data-i18n="nav.notes">Design notes</a>
+        <a href="index.html#assets" data-i18n="nav.assets">Assets</a>
+        <a href="index.html#maker" data-i18n="nav.about">About</a>
+      </nav>
+
+      <button id="lang-toggle" class="lang-toggle" type="button" aria-label="Switch to Chinese">
+        <span aria-hidden="true">中文</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="section play-section arabian-play" id="play">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker" data-i18n="arabian.kicker">Recreation 93</p>
+          <h1 data-i18n="arabian.title">Arabian, but small</h1>
+          <p class="section-lede" data-i18n="arabian.lead">Climb the palace, collect the oil lamps, and kick the falcons away.</p>
+        </div>
+
+        <div class="game-layout arabian-layout">
+          <div class="game-board arabian-board-shell">
+            <div class="arabian-board-wrap">
+              <canvas id="arabian-canvas" class="arabian-canvas" width="720" height="640" tabindex="0" role="img" aria-label="Arabian palace. A prince on a platform tower, oil lamps, falcons, ladders, and the palace door at the top." data-i18n-aria-label="arabian.boardLabel"></canvas>
+            </div>
+
+            <div id="arabian-journey" class="arabian-journey">
+              <span class="arabian-journey-kicker" data-i18n="arabian.journeyKicker">A palace of lamps and ladders</span>
+              <h2 id="arabian-journey-title">Climb the palace</h2>
+              <p id="arabian-journey-text">Move with Arrows or WASD. Step onto a ladder and hold up or down to climb. Collect every oil lamp; the palace door at the top opens. Kick falcons with Space before they hit you. Clear three palaces. Three lives.</p>
+              <div class="arabian-journey-actions">
+                <button id="arabian-journey-next" class="button button-primary" type="button" data-i18n="arabian.startClimb">Start the climb</button>
+              </div>
+            </div>
+
+            <div class="arabian-terminal">
+              <div id="arabian-log" class="arabian-log" role="log" aria-label="Palace log" aria-live="polite" data-i18n-aria-label="arabian.logLabel"></div>
+            </div>
+
+            <p class="game-caption" data-i18n="arabian.caption">Arrows / WASD move and climb · Space kick · R new game.</p>
+          </div>
+
+          <aside class="game-panel arabian-panel">
+            <div class="arabian-status-card">
+              <span class="arabian-status-dot" id="arabian-status-dot" aria-hidden="true"></span>
+              <span id="arabian-status-text" aria-live="polite">Ready. Climb the palace.</span>
+            </div>
+
+            <div class="score-row arabian-stats">
+              <div class="score-box">
+                <span data-i18n="arabian.score">Score</span>
+                <strong id="arabian-score">0</strong>
+              </div>
+              <div class="score-box">
+                <span data-i18n="arabian.palaceStat">Palace</span>
+                <strong id="arabian-palace">1 / 3</strong>
+              </div>
+              <div class="score-box">
+                <span data-i18n="arabian.livesStat">Lives</span>
+                <strong id="arabian-lives">3</strong>
+              </div>
+              <div class="score-box">
+                <span data-i18n="arabian.lampsStat">Lamps</span>
+                <strong id="arabian-lamps">6</strong>
+              </div>
+            </div>
+
+            <div class="arabian-controls-card">
+              <div class="arabian-pad" role="group" aria-label="Move and climb" data-i18n-aria-label="arabian.dpadLabel">
+                <span></span>
+                <button class="arabian-pad-btn" type="button" data-arabian-move="0,-1" aria-label="Move or climb up" data-i18n-aria-label="arabian.dir.north">↑</button>
+                <span></span>
+                <button class="arabian-pad-btn" type="button" data-arabian-move="-1,0" aria-label="Move left" data-i18n-aria-label="arabian.dir.west">←</button>
+                <span class="arabian-pad-center" aria-hidden="true">✦</span>
+                <button class="arabian-pad-btn" type="button" data-arabian-move="1,0" aria-label="Move right" data-i18n-aria-label="arabian.dir.east">→</button>
+                <span></span>
+                <button class="arabian-pad-btn" type="button" data-arabian-move="0,1" aria-label="Move or climb down" data-i18n-aria-label="arabian.dir.south">↓</button>
+                <span></span>
+              </div>
+              <button id="arabian-kick" class="arabian-kick" type="button" data-i18n="arabian.kick">Kick</button>
+            </div>
+
+            <div class="arabian-legend-card">
+              <p class="arabian-legend-title" data-i18n="arabian.legendTitle">Legend</p>
+              <div class="arabian-legend">
+                <span><b class="arabian-glyph mark-prince"></b><span data-i18n="arabian.legendPrince">Prince</span></span>
+                <span><b class="arabian-glyph mark-falcon"></b><span data-i18n="arabian.legendFalcon">Falcon</span></span>
+                <span><b class="arabian-glyph mark-lamp"></b><span data-i18n="arabian.legendLamp">Oil lamp</span></span>
+                <span><b class="arabian-glyph mark-door"></b><span data-i18n="arabian.legendDoor">Palace door</span></span>
+              </div>
+            </div>
+
+            <p class="arabian-best" id="arabian-best">Best —</p>
+
+            <div class="game-actions">
+              <button id="arabian-new" class="button button-primary" type="button" data-i18n="arabian.newGame">New game</button>
+            </div>
+
+            <p class="game-hint" data-i18n="arabian.controls">Move with Arrows or WASD. Ladders are climbed by stepping onto them and holding up or down. Collect all the lamps to open the door at the top, then reach it. Press Space to kick falcons out of the air. Clear three palaces. R new game.</p>
+            <p class="game-hint" data-i18n="arabian.touch">Touch: hold a direction to move or climb, and tap Kick.</p>
+            <p class="game-note" data-i18n="arabian.note">The best final score is stored only in your browser.</p>
+            <p class="game-next"><a class="text-link" href="mousetrap.html" data-i18n="arabian.nextMousetrap">Also try Mousetrap →</a></p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap arabian-notes" id="notes">
+      <div class="section-head">
+        <p class="kicker" data-i18n="arabian.notesKicker">Prototype notes</p>
+        <h2 data-i18n="arabian.notesTitle">What this one is teaching me</h2>
+        <p class="section-lede" data-i18n="arabian.notesLead">Two lessons from a tower where every route goes sideways before it goes up.</p>
+      </div>
+
+      <div class="note-grid">
+        <article class="note-card">
+          <span class="note-index">01</span>
+          <h3 data-i18n="arabian.note1Title">A ladder is a route</h3>
+          <p data-i18n="arabian.note1Text">The tower is not one path upward; it is a zigzag of ladders. Choosing the next floor also chooses the next lamp, and that turns climbing into a small route problem.</p>
+        </article>
+        <article class="note-card">
+          <span class="note-index">02</span>
+          <h3 data-i18n="arabian.note2Title">The door is the last lamp</h3>
+          <p data-i18n="arabian.note2Text">Collecting the final lamp opens the palace door, so the exit is not a separate level. It is the reward for finishing the checklist, and the climb back up is the victory lap.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p data-i18n="footer.note">This site is built with plain HTML, CSS, and JavaScript. No trackers, no build step. The games can use anything.</p>
+      <p><a href="https://github.com/YouKaiGhost/Wild-lightweight-mini-game-creation" data-i18n="footer.repo">Source on GitHub</a> · <a href="games.html" data-i18n="footer.games">All games</a> · <a id="footer-assets-link" href="https://github.com/YouKaiGhost/Wild-lightweight-mini-game-creation/blob/main/assets/README.md" data-i18n="footer.assets">Assets guide</a> · <span data-i18n="footer.license">MIT licensed. Take what is useful.</span></p>
+    </div>
+  </footer>
+
+  <noscript>
+    <p class="noscript">This demo needs JavaScript for the game and the language toggle. / 本 demo 需要 JavaScript 才能运行游戏和切换语言。</p>
+  </noscript>
+
+  <script src="i18n.js"></script>
+  <script src="arabian-core.js"></script>
+  <script src="arabian.js"></script>
+</body>
+</html>
