@@ -31291,6 +31291,254 @@ a:focus-visible {
   .mousetrap-glyph { width: 16px; height: 12px; }
 }
 
+/* Arabian */
+
+.game-card-arabian { border-top-color: #5eead4; }
+
+.arabian-play { padding-top: clamp(44px, 6vw, 64px); }
+
+.arabian-layout {
+  grid-template-columns: minmax(0, 720px) minmax(290px, 340px);
+  align-items: start;
+  justify-content: center;
+}
+
+.arabian-board-shell { width: 100%; max-width: 720px; min-width: 0; }
+
+.arabian-board-wrap {
+  position: relative;
+  overflow: hidden;
+  border-radius: 22px;
+  background: #0d1a2b;
+  box-shadow: inset 0 0 0 1px rgba(94, 234, 212, 0.18), 0 18px 44px rgba(3, 10, 16, 0.5);
+}
+
+.arabian-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 9 / 8;
+  background: #0d1a2b;
+  outline: none;
+  touch-action: none;
+}
+
+.arabian-canvas:focus-visible { outline: 2px solid rgba(94, 234, 212, 0.85); outline-offset: -2px; }
+
+.arabian-journey {
+  margin-top: 12px;
+  padding: 18px;
+  border: 1px solid rgba(251, 191, 36, 0.4);
+  border-radius: 18px;
+  background: rgba(247, 241, 227, 0.98);
+  color: var(--ink);
+  box-shadow: 0 14px 30px rgba(3, 10, 16, 0.28);
+  text-align: center;
+}
+
+.arabian-journey.is-hidden { display: none; }
+
+.arabian-journey-kicker {
+  display: block;
+  color: var(--green);
+  font-size: 0.68rem;
+  font-weight: 900;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.arabian-journey h2 {
+  margin: 2px 0 6px;
+  color: var(--green-dark);
+  font-size: clamp(1.2rem, 2.4vw, 1.6rem);
+  line-height: 1.15;
+}
+
+.arabian-journey p {
+  max-width: 40rem;
+  margin: 0 auto 12px;
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.arabian-journey-actions .button { background: #5eead4; color: #062a2c; box-shadow: 0 5px 0 #2b9e96; }
+.arabian-journey-actions .button:hover,
+.arabian-journey-actions .button:focus-visible { box-shadow: 0 7px 0 #2b9e96; }
+
+.arabian-terminal {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border: 1px solid rgba(94, 234, 212, 0.2);
+  border-radius: 18px;
+  background: rgba(5, 14, 22, 0.82);
+}
+
+.arabian-log { display: grid; gap: 5px; max-height: 128px; padding: 2px 4px; overflow-y: auto; scrollbar-width: thin; }
+
+.arabian-line {
+  margin: 0;
+  color: rgba(255, 245, 220, 0.82);
+  font-family: "Courier New", "Cascadia Mono", "Segoe UI Mono", monospace;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.arabian-line.is-system { color: rgba(255, 245, 220, 0.56); font-style: italic; }
+.arabian-line.is-good { color: #fbbf24; }
+.arabian-line.is-bad { color: #ffb38a; font-weight: 700; }
+
+.arabian-panel { gap: 12px; justify-content: flex-start; }
+
+.arabian-status-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid rgba(94, 234, 212, 0.2);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.065);
+}
+
+.arabian-status-dot {
+  width: 14px;
+  height: 14px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: #5eead4;
+  box-shadow: 0 0 0 5px rgba(94, 234, 212, 0.16);
+}
+
+.arabian-status-dot.playing { background: var(--lime); box-shadow: 0 0 0 5px rgba(199, 243, 107, 0.14); }
+.arabian-status-dot.danger { background: var(--orange); box-shadow: 0 0 0 5px rgba(228, 87, 46, 0.18); }
+.arabian-status-dot.won { background: #8ce99a; box-shadow: 0 0 0 5px rgba(140, 233, 154, 0.16); }
+.arabian-status-dot.lost { background: var(--orange); box-shadow: 0 0 0 5px rgba(228, 87, 46, 0.18); }
+
+.arabian-status-card span:last-child { color: var(--paper); font-size: 0.96rem; font-weight: 800; line-height: 1.35; }
+
+.arabian-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.arabian-stats .score-box { padding: 10px 12px 8px; }
+.arabian-stats .score-box strong { font-size: 1.05rem; letter-spacing: -0.02em; white-space: nowrap; }
+
+.arabian-controls-card {
+  padding: 12px 14px;
+  border: 1px solid rgba(94, 234, 212, 0.18);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.045);
+}
+
+.arabian-pad { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; max-width: 202px; margin-inline: auto; }
+
+.arabian-pad-btn {
+  min-height: 42px;
+  border: 1px solid rgba(94, 234, 212, 0.3);
+  border-radius: 10px;
+  background: rgba(94, 234, 212, 0.08);
+  color: var(--paper);
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 800;
+  cursor: pointer;
+  touch-action: none;
+  user-select: none;
+}
+
+.arabian-pad-btn:hover,
+.arabian-pad-btn.is-active { background: rgba(94, 234, 212, 0.26); border-color: rgba(94, 234, 212, 0.65); }
+.arabian-pad-btn:focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
+.arabian-pad-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+
+.arabian-pad-center { display: grid; place-items: center; color: rgba(94, 234, 212, 0.7); font-size: 0.78rem; }
+
+.arabian-kick {
+  width: 100%;
+  min-height: 44px;
+  margin-top: 8px;
+  border: 0;
+  border-radius: 12px;
+  background: #fbbf24;
+  color: #2a1d05;
+  font: inherit;
+  font-size: 0.86rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  touch-action: none;
+  user-select: none;
+  box-shadow: 0 4px 0 #b17c0b;
+}
+
+.arabian-kick:hover { background: #fde68a; }
+.arabian-kick.is-cooling { background: rgba(251, 191, 36, 0.45); color: rgba(42, 29, 5, 0.7); box-shadow: 0 4px 0 rgba(177, 124, 11, 0.5); }
+.arabian-kick:active { transform: translateY(2px); box-shadow: 0 2px 0 #b17c0b; }
+.arabian-kick:focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
+.arabian-kick:disabled { opacity: 0.45; cursor: not-allowed; transform: none; box-shadow: none; }
+
+.arabian-legend-card {
+  padding: 12px 14px;
+  border: 1px solid rgba(94, 234, 212, 0.18);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.045);
+}
+
+.arabian-legend-title {
+  margin: 0 0 7px;
+  color: rgba(247, 241, 227, 0.62);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.arabian-legend { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 8px; }
+.arabian-legend span { display: flex; align-items: center; gap: 5px; min-width: 0; color: rgba(247, 241, 227, 0.65); font-size: 0.68rem; font-weight: 700; }
+
+.arabian-glyph { display: block; width: 18px; height: 14px; flex: 0 0 auto; border-radius: 4px; }
+.arabian-glyph.mark-prince { background: #f8fafc; }
+.arabian-glyph.mark-falcon { background: #fb7185; }
+.arabian-glyph.mark-lamp { background: #fbbf24; }
+.arabian-glyph.mark-door { background: #5eead4; }
+
+.arabian-best { margin: 0; color: rgba(247, 241, 227, 0.65); font-size: 0.8rem; font-weight: 800; }
+.arabian-notes .section-head { margin-bottom: clamp(24px, 3vw, 34px); }
+
+@media (max-width: 980px) {
+  .arabian-layout { grid-template-columns: minmax(0, 1fr); }
+  .arabian-board-shell { width: 100%; max-width: 720px; margin-inline: auto; }
+  .arabian-panel { display: flex; align-items: stretch; width: 100%; max-width: 480px; margin-inline: auto; }
+}
+
+@media (max-width: 720px) {
+  .arabian-journey { padding: 14px; }
+  .arabian-log { max-height: 116px; }
+  .arabian-stats .score-box strong { font-size: 1rem; }
+  .arabian-pad-btn { min-height: 40px; }
+}
+
+@media (max-width: 430px) {
+  .arabian-board-shell .game-caption { display: none; }
+  .arabian-journey { padding: 12px; }
+  .arabian-journey h2 { font-size: 1.1rem; }
+  .arabian-journey p { margin-bottom: 9px; font-size: 0.8rem; }
+  .arabian-terminal { padding: 10px 11px; }
+  .arabian-log { max-height: 104px; }
+  .arabian-line { font-size: 0.76rem; }
+  .arabian-status-card { padding: 11px; gap: 9px; }
+  .arabian-status-card span:last-child { font-size: 0.84rem; }
+  .arabian-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+  .arabian-stats .score-box { padding: 6px 6px 5px; }
+  .arabian-stats .score-box span { font-size: 0.6rem; letter-spacing: 0.08em; }
+  .arabian-stats .score-box strong { font-size: 0.86rem; }
+  .arabian-controls-card, .arabian-legend-card { padding: 10px 11px; }
+  .arabian-pad { max-width: 178px; gap: 3px; }
+  .arabian-pad-btn { min-height: 38px; }
+  .arabian-kick { min-height: 40px; font-size: 0.8rem; }
+  .arabian-legend span { font-size: 0.62rem; }
+  .arabian-glyph { width: 16px; height: 12px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
