@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en" data-title-key="meta.ventureTitle" data-description-key="meta.ventureDescription">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1218">
+  <meta name="description" content="A small Venture: enter the treasure rooms, take the loot, and fight your way back out.">
+  <title>Venture, but small — Wild Lightweight Mini-Game Creation</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
+
+  <header class="site-header">
+    <div class="header-inner wrap">
+      <a class="brand" href="index.html" aria-label="Wild Lightweight Mini-Game Creation">
+        <span class="brand-mark" aria-hidden="true">W</span>
+        <span class="brand-name">wild<br><span>mini</span></span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <a href="games.html" class="is-active" data-i18n="nav.games">Games</a>
+        <a href="index.html#log" data-i18n="nav.log">Recreation log</a>
+        <a href="index.html#notes" data-i18n="nav.notes">Design notes</a>
+        <a href="index.html#assets" data-i18n="nav.assets">Assets</a>
+        <a href="index.html#maker" data-i18n="nav.about">About</a>
+      </nav>
+
+      <button id="lang-toggle" class="lang-toggle" type="button" aria-label="Switch to Chinese">
+        <span aria-hidden="true">中文</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="section play-section venture-play" id="play">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker" data-i18n="venture.kicker">Recreation 94</p>
+          <h1 data-i18n="venture.title">Venture, but small</h1>
+          <p class="section-lede" data-i18n="venture.lead">Enter the treasure rooms, take the loot, and fight your way back out.</p>
+        </div>
+
+        <div class="game-layout venture-layout">
+          <div class="game-board venture-board-shell">
+            <div class="venture-board-wrap">
+              <canvas id="venture-canvas" class="venture-canvas" width="720" height="640" tabindex="0" role="img" aria-label="Venture dungeon. A hub with stairs and four treasure rooms with doors, chests, and ghouls." data-i18n-aria-label="venture.boardLabel"></canvas>
+            </div>
+
+            <div id="venture-journey" class="venture-journey">
+              <span class="venture-journey-kicker" data-i18n="venture.journeyKicker">Four rooms, four chests, one way out</span>
+              <h2 id="venture-journey-title">Raid the dungeon</h2>
+              <p id="venture-journey-text">Move with Arrows or WASD. Enter a room and take its chest. The door slams shut until every ghoul in that room is gone. Shoot with Space. Collect all four treasures; the stairs in the hub open. Clear three floors. Three lives.</p>
+              <div class="venture-journey-actions">
+                <button id="venture-journey-next" class="button button-primary" type="button" data-i18n="venture.startRaid">Enter the dungeon</button>
+              </div>
+            </div>
+
+            <div class="venture-terminal">
+              <div id="venture-log" class="venture-log" role="log" aria-label="Dungeon log" aria-live="polite" data-i18n-aria-label="venture.logLabel"></div>
+            </div>
+
+            <p class="game-caption" data-i18n="venture.caption">Arrows / WASD move · Space fire · R new game.</p>
+          </div>
+
+          <aside class="game-panel venture-panel">
+            <div class="venture-status-card">
+              <span class="venture-status-dot" id="venture-status-dot" aria-hidden="true"></span>
+              <span id="venture-status-text" aria-live="polite">Ready. Enter the dungeon.</span>
+            </div>
+
+            <div class="score-row venture-stats">
+              <div class="score-box">
+                <span data-i18n="venture.score">Score</span>
+                <strong id="venture-score">0</strong>
+              </div>
+              <div class="score-box">
+                <span data-i18n="venture.floorStat">Floor</span>
+                <strong id="venture-floor">1 / 3</strong>
+              </div>
+              <div class="score-box">
+                <span data-i18n="venture.livesStat">Lives</span>
+                <strong id="venture-lives">3</strong>
+              </div>
+              <div class="score-box">
+                <span data-i18n="venture.treasureStat">Treasure</span>
+                <strong id="venture-treasure">4</strong>
+              </div>
+            </div>
+
+            <div class="venture-controls-card">
+              <div class="venture-pad" role="group" aria-label="Move" data-i18n-aria-label="venture.dpadLabel">
+                <span></span>
+                <button class="venture-pad-btn" type="button" data-venture-move="0,-1" aria-label="Move up" data-i18n-aria-label="venture.dir.north">↑</button>
+                <span></span>
+                <button class="venture-pad-btn" type="button" data-venture-move="-1,0" aria-label="Move left" data-i18n-aria-label="venture.dir.west">←</button>
+                <span class="venture-pad-center" aria-hidden="true">✦</span>
+                <button class="venture-pad-btn" type="button" data-venture-move="1,0" aria-label="Move right" data-i18n-aria-label="venture.dir.east">→</button>
+                <span></span>
+                <button class="venture-pad-btn" type="button" data-venture-move="0,1" aria-label="Move down" data-i18n-aria-label="venture.dir.south">↓</button>
+                <span></span>
+              </div>
+              <button id="venture-fire" class="venture-fire" type="button" data-i18n="venture.fire">Fire</button>
+            </div>
+
+            <div class="venture-legend-card">
+              <p class="venture-legend-title" data-i18n="venture.legendTitle">Legend</p>
+              <div class="venture-legend">
+                <span><b class="venture-glyph mark-hero"></b><span data-i18n="venture.legendHero">Adventurer</span></span>
+                <span><b class="venture-glyph mark-ghoul"></b><span data-i18n="venture.legendGhoul">Ghoul</span></span>
+                <span><b class="venture-glyph mark-chest"></b><span data-i18n="venture.legendChest">Chest</span></span>
+                <span><b class="venture-glyph mark-stairs"></b><span data-i18n="venture.legendStairs">Stairs</span></span>
+              </div>
+            </div>
+
+            <p class="venture-best" id="venture-best">Best —</p>
+
+            <div class="game-actions">
+              <button id="venture-new" class="button button-primary" type="button" data-i18n="venture.newGame">New game</button>
+            </div>
+
+            <p class="game-hint" data-i18n="venture.controls">Move with Arrows or WASD. Enter a treasure room, take the chest, and the door seals until its ghouls are gone. Hold Space to shoot. Collect all four treasures to open the stairs in the hub, then reach them. Clear three floors. R new game.</p>
+            <p class="game-hint" data-i18n="venture.touch">Touch: hold a direction to move, and hold Fire to shoot.</p>
+            <p class="game-note" data-i18n="venture.note">The best final score is stored only in your browser.</p>
+            <p class="game-next"><a class="text-link" href="arabian.html" data-i18n="venture.nextArabian">Also try Arabian →</a></p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap venture-notes" id="notes">
+      <div class="section-head">
+        <p class="kicker" data-i18n="venture.notesKicker">Prototype notes</p>
+        <h2 data-i18n="venture.notesTitle">What this one is teaching me</h2>
+        <p class="section-lede" data-i18n="venture.notesLead">Two lessons from a dungeon where the door is the consequence of the treasure.</p>
+      </div>
+
+      <div class="note-grid">
+        <article class="note-card">
+          <span class="note-index">01</span>
+          <h3 data-i18n="venture.note1Title">A door is a commitment</h3>
+          <p data-i18n="venture.note1Text">Taking the chest seals the room. The loot is not a free pickup; it is a decision to finish the fight before you can leave. That turns every room into a small arena.</p>
+        </article>
+        <article class="note-card">
+          <span class="note-index">02</span>
+          <h3 data-i18n="venture.note2Title">The hub is the scoreboard</h3>
+          <p data-i18n="venture.note2Text">The stairs only open when all four rooms are empty of treasure. The hub is where progress is visible, and the last walk back through it is the reward for finishing the checklist.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p data-i18n="footer.note">This site is built with plain HTML, CSS, and JavaScript. No trackers, no build step. The games can use anything.</p>
+      <p><a href="https://github.com/YouKaiGhost/Wild-lightweight-mini-game-creation" data-i18n="footer.repo">Source on GitHub</a> · <a href="games.html" data-i18n="footer.games">All games</a> · <a id="footer-assets-link" href="https://github.com/YouKaiGhost/Wild-lightweight-mini-game-creation/blob/main/assets/README.md" data-i18n="footer.assets">Assets guide</a> · <span data-i18n="footer.license">MIT licensed. Take what is useful.</span></p>
+    </div>
+  </footer>
+
+  <noscript>
+    <p class="noscript">This demo needs JavaScript for the game and the language toggle. / 本 demo 需要 JavaScript 才能运行游戏和切换语言。</p>
+  </noscript>
+
+  <script src="i18n.js"></script>
+  <script src="venture-core.js"></script>
+  <script src="venture.js"></script>
+</body>
+</html>
