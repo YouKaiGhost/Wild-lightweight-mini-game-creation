@@ -31786,6 +31786,258 @@ a:focus-visible {
   .venture-glyph { width: 16px; height: 12px; }
 }
 
+/* Juno First */
+
+.game-card-juno { border-top-color: #67e8f9; }
+
+.juno-play { padding-top: clamp(44px, 6vw, 64px); }
+
+.juno-layout {
+  grid-template-columns: minmax(0, 720px) minmax(290px, 340px);
+  align-items: start;
+  justify-content: center;
+}
+
+.juno-board-shell { width: 100%; max-width: 720px; min-width: 0; }
+
+.juno-board-wrap {
+  position: relative;
+  overflow: hidden;
+  border-radius: 22px;
+  background: #080d1a;
+  box-shadow: inset 0 0 0 1px rgba(103, 232, 249, 0.18), 0 18px 44px rgba(3, 6, 12, 0.5);
+}
+
+.juno-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 9 / 8;
+  background: #080d1a;
+  outline: none;
+  touch-action: none;
+}
+
+.juno-canvas:focus-visible { outline: 2px solid rgba(103, 232, 249, 0.85); outline-offset: -2px; }
+
+.juno-journey {
+  margin-top: 12px;
+  padding: 18px;
+  border: 1px solid rgba(103, 232, 249, 0.4);
+  border-radius: 18px;
+  background: rgba(247, 241, 227, 0.98);
+  color: var(--ink);
+  box-shadow: 0 14px 30px rgba(3, 6, 12, 0.28);
+  text-align: center;
+}
+
+.juno-journey.is-hidden { display: none; }
+
+.juno-journey-kicker {
+  display: block;
+  color: var(--green);
+  font-size: 0.68rem;
+  font-weight: 900;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.juno-journey h2 {
+  margin: 2px 0 6px;
+  color: var(--green-dark);
+  font-size: clamp(1.2rem, 2.4vw, 1.6rem);
+  line-height: 1.15;
+}
+
+.juno-journey p {
+  max-width: 40rem;
+  margin: 0 auto 12px;
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.juno-journey-actions .button { background: #67e8f9; color: #062a30; box-shadow: 0 5px 0 #2b9bb0; }
+.juno-journey-actions .button:hover,
+.juno-journey-actions .button:focus-visible { box-shadow: 0 7px 0 #2b9bb0; }
+
+.juno-terminal {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border: 1px solid rgba(103, 232, 249, 0.2);
+  border-radius: 18px;
+  background: rgba(5, 8, 16, 0.82);
+}
+
+.juno-log { display: grid; gap: 5px; max-height: 128px; padding: 2px 4px; overflow-y: auto; scrollbar-width: thin; }
+
+.juno-line {
+  margin: 0;
+  color: rgba(224, 242, 254, 0.82);
+  font-family: "Courier New", "Cascadia Mono", "Segoe UI Mono", monospace;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.juno-line.is-system { color: rgba(224, 242, 254, 0.56); font-style: italic; }
+.juno-line.is-good { color: #67e8f9; }
+.juno-line.is-bad { color: #ffb38a; font-weight: 700; }
+
+.juno-panel { gap: 12px; justify-content: flex-start; }
+
+.juno-status-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid rgba(103, 232, 249, 0.2);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.065);
+}
+
+.juno-status-dot {
+  width: 14px;
+  height: 14px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: #67e8f9;
+  box-shadow: 0 0 0 5px rgba(103, 232, 249, 0.16);
+}
+
+.juno-status-dot.playing { background: var(--lime); box-shadow: 0 0 0 5px rgba(199, 243, 107, 0.14); }
+.juno-status-dot.danger { background: var(--orange); box-shadow: 0 0 0 5px rgba(228, 87, 46, 0.18); }
+.juno-status-dot.won { background: #8ce99a; box-shadow: 0 0 0 5px rgba(140, 233, 154, 0.16); }
+.juno-status-dot.lost { background: var(--orange); box-shadow: 0 0 0 5px rgba(228, 87, 46, 0.18); }
+
+.juno-status-card span:last-child { color: var(--paper); font-size: 0.96rem; font-weight: 800; line-height: 1.35; }
+
+.juno-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.juno-stats .score-box { padding: 10px 12px 8px; }
+.juno-stats .score-box strong { font-size: 1.05rem; letter-spacing: -0.02em; white-space: nowrap; }
+
+.juno-controls-card {
+  padding: 12px 14px;
+  border: 1px solid rgba(103, 232, 249, 0.18);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.045);
+}
+
+.juno-pad { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; max-width: 202px; margin-inline: auto; }
+
+.juno-pad-btn {
+  min-height: 42px;
+  border: 1px solid rgba(103, 232, 249, 0.3);
+  border-radius: 10px;
+  background: rgba(103, 232, 249, 0.08);
+  color: var(--paper);
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 800;
+  cursor: pointer;
+  touch-action: none;
+  user-select: none;
+}
+
+.juno-pad-btn:hover,
+.juno-pad-btn.is-active { background: rgba(103, 232, 249, 0.26); border-color: rgba(103, 232, 249, 0.65); }
+.juno-pad-btn:focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
+.juno-pad-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+
+.juno-pad-center { display: grid; place-items: center; color: rgba(103, 232, 249, 0.7); font-size: 0.78rem; }
+
+.juno-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 8px; }
+
+.juno-fire, .juno-warp {
+  min-height: 44px;
+  border: 0;
+  border-radius: 12px;
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  touch-action: none;
+  user-select: none;
+}
+
+.juno-fire { background: #fbbf24; color: #2a1d05; box-shadow: 0 4px 0 #b17c0b; }
+.juno-fire:hover { background: #fde68a; }
+.juno-fire.is-active { background: #fde68a; transform: translateY(2px); box-shadow: 0 2px 0 #b17c0b; }
+.juno-fire:focus-visible, .juno-warp:focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
+.juno-fire:disabled { opacity: 0.35; cursor: not-allowed; transform: none; box-shadow: none; }
+
+.juno-warp { background: #c4b5fd; color: #241d3a; box-shadow: 0 4px 0 #7c6fae; }
+.juno-warp:hover { background: #ddd6fe; }
+.juno-warp:active { transform: translateY(2px); box-shadow: 0 2px 0 #7c6fae; }
+.juno-warp:disabled { opacity: 0.35; cursor: not-allowed; transform: none; box-shadow: none; }
+.juno-warp.is-empty { background: rgba(196, 181, 253, 0.35); }
+
+.juno-legend-card {
+  padding: 12px 14px;
+  border: 1px solid rgba(103, 232, 249, 0.18);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.045);
+}
+
+.juno-legend-title {
+  margin: 0 0 7px;
+  color: rgba(247, 241, 227, 0.62);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.juno-legend { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 8px; }
+.juno-legend span { display: flex; align-items: center; gap: 5px; min-width: 0; color: rgba(247, 241, 227, 0.65); font-size: 0.68rem; font-weight: 700; }
+
+.juno-glyph { display: block; width: 18px; height: 14px; flex: 0 0 auto; border-radius: 4px; }
+.juno-glyph.mark-ship { background: #e0f2fe; }
+.juno-glyph.mark-diver { background: #fb7185; }
+.juno-glyph.mark-shot { background: #67e8f9; }
+.juno-glyph.mark-warp { background: #c4b5fd; }
+
+.juno-best { margin: 0; color: rgba(247, 241, 227, 0.65); font-size: 0.8rem; font-weight: 800; }
+.juno-notes .section-head { margin-bottom: clamp(24px, 3vw, 34px); }
+
+@media (max-width: 980px) {
+  .juno-layout { grid-template-columns: minmax(0, 1fr); }
+  .juno-board-shell { width: 100%; max-width: 720px; margin-inline: auto; }
+  .juno-panel { display: flex; align-items: stretch; width: 100%; max-width: 480px; margin-inline: auto; }
+}
+
+@media (max-width: 720px) {
+  .juno-journey { padding: 14px; }
+  .juno-log { max-height: 116px; }
+  .juno-stats .score-box strong { font-size: 1rem; }
+  .juno-pad-btn { min-height: 40px; }
+}
+
+@media (max-width: 430px) {
+  .juno-board-shell .game-caption { display: none; }
+  .juno-journey { padding: 12px; }
+  .juno-journey h2 { font-size: 1.1rem; }
+  .juno-journey p { margin-bottom: 9px; font-size: 0.8rem; }
+  .juno-terminal { padding: 10px 11px; }
+  .juno-log { max-height: 104px; }
+  .juno-line { font-size: 0.76rem; }
+  .juno-status-card { padding: 11px; gap: 9px; }
+  .juno-status-card span:last-child { font-size: 0.84rem; }
+  .juno-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+  .juno-stats .score-box { padding: 6px 6px 5px; }
+  .juno-stats .score-box span { font-size: 0.6rem; letter-spacing: 0.08em; }
+  .juno-stats .score-box strong { font-size: 0.86rem; }
+  .juno-controls-card, .juno-legend-card { padding: 10px 11px; }
+  .juno-pad { max-width: 178px; gap: 3px; }
+  .juno-pad-btn { min-height: 38px; }
+  .juno-actions { gap: 4px; }
+  .juno-fire, .juno-warp { min-height: 40px; font-size: 0.76rem; }
+  .juno-legend span { font-size: 0.62rem; }
+  .juno-glyph { width: 16px; height: 12px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
