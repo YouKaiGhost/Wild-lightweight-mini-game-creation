@@ -36562,6 +36562,14 @@ a:focus-visible {
 .spanic-legend .lock-glyph.mark-coin { background: #fbbf24; }
 .spanic-legend .lock-glyph.mark-door { background: #fb7185; }
 
+/* Blue Print */
+.game-card-blueprint { border-top-color: #3b82f6; }
+.blueprint-legend .lock-glyph.mark-thief { background: #0d9488; }
+.blueprint-legend .lock-glyph.mark-cop { background: #fbbf24; }
+.blueprint-legend .lock-glyph.mark-coin { background: #38bdf8; }
+.blueprint-legend .lock-glyph.mark-door { background: #7c3aed; }
+.lock-info-row strong.blueprint-open { color: #86efac; }
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
