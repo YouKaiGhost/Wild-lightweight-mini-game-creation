@@ -33984,6 +33984,229 @@ a:focus-visible {
   .bank-glyph { width: 16px; height: 12px; }
 }
 
+/* Circus Charlie */
+
+.game-card-circus { border-top-color: #f472b6; }
+
+.circus-play { padding-top: clamp(44px, 6vw, 64px); }
+
+.circus-layout {
+  grid-template-columns: minmax(0, 720px) minmax(290px, 340px);
+  align-items: start;
+  justify-content: center;
+}
+
+.circus-board-shell { width: 100%; max-width: 720px; min-width: 0; }
+
+.circus-board-wrap {
+  position: relative;
+  overflow: hidden;
+  border-radius: 22px;
+  background: #160914;
+  box-shadow: inset 0 0 0 1px rgba(244, 114, 182, 0.22), 0 18px 44px rgba(6, 3, 9, 0.52);
+}
+
+.circus-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 9 / 8;
+  background: #160914;
+  outline: none;
+  touch-action: none;
+}
+
+.circus-canvas:focus-visible { outline: 2px solid rgba(244, 114, 182, 0.9); outline-offset: -2px; }
+
+.circus-journey {
+  margin-top: 12px;
+  padding: 18px;
+  border: 1px solid rgba(244, 114, 182, 0.38);
+  border-radius: 18px;
+  background: rgba(247, 241, 227, 0.98);
+  color: var(--ink);
+  box-shadow: 0 14px 30px rgba(6, 3, 9, 0.3);
+  text-align: center;
+}
+
+.circus-journey.is-hidden { display: none; }
+
+.circus-journey-kicker {
+  display: block;
+  color: var(--green);
+  font-size: 0.68rem;
+  font-weight: 900;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.circus-journey h2 {
+  margin: 2px 0 6px;
+  color: var(--green-dark);
+  font-size: clamp(1.2rem, 2.4vw, 1.6rem);
+  line-height: 1.15;
+}
+
+.circus-journey p {
+  max-width: 40rem;
+  margin: 0 auto 12px;
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.circus-journey-actions .button { background: #f472b6; color: #3a0a25; box-shadow: 0 5px 0 #a83c78; }
+.circus-journey-actions .button:hover,
+.circus-journey-actions .button:focus-visible { box-shadow: 0 7px 0 #a83c78; }
+
+.circus-terminal {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border: 1px solid rgba(244, 114, 182, 0.2);
+  border-radius: 18px;
+  background: rgba(9, 4, 11, 0.82);
+}
+
+.circus-log { display: grid; gap: 5px; max-height: 128px; padding: 2px 4px; overflow-y: auto; scrollbar-width: thin; }
+
+.circus-line {
+  margin: 0;
+  color: rgba(255, 243, 248, 0.82);
+  font-family: "Courier New", "Cascadia Mono", "Segoe UI Mono", monospace;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.circus-line.is-system { color: rgba(255, 243, 248, 0.56); font-style: italic; }
+.circus-line.is-good { color: #fbbf24; }
+.circus-line.is-bad { color: #ffb38a; font-weight: 700; }
+
+.circus-panel { gap: 12px; justify-content: flex-start; }
+
+.circus-status-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid rgba(244, 114, 182, 0.22);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.065);
+}
+
+.circus-status-dot {
+  width: 14px;
+  height: 14px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: #fbbf24;
+  box-shadow: 0 0 0 5px rgba(251, 191, 36, 0.16);
+}
+
+.circus-status-dot.playing { background: var(--lime); box-shadow: 0 0 0 5px rgba(199, 243, 107, 0.14); }
+.circus-status-dot.won { background: #8ce99a; box-shadow: 0 0 0 5px rgba(140, 233, 154, 0.16); }
+.circus-status-dot.lost { background: var(--orange); box-shadow: 0 0 0 5px rgba(228, 87, 46, 0.18); }
+
+.circus-status-card span:last-child { color: var(--paper); font-size: 0.96rem; font-weight: 800; line-height: 1.35; }
+
+.circus-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.circus-stats .score-box { padding: 10px 12px 8px; }
+.circus-stats .score-box strong { font-size: 1.05rem; letter-spacing: -0.02em; white-space: nowrap; }
+
+.circus-controls-card {
+  padding: 12px 14px;
+  border: 1px solid rgba(244, 114, 182, 0.2);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.045);
+}
+
+.circus-tap {
+  width: 100%;
+  min-height: 56px;
+  border: 0;
+  border-radius: 14px;
+  background: linear-gradient(180deg, #fde68a, #f59e0b);
+  color: #3f1d0b;
+  font: inherit;
+  font-size: 1.08rem;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  box-shadow: 0 5px 0 #a85d0a;
+}
+
+.circus-tap:hover { background: linear-gradient(180deg, #fef3c7, #fbbf24); }
+.circus-tap:active { transform: translateY(2px); box-shadow: 0 3px 0 #a85d0a; }
+.circus-tap:focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
+.circus-tap:disabled { opacity: 0.35; cursor: not-allowed; transform: none; box-shadow: none; }
+
+.circus-control-hint { margin: 9px 2px 0; color: rgba(247, 241, 227, 0.62); font-size: 0.72rem; font-weight: 700; line-height: 1.4; text-align: center; }
+
+.circus-legend-card {
+  padding: 12px 14px;
+  border: 1px solid rgba(244, 114, 182, 0.2);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.045);
+}
+
+.circus-legend-title {
+  margin: 0 0 7px;
+  color: rgba(247, 241, 227, 0.62);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.circus-legend { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 8px; }
+.circus-legend span { display: flex; align-items: center; gap: 5px; min-width: 0; color: rgba(247, 241, 227, 0.65); font-size: 0.68rem; font-weight: 700; }
+
+.circus-glyph { display: block; width: 18px; height: 14px; flex: 0 0 auto; border-radius: 4px; }
+.circus-glyph.mark-lion { background: #f59e0b; }
+.circus-glyph.mark-rope { background: #fef3c7; }
+.circus-glyph.mark-trampoline { background: #38bdf8; }
+.circus-glyph.mark-fire { background: #f97316; }
+
+.circus-best { margin: 0; color: rgba(247, 241, 227, 0.65); font-size: 0.8rem; font-weight: 800; }
+.circus-notes .section-head { margin-bottom: clamp(24px, 3vw, 34px); }
+
+@media (max-width: 980px) {
+  .circus-layout { grid-template-columns: minmax(0, 1fr); }
+  .circus-board-shell { width: 100%; max-width: 720px; margin-inline: auto; }
+  .circus-panel { display: flex; align-items: stretch; width: 100%; max-width: 480px; margin-inline: auto; }
+}
+
+@media (max-width: 720px) {
+  .circus-journey { padding: 14px; }
+  .circus-log { max-height: 116px; }
+  .circus-stats .score-box strong { font-size: 1rem; }
+  .circus-tap { min-height: 52px; }
+}
+
+@media (max-width: 430px) {
+  .circus-board-shell .game-caption { display: none; }
+  .circus-journey { padding: 12px; }
+  .circus-journey h2 { font-size: 1.1rem; }
+  .circus-journey p { margin-bottom: 9px; font-size: 0.8rem; }
+  .circus-terminal { padding: 10px 11px; }
+  .circus-log { max-height: 104px; }
+  .circus-line { font-size: 0.76rem; }
+  .circus-status-card { padding: 11px; gap: 9px; }
+  .circus-status-card span:last-child { font-size: 0.84rem; }
+  .circus-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+  .circus-stats .score-box { padding: 6px 6px 5px; }
+  .circus-stats .score-box span { font-size: 0.6rem; letter-spacing: 0.08em; }
+  .circus-stats .score-box strong { font-size: 0.86rem; }
+  .circus-controls-card, .circus-legend-card { padding: 10px 11px; }
+  .circus-tap { min-height: 48px; font-size: 0.98rem; }
+  .circus-control-hint { font-size: 0.66rem; }
+  .circus-legend span { font-size: 0.62rem; }
+  .circus-glyph { width: 16px; height: 12px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
