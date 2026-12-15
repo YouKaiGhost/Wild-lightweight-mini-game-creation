@@ -36555,6 +36555,13 @@ a:focus-visible {
 .dkong-legend .kangaroo-glyph.mark-fruit { background: #d97706; }
 .dkong-legend .kangaroo-glyph.mark-monkey { background: #7c3f16; }
 
+/* Space Panic */
+.game-card-spanic { border-top-color: #8b5cf6; }
+.spanic-legend .lock-glyph.mark-thief { background: #38bdf8; }
+.spanic-legend .lock-glyph.mark-cop { background: #a3e635; }
+.spanic-legend .lock-glyph.mark-coin { background: #fbbf24; }
+.spanic-legend .lock-glyph.mark-door { background: #fb7185; }
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
