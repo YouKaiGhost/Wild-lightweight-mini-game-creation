@@ -36587,6 +36587,13 @@ a:focus-visible {
 .lock-info-row strong.swim-calm { color: #86efac; }
 .lock-info-row strong.swim-fast { color: #fda4af; }
 
+/* Mario Bros. */
+.game-card-mariobros { border-top-color: #f87171; }
+.mario-legend .kangaroo-glyph.mark-kangaroo { background: #ef4444; }
+.mario-legend .kangaroo-glyph.mark-joey { background: #4ade80; }
+.mario-legend .kangaroo-glyph.mark-fruit { background: #fbbf24; }
+.mario-legend .kangaroo-glyph.mark-monkey { background: #64748b; }
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
