@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en" data-title-key="meta.mikieTitle" data-description-key="meta.mikieDescription">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#21130d">
+  <meta name="description" content="A small Mikie: grab hearts, bump teachers and rivals, and reach the open door before the bell.">
+  <title>Mikie, but small — Wild Lightweight Mini-Game Creation</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
+
+  <header class="site-header">
+    <div class="header-inner wrap">
+      <a class="brand" href="index.html" aria-label="Wild Lightweight Mini-Game Creation">
+        <span class="brand-mark" aria-hidden="true">W</span>
+        <span class="brand-name">wild<br><span>mini</span></span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <a href="games.html" class="is-active" data-i18n="nav.games">Games</a>
+        <a href="index.html#log" data-i18n="nav.log">Recreation log</a>
+        <a href="index.html#notes" data-i18n="nav.notes">Design notes</a>
+        <a href="index.html#assets" data-i18n="nav.assets">Assets</a>
+        <a href="index.html#maker" data-i18n="nav.about">About</a>
+      </nav>
+
+      <button id="lang-toggle" class="lang-toggle" type="button" aria-label="Switch to Chinese">
+        <span aria-hidden="true">中文</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="section play-section mikie-play" id="play">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker" data-i18n="mikie.kicker">Recreation 106</p>
+          <h1 data-i18n="mikie.title">Mikie, but small</h1>
+          <p class="section-lede" data-i18n="mikie.lead">Grab the hearts, bump the bullies, and reach the door before the bell.</p>
+        </div>
+
+        <div class="game-layout mikie-layout">
+          <div class="game-board mikie-board-shell">
+            <div class="mikie-board-wrap">
+              <canvas id="mikie-canvas" class="mikie-canvas" width="720" height="640" tabindex="0" role="img" aria-label="Mikie. A student gathers hearts in a school room while a teacher and rivals chase." data-i18n-aria-label="mikie.boardLabel"></canvas>
+            </div>
+
+            <div id="mikie-journey" class="mikie-journey">
+              <span class="mikie-journey-kicker" data-i18n="mikie.journeyKicker">Hearts, bullies, door</span>
+              <h2 id="mikie-journey-title">Make it to the door</h2>
+              <p id="mikie-journey-text">Move with the arrow keys or WASD. Collect every heart to open the top door. Each heart gives one energy; with energy, touching a teacher or rival bumps them and stuns them for a moment. Without energy, a touch costs a life. Reach the open door to clear the period. Three periods, three lives.</p>
+              <div class="mikie-journey-actions">
+                <button id="mikie-journey-next" class="button button-primary" type="button" data-i18n="mikie.startPeriod">Start the period</button>
+              </div>
+            </div>
+
+            <div class="mikie-terminal">
+              <div id="mikie-log" class="mikie-log" role="log" aria-label="School log" aria-live="polite" data-i18n-aria-label="mikie.logLabel"></div>
+            </div>
+
+            <p class="game-caption" data-i18n="mikie.caption">Arrow keys / WASD move · R new game.</p>
+          </div>
+
+          <aside class="game-panel mikie-panel">
+            <div class="mikie-status-card">
+              <span class="mikie-status-dot" id="mikie-status-dot" aria-hidden="true"></span>
+              <span id="mikie-status-text" aria-live="polite">Ready. Start the period.</span>
+            </div>
+
+            <div class="score-row mikie-stats">
+              <div class="score-box">
+                <span data-i18n="mikie.score">Score</span>
+                <strong id="mikie-score">0</strong>
+              </div>
+              <div class="score-box">
+                <span data-i18n="mikie.periodStat">Period</span>
+                <strong id="mikie-stage">1 / 3</strong>
+              </div>
+              <div class="score-box">
+                <span data-i18n="mikie.heartsStat">Hearts</span>
+                <strong id="mikie-hearts">0/4</strong>
+              </div>
+              <div class="score-box">
+                <span data-i18n="mikie.livesStat">Lives</span>
+                <strong id="mikie-lives">3</strong>
+              </div>
+            </div>
+
+            <div class="mikie-controls-card">
+              <div class="mikie-pad" role="group" aria-label="Move" data-i18n-aria-label="mikie.dpadLabel">
+                <span></span>
+                <button class="mikie-pad-btn" type="button" data-mikie-dir="up" aria-label="Move up" data-i18n-aria-label="mikie.dir.up">↑</button>
+                <span></span>
+                <button class="mikie-pad-btn" type="button" data-mikie-dir="left" aria-label="Move left" data-i18n-aria-label="mikie.dir.left">←</button>
+                <span class="mikie-pad-center" aria-hidden="true">♥</span>
+                <button class="mikie-pad-btn" type="button" data-mikie-dir="right" aria-label="Move right" data-i18n-aria-label="mikie.dir.right">→</button>
+                <span></span>
+                <button class="mikie-pad-btn" type="button" data-mikie-dir="down" aria-label="Move down" data-i18n-aria-label="mikie.dir.down">↓</button>
+                <span></span>
+              </div>
+              <div class="mikie-energy-line">
+                <span data-i18n="mikie.energyLabel">Heart energy</span>
+                <strong id="mikie-energy" aria-live="polite">♡ ♡ ♡</strong>
+              </div>
+            </div>
+
+            <div class="mikie-legend-card">
+              <p class="mikie-legend-title" data-i18n="mikie.legendTitle">Legend</p>
+              <div class="mikie-legend">
+                <span><b class="mikie-glyph mark-mikie"></b><span data-i18n="mikie.legendMikie">Mikie</span></span>
+                <span><b class="mikie-glyph mark-teacher"></b><span data-i18n="mikie.legendTeacher">Teacher</span></span>
+                <span><b class="mikie-glyph mark-rival"></b><span data-i18n="mikie.legendRival">Rival</span></span>
+                <span><b class="mikie-glyph mark-heart"></b><span data-i18n="mikie.legendHeart">Heart</span></span>
+              </div>
+            </div>
+
+            <p class="mikie-best" id="mikie-best">Best —</p>
+
+            <div class="game-actions">
+              <button id="mikie-new" class="button button-primary" type="button" data-i18n="mikie.newGame">New game</button>
+            </div>
+
+            <p class="game-hint" data-i18n="mikie.controls">Move with the arrow keys or WASD. Collect every heart to open the top door; each heart adds one bump energy. With energy, run into a teacher or rival to bump them for points and a short stun. Without energy, touching one costs a life. R new game.</p>
+            <p class="game-hint" data-i18n="mikie.touch">Touch: hold the arrows to move. Touching a bully with energy bumps them.</p>
+            <p class="game-note" data-i18n="mikie.note">The best final score is stored only in your browser.</p>
+            <p class="game-next"><a class="text-link" href="rocn-rope.html" data-i18n="mikie.nextRoc">Also try Roc'n Rope →</a></p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap mikie-notes" id="notes">
+      <div class="section-head">
+        <p class="kicker" data-i18n="mikie.notesKicker">Prototype notes</p>
+        <h2 data-i18n="mikie.notesTitle">What this one is teaching me</h2>
+        <p class="section-lede" data-i18n="mikie.notesLead">Two lessons from a classroom where the pickup is also the weapon.</p>
+      </div>
+
+      <div class="note-grid">
+        <article class="note-card">
+          <span class="note-index">01</span>
+          <h3 data-i18n="mikie.note1Title">Hearts turn danger into a choice</h3>
+          <p data-i18n="mikie.note1Text">When Mikie has energy, touching an enemy is no longer only a failure. Bumping spends that energy for points and a short stun, so the player chooses whether to cash a heart in or keep it as a shield.</p>
+        </article>
+        <article class="note-card">
+          <span class="note-index">02</span>
+          <h3 data-i18n="mikie.note2Title">An open door changes the route</h3>
+          <p data-i18n="mikie.note2Text">The room is a collection lap until the last heart, then it becomes a race to the top door with every bully still chasing. One state flip changes what the floor is for.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p data-i18n="footer.note">This site is built with plain HTML, CSS, and JavaScript. No trackers, no build step. The games can use anything.</p>
+      <p><a href="https://github.com/YouKaiGhost/Wild-lightweight-mini-game-creation" data-i18n="footer.repo">Source on GitHub</a> · <a href="games.html" data-i18n="footer.games">All games</a> · <a id="footer-assets-link" href="https://github.com/YouKaiGhost/Wild-lightweight-mini-game-creation/blob/main/assets/README.md" data-i18n="footer.assets">Assets guide</a> · <span data-i18n="footer.license">MIT licensed. Take what is useful.</span></p>
+    </div>
+  </footer>
+
+  <noscript>
+    <p class="noscript">This demo needs JavaScript for the game and the language toggle. / 本 demo 需要 JavaScript 才能运行游戏和切换语言。</p>
+  </noscript>
+
+  <script src="i18n.js"></script>
+  <script src="mikie-core.js"></script>
+  <script src="mikie.js"></script>
+</body>
+</html>
