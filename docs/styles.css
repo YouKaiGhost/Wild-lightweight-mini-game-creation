@@ -36570,6 +36570,14 @@ a:focus-visible {
 .blueprint-legend .lock-glyph.mark-door { background: #7c3aed; }
 .lock-info-row strong.blueprint-open { color: #86efac; }
 
+/* The Pit */
+.game-card-thepit { border-top-color: #b45309; }
+.pit-legend .kangaroo-glyph.mark-kangaroo { background: #f97316; }
+.pit-legend .kangaroo-glyph.mark-joey { background: #fbbf24; }
+.pit-legend .kangaroo-glyph.mark-monkey { background: #8b765f; }
+.pit-legend .kangaroo-glyph.mark-fruit { background: #22c55e; }
+.kangaroo-info-row strong.pit-open { color: #86efac; }
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
