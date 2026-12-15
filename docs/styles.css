@@ -36616,6 +36616,17 @@ a:focus-visible {
 .moon-legend .lock-glyph.mark-coin { background: #a8a29e; }
 .moon-legend .lock-glyph.mark-door { background: #fbbf24; }
 
+/* Amidar */
+.game-card-amidar { border-top-color: #c084fc; }
+.amidar-legend .kangaroo-glyph.mark-kangaroo { background: #f472b6; }
+.amidar-legend .kangaroo-glyph.mark-joey { background: #a855f7; }
+.amidar-legend .kangaroo-glyph.mark-monkey { background: #ef4444; }
+.amidar-legend .kangaroo-glyph.mark-fruit { background: #38bdf8; }
+.amidar-jump { display: block; width: 100%; max-width: 184px; margin: 8px auto 0; padding: 10px 16px; border-radius: 12px; border: 2px solid #fbbf24; background: #2b1c4f; color: #fef3c7; font: inherit; font-weight: 800; cursor: pointer; }
+.amidar-jump:hover { background: #3b2a66; border-color: #fde68a; }
+.amidar-jump:focus-visible { outline: 3px solid #fbbf24; outline-offset: 2px; }
+.amidar-jump:disabled { opacity: 0.4; cursor: not-allowed; }
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
