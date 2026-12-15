@@ -36594,6 +36594,14 @@ a:focus-visible {
 .mario-legend .kangaroo-glyph.mark-fruit { background: #fbbf24; }
 .mario-legend .kangaroo-glyph.mark-monkey { background: #64748b; }
 
+/* Frostbite */
+.game-card-frostbite { border-top-color: #7dd3fc; }
+.frost-legend .lock-glyph.mark-thief { background: #f97316; }
+.frost-legend .lock-glyph.mark-cop { background: #38bdf8; }
+.frost-legend .lock-glyph.mark-coin { background: #fb923c; }
+.frost-legend .lock-glyph.mark-door { background: #fb7185; }
+.lock-info-row strong.frost-cold { color: #fda4af; }
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
