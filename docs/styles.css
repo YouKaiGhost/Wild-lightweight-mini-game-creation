@@ -35676,6 +35676,275 @@ a:focus-visible {
   .dkjr-glyph { width: 16px; height: 12px; }
 }
 
+/* Food Fight */
+
+.game-card-foodfight { border-top-color: #fb923c; }
+
+.foodfight-play { padding-top: clamp(44px, 6vw, 64px); }
+
+.foodfight-layout {
+  grid-template-columns: minmax(0, 720px) minmax(290px, 340px);
+  align-items: start;
+  justify-content: center;
+}
+
+.foodfight-board-shell { width: 100%; max-width: 720px; min-width: 0; }
+
+.foodfight-board-wrap {
+  position: relative;
+  overflow: hidden;
+  border-radius: 22px;
+  background: #1b1008;
+  box-shadow: inset 0 0 0 1px rgba(251, 146, 60, 0.22), 0 18px 44px rgba(8, 4, 2, 0.55);
+}
+
+.foodfight-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 9 / 8;
+  background: #1b1008;
+  outline: none;
+  touch-action: none;
+}
+
+.foodfight-canvas:focus-visible { outline: 2px solid rgba(251, 146, 60, 0.9); outline-offset: -2px; }
+
+.foodfight-journey {
+  margin-top: 12px;
+  padding: 18px;
+  border: 1px solid rgba(251, 146, 60, 0.4);
+  border-radius: 18px;
+  background: rgba(247, 241, 227, 0.98);
+  color: var(--ink);
+  box-shadow: 0 14px 30px rgba(8, 4, 2, 0.3);
+  text-align: center;
+}
+
+.foodfight-journey.is-hidden { display: none; }
+
+.foodfight-journey-kicker {
+  display: block;
+  color: var(--green);
+  font-size: 0.68rem;
+  font-weight: 900;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.foodfight-journey h2 {
+  margin: 2px 0 6px;
+  color: var(--green-dark);
+  font-size: clamp(1.2rem, 2.4vw, 1.6rem);
+  line-height: 1.15;
+}
+
+.foodfight-journey p {
+  max-width: 40rem;
+  margin: 0 auto 12px;
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.foodfight-journey-actions .button { background: #fb923c; color: #3b1704; box-shadow: 0 5px 0 #b45309; }
+.foodfight-journey-actions .button:hover,
+.foodfight-journey-actions .button:focus-visible { box-shadow: 0 7px 0 #b45309; }
+
+.foodfight-terminal {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border: 1px solid rgba(251, 146, 60, 0.2);
+  border-radius: 18px;
+  background: rgba(18, 8, 5, 0.84);
+}
+
+.foodfight-log { display: grid; gap: 5px; max-height: 128px; padding: 2px 4px; overflow-y: auto; scrollbar-width: thin; }
+
+.foodfight-line {
+  margin: 0;
+  color: rgba(255, 245, 235, 0.84);
+  font-family: "Courier New", "Cascadia Mono", "Segoe UI Mono", monospace;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.foodfight-line.is-system { color: rgba(255, 245, 235, 0.56); font-style: italic; }
+.foodfight-line.is-good { color: #fde047; }
+.foodfight-line.is-bad { color: #ffb38a; font-weight: 700; }
+
+.foodfight-panel { gap: 12px; justify-content: flex-start; }
+
+.foodfight-status-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid rgba(251, 146, 60, 0.22);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.065);
+}
+
+.foodfight-status-dot {
+  width: 14px;
+  height: 14px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: #fbbf24;
+  box-shadow: 0 0 0 5px rgba(251, 191, 36, 0.16);
+}
+
+.foodfight-status-dot.playing { background: var(--lime); box-shadow: 0 0 0 5px rgba(199, 243, 107, 0.14); }
+.foodfight-status-dot.playing.danger { background: var(--orange); box-shadow: 0 0 0 5px rgba(228, 87, 46, 0.18); }
+.foodfight-status-dot.won { background: #8ce99a; box-shadow: 0 0 0 5px rgba(140, 233, 154, 0.16); }
+.foodfight-status-dot.lost { background: var(--orange); box-shadow: 0 0 0 5px rgba(228, 87, 46, 0.18); }
+
+.foodfight-status-card span:last-child { color: var(--paper); font-size: 0.96rem; font-weight: 800; line-height: 1.35; }
+
+.foodfight-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.foodfight-stats .score-box { padding: 10px 12px 8px; }
+.foodfight-stats .score-box strong { font-size: 1.05rem; letter-spacing: -0.02em; white-space: nowrap; }
+
+.foodfight-controls-card {
+  padding: 12px 14px;
+  border: 1px solid rgba(251, 146, 60, 0.2);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.045);
+}
+
+.foodfight-pad { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; max-width: 184px; margin-inline: auto; }
+
+.foodfight-pad-btn {
+  min-height: 42px;
+  border: 1px solid rgba(254, 243, 199, 0.3);
+  border-radius: 10px;
+  background: rgba(251, 146, 60, 0.09);
+  color: var(--paper);
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 800;
+  cursor: pointer;
+  touch-action: none;
+  user-select: none;
+}
+
+.foodfight-pad-btn:hover { background: rgba(251, 146, 60, 0.24); border-color: rgba(254, 243, 199, 0.62); }
+.foodfight-pad-btn:focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
+.foodfight-pad-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+.foodfight-pad-btn.is-active { background: #fb923c; border-color: #ffedd5; color: #3b1704; }
+.foodfight-pad-center { display: grid; place-items: center; color: #fdba74; font-size: 0.78rem; }
+
+.foodfight-throw {
+  width: 100%;
+  min-height: 52px;
+  margin-top: 9px;
+  border: 0;
+  border-radius: 12px;
+  background: linear-gradient(180deg, #fed7aa, #fb923c);
+  color: #3b1704;
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 900;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  box-shadow: 0 4px 0 #b45309;
+}
+
+.foodfight-throw:hover { background: linear-gradient(180deg, #ffedd5, #fdba74); }
+.foodfight-throw:active { transform: translateY(2px); box-shadow: 0 2px 0 #b45309; }
+.foodfight-throw:focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
+.foodfight-throw:disabled { opacity: 0.35; cursor: not-allowed; transform: none; box-shadow: none; }
+
+.foodfight-ammo-row, .foodfight-cone-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 8px;
+  color: rgba(247, 241, 227, 0.66);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.foodfight-ammo-row { margin-top: 10px; padding-top: 9px; border-top: 1px solid rgba(254, 243, 199, 0.14); }
+.foodfight-cone-row { margin-top: 4px; }
+.foodfight-ammo-row strong { color: #fde68a; font-size: 0.85rem; }
+.foodfight-cone-row strong { color: rgba(253, 186, 116, 0.85); font-size: 0.76rem; text-align: right; text-transform: none; letter-spacing: 0.02em; }
+.foodfight-cone-row strong.is-danger { color: #fda4af; text-shadow: 0 0 10px rgba(251, 113, 133, 0.35); }
+
+.foodfight-tip { margin: 8px 0 0; color: rgba(247, 241, 227, 0.56); font-size: 0.7rem; font-weight: 700; line-height: 1.4; text-align: center; }
+
+.foodfight-legend-card {
+  padding: 12px 14px;
+  border: 1px solid rgba(251, 146, 60, 0.2);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.045);
+}
+
+.foodfight-legend-title {
+  margin: 0 0 7px;
+  color: rgba(247, 241, 227, 0.62);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.foodfight-legend { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 8px; }
+.foodfight-legend span { display: flex; align-items: center; gap: 5px; min-width: 0; color: rgba(247, 241, 227, 0.65); font-size: 0.68rem; font-weight: 700; }
+
+.foodfight-glyph { display: block; width: 18px; height: 14px; flex: 0 0 auto; border-radius: 4px; }
+.foodfight-glyph.mark-charley { background: #f8fafc; }
+.foodfight-glyph.mark-chef { background: #fdba74; }
+.foodfight-glyph.mark-food { background: #ef4444; }
+.foodfight-glyph.mark-cone { background: #fda4af; }
+
+.foodfight-best { margin: 0; color: rgba(247, 241, 227, 0.65); font-size: 0.8rem; font-weight: 800; }
+.foodfight-notes .section-head { margin-bottom: clamp(24px, 3vw, 34px); }
+
+@media (max-width: 980px) {
+  .foodfight-layout { grid-template-columns: minmax(0, 1fr); }
+  .foodfight-board-shell { width: 100%; max-width: 720px; margin-inline: auto; }
+  .foodfight-panel { display: flex; align-items: stretch; width: 100%; max-width: 480px; margin-inline: auto; }
+}
+
+@media (max-width: 720px) {
+  .foodfight-journey { padding: 14px; }
+  .foodfight-log { max-height: 116px; }
+  .foodfight-stats .score-box strong { font-size: 1rem; }
+}
+
+@media (max-width: 430px) {
+  .foodfight-board-shell .game-caption { display: none; }
+  .foodfight-journey { padding: 12px; }
+  .foodfight-journey h2 { font-size: 1.1rem; }
+  .foodfight-journey p { margin-bottom: 9px; font-size: 0.8rem; }
+  .foodfight-terminal { padding: 10px 11px; }
+  .foodfight-log { max-height: 104px; }
+  .foodfight-line { font-size: 0.76rem; }
+  .foodfight-status-card { padding: 11px; gap: 9px; }
+  .foodfight-status-card span:last-child { font-size: 0.84rem; }
+  .foodfight-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+  .foodfight-stats .score-box { padding: 6px 6px 5px; }
+  .foodfight-stats .score-box span { font-size: 0.6rem; letter-spacing: 0.08em; }
+  .foodfight-stats .score-box strong { font-size: 0.86rem; }
+  .foodfight-controls-card, .foodfight-legend-card { padding: 10px 11px; }
+  .foodfight-pad { max-width: 168px; gap: 3px; }
+  .foodfight-pad-btn { min-height: 38px; }
+  .foodfight-throw { min-height: 46px; font-size: 0.9rem; }
+  .foodfight-ammo-row, .foodfight-cone-row { font-size: 0.66rem; }
+  .foodfight-cone-row strong { font-size: 0.7rem; }
+  .foodfight-tip { font-size: 0.66rem; }
+  .foodfight-legend span { font-size: 0.62rem; }
+  .foodfight-glyph { width: 16px; height: 12px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
