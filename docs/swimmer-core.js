@@ -1,0 +1,29 @@
+(function(){
+const W=720,H=640,HEADER_H=64,LANES=4,RIVER_LEFT=48,RIVER_RIGHT=672,RIVER_TOP=172,RIVER_BOTTOM=556,LANE_H=(RIVER_BOTTOM-RIVER_TOP)/LANES,MAX_STAGE=3,START_LIVES=3,MAX_LOG=24,SWIM_POWER=180,SCROLL_SPEED=180,PLAY_LEFT=120,PLAY_RIGHT=400,START_X=210,START_LANE=1,LANE_COOLDOWN=0.16,SPAWN_X=700,FRUIT_COUNT=6;
+const STAGES=[{goal:800,currents:[45,110,35,90],hazards:7},{goal:950,currents:[105,50,120,40],hazards:8},{goal:1100,currents:[60,135,50,110],hazards:9}];
+const HAZARD_KINDS=['log','rock','crate'];
+function rng(seed){let v=seed>>>0;return()=>{v+=0x6D2B79F5;let r=Math.imul(v^(v>>>15),1|v);r^=r+Math.imul(r^(r>>>7),61|r);return((r^(r>>>14))>>>0)/4294967296;};}
+function clamp(v,a,b){return Math.max(a,Math.min(b,v));}
+function log(s,k,v,kind){s.log.push({key:k,values:v||{},kind:kind||'narration'});if(s.log.length>MAX_LOG)s.log.shift();}
+function laneCenterY(lane){return RIVER_TOP+(lane+0.5)*LANE_H;}
+function setupStage(s,stage,logIt){const def=STAGES[stage-1];s.stage=stage;s.goal=def.goal;s.currents=def.currents.slice();s.currentsTotal=def.currents.length;s.distance=0;s.player={x:START_X,y:laneCenterY(START_LANE),lane:START_LANE,moveX:0,moveY:0,laneTimer:0,face:1};s.invuln=0;s.fruitTotal=FRUIT_COUNT;s.fruitGot=0;s.hazardsTotal=def.hazards;s.items=[];s.nextItemId=1;const seeds=[];for(let i=0;i<FRUIT_COUNT;i++)seeds.push({kind:'fruit',triggerAt:def.goal*(0.02+i*0.10),order:i});for(let i=0;i<def.hazards;i++)seeds.push({kind:HAZARD_KINDS[i%HAZARD_KINDS.length],triggerAt:def.goal*(0.05+i*(0.48/Math.max(1,def.hazards-1))),order:FRUIT_COUNT+i});seeds.sort((a,b)=>a.triggerAt-b.triggerAt||a.order-b.order);let lastLane=-1;for(const seed of seeds){let lane=Math.floor(s.rng()*LANES);if(lane===lastLane)lane=(lane+1+Math.floor(s.rng()*(LANES-1)))%LANES;lastLane=lane;s.items.push({id:s.nextItemId++,kind:seed.kind,lane,triggerAt:seed.triggerAt,spawned:false,done:false,x:0,phase:s.rng()*Math.PI*2});}if(logIt)log(s,'swimmer.stageStart',{stage,goal:def.goal},'system');}
+function create(seed){const actual=Number.isFinite(seed)?seed>>>0:Date.now()>>>0;const s={seed:actual,rng:rng(actual),phase:'ready',stage:1,maxStage:MAX_STAGE,score:0,lives:START_LIVES,goal:STAGES[0].goal,currents:STAGES[0].currents.slice(),currentsTotal:LANES,distance:0,player:{x:START_X,y:laneCenterY(START_LANE),lane:START_LANE,moveX:0,moveY:0,laneTimer:0,face:1},invuln:0,fruitTotal:FRUIT_COUNT,fruitGot:0,hazardsTotal:STAGES[0].hazards,items:[],nextItemId:1,time:0,log:[]};setupStage(s,1,false);s.log=[];return s;}
+function start(s){s.rng=rng(s.seed);s.phase='playing';s.stage=1;s.score=0;s.lives=START_LIVES;s.time=0;s.log=[];log(s,'swimmer.intro',{},'system');setupStage(s,1,true);return s.log.slice();}
+function setMove(s,dx,dy){if(s.phase!=='playing'){s.player.moveX=0;s.player.moveY=0;return;}let x=Number.isFinite(dx)?dx:0,y=Number.isFinite(dy)?dy:0;const l=Math.hypot(x,y);if(l>1){x/=l;y/=l;}s.player.moveX=clamp(x,-1,1);s.player.moveY=clamp(y,-1,1);}
+function loseLife(s){if(s.phase!=='playing')return[];const old={x:s.player.x,y:s.player.y,lane:s.player.lane};s.lives--;log(s,'swimmer.hit',{lives:s.lives},'bad');const ev=[{type:'hit',lives:s.lives,x:old.x,y:old.y,lane:old.lane}];if(s.lives<=0){s.phase='lost';log(s,'swimmer.matchLost',{score:s.score},'bad');ev.push({type:'matchEnd',won:false,score:s.score});return ev;}s.invuln=1.8;s.player.x=PLAY_LEFT;s.distance=Math.max(0,s.distance-80);return ev;}
+function finish(s){const bonus=500*s.stage;s.score+=bonus;log(s,'swimmer.stageClear',{stage:s.stage,bonus},'good');const ev=[{type:'stageClear',stage:s.stage,bonus,nextStage:s.stage<MAX_STAGE?s.stage+1:null}];if(s.stage>=MAX_STAGE){s.phase='won';const wb=1500+s.lives*250;s.score+=wb;log(s,'swimmer.matchWon',{score:s.score},'good');ev.push({type:'matchEnd',won:true,score:s.score,bonus:wb});return ev;}setupStage(s,s.stage+1,true);ev.push({type:'stageStart',stage:s.stage});return ev;}
+function update(s,dt){if(s.phase!=='playing'||!Number.isFinite(dt)||dt<=0)return[];const step=Math.min(dt,0.1),ev=[];s.time+=step;s.invuln=Math.max(0,s.invuln-step);const p=s.player;
+ p.laneTimer=Math.max(0,p.laneTimer-step);
+ if(p.moveY<0&&p.laneTimer<=0){if(p.lane>0)p.lane-=1;p.laneTimer=LANE_COOLDOWN;}
+ else if(p.moveY>0&&p.laneTimer<=0){if(p.lane<LANES-1)p.lane+=1;p.laneTimer=LANE_COOLDOWN;}
+ if(p.moveX)p.face=p.moveX>0?1:-1;
+ p.x=clamp(p.x+(p.moveX||0)*175*step,PLAY_LEFT,PLAY_RIGHT);
+ const targetY=laneCenterY(p.lane);p.y+=(targetY-p.y)*Math.min(1,18*step);
+ const speed=Math.max(25,SWIM_POWER-(s.currents[p.lane]||0));
+ s.distance=Math.min(s.goal,s.distance+speed*step);
+ if(s.distance>=s.goal){ev.push(...finish(s));return ev;}
+ for(const item of s.items){if(item.done)continue;if(!item.spawned){if(s.distance>=item.triggerAt){item.spawned=true;item.x=SPAWN_X;}else continue;}item.x-=SCROLL_SPEED*step;if(item.x<-50){item.done=true;continue;}if(item.lane!==p.lane)continue;const dx=Math.abs(p.x-item.x);if(item.kind==='fruit'){if(dx<34){item.done=true;s.score+=100;s.fruitGot+=1;log(s,'swimmer.fruit',{points:100,got:s.fruitGot,total:s.fruitTotal},'good');ev.push({type:'fruit',lane:item.lane,x:item.x,y:p.y,points:100,got:s.fruitGot,total:s.fruitTotal});}}else if(dx<30){item.done=true;if(s.invuln<=0){ev.push(...loseLife(s));return ev;}}}
+ return ev;}
+function counts(s){return{phase:s.phase,stage:s.stage,maxStage:s.maxStage,score:s.score,lives:s.lives,goal:s.goal,currents:s.currents.slice(),currentsTotal:s.currentsTotal,distance:s.distance,player:{...s.player},invuln:s.invuln,fruitTotal:s.fruitTotal,fruitGot:s.fruitGot,hazardsTotal:s.hazardsTotal,items:s.items.map(it=>({...it})),nextItemId:s.nextItemId,time:s.time,log:s.log.map(e=>({...e,values:e.values?{...e.values}:{}}))};}
+window.SwimmerCore={W,H,HEADER_H,LANES,RIVER_LEFT,RIVER_RIGHT,RIVER_TOP,RIVER_BOTTOM,LANE_H,SWIM_POWER,SCROLL_SPEED,START_X,START_LANE,PLAY_LEFT,PLAY_RIGHT,MAX_STAGE,START_LIVES,LANE_COOLDOWN,SPAWN_X,STAGES,create,start,setMove,update,counts};
+})();

@@ -36578,6 +36578,15 @@ a:focus-visible {
 .pit-legend .kangaroo-glyph.mark-fruit { background: #22c55e; }
 .kangaroo-info-row strong.pit-open { color: #86efac; }
 
+/* Swimmer */
+.game-card-swimmer { border-top-color: #06b6d4; }
+.swim-legend .lock-glyph.mark-thief { background: #38bdf8; }
+.swim-legend .lock-glyph.mark-cop { background: #fb923c; }
+.swim-legend .lock-glyph.mark-coin { background: #fb7185; }
+.swim-legend .lock-glyph.mark-door { background: #86efac; }
+.lock-info-row strong.swim-calm { color: #86efac; }
+.lock-info-row strong.swim-fast { color: #fda4af; }
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
