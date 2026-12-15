@@ -35945,6 +35945,276 @@ a:focus-visible {
   .foodfight-glyph { width: 16px; height: 12px; }
 }
 
+/* Domino Man */
+
+.game-card-domino { border-top-color: #fef08a; }
+
+.domino-play { padding-top: clamp(44px, 6vw, 64px); }
+
+.domino-layout {
+  grid-template-columns: minmax(0, 720px) minmax(290px, 340px);
+  align-items: start;
+  justify-content: center;
+}
+
+.domino-board-shell { width: 100%; max-width: 720px; min-width: 0; }
+
+.domino-board-wrap {
+  position: relative;
+  overflow: hidden;
+  border-radius: 22px;
+  background: #0b1a0d;
+  box-shadow: inset 0 0 0 1px rgba(254, 240, 138, 0.2), 0 18px 44px rgba(2, 8, 3, 0.55);
+}
+
+.domino-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 9 / 8;
+  background: #0b1a0d;
+  outline: none;
+  touch-action: none;
+}
+
+.domino-canvas:focus-visible { outline: 2px solid rgba(254, 240, 138, 0.9); outline-offset: -2px; }
+
+.domino-journey {
+  margin-top: 12px;
+  padding: 18px;
+  border: 1px solid rgba(254, 240, 138, 0.4);
+  border-radius: 18px;
+  background: rgba(247, 241, 227, 0.98);
+  color: var(--ink);
+  box-shadow: 0 14px 30px rgba(2, 8, 3, 0.3);
+  text-align: center;
+}
+
+.domino-journey.is-hidden { display: none; }
+
+.domino-journey-kicker {
+  display: block;
+  color: var(--green);
+  font-size: 0.68rem;
+  font-weight: 900;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.domino-journey h2 {
+  margin: 2px 0 6px;
+  color: var(--green-dark);
+  font-size: clamp(1.2rem, 2.4vw, 1.6rem);
+  line-height: 1.15;
+}
+
+.domino-journey p {
+  max-width: 40rem;
+  margin: 0 auto 12px;
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.domino-journey-actions .button { background: #fef08a; color: #3b2a05; box-shadow: 0 5px 0 #a16207; }
+.domino-journey-actions .button:hover,
+.domino-journey-actions .button:focus-visible { box-shadow: 0 7px 0 #a16207; }
+
+.domino-terminal {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border: 1px solid rgba(254, 240, 138, 0.18);
+  border-radius: 18px;
+  background: rgba(7, 17, 8, 0.84);
+}
+
+.domino-log { display: grid; gap: 5px; max-height: 128px; padding: 2px 4px; overflow-y: auto; scrollbar-width: thin; }
+
+.domino-line {
+  margin: 0;
+  color: rgba(250, 250, 235, 0.84);
+  font-family: "Courier New", "Cascadia Mono", "Segoe UI Mono", monospace;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.domino-line.is-system { color: rgba(250, 250, 235, 0.56); font-style: italic; }
+.domino-line.is-good { color: #fde047; }
+.domino-line.is-bad { color: #ffb38a; font-weight: 700; }
+
+.domino-panel { gap: 12px; justify-content: flex-start; }
+
+.domino-status-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid rgba(254, 240, 138, 0.2);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.065);
+}
+
+.domino-status-dot {
+  width: 14px;
+  height: 14px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: #fbbf24;
+  box-shadow: 0 0 0 5px rgba(251, 191, 36, 0.16);
+}
+
+.domino-status-dot.playing { background: var(--lime); box-shadow: 0 0 0 5px rgba(199, 243, 107, 0.14); }
+.domino-status-dot.won { background: #8ce99a; box-shadow: 0 0 0 5px rgba(140, 233, 154, 0.16); }
+.domino-status-dot.lost { background: var(--orange); box-shadow: 0 0 0 5px rgba(228, 87, 46, 0.18); }
+
+.domino-status-card span:last-child { color: var(--paper); font-size: 0.96rem; font-weight: 800; line-height: 1.35; }
+
+.domino-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.domino-stats .score-box { padding: 10px 12px 8px; }
+.domino-stats .score-box strong { font-size: 1.05rem; letter-spacing: -0.02em; white-space: nowrap; }
+
+.domino-controls-card {
+  padding: 12px 14px;
+  border: 1px solid rgba(254, 240, 138, 0.18);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.045);
+}
+
+.domino-pad { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; max-width: 184px; margin-inline: auto; }
+
+.domino-pad-btn {
+  min-height: 42px;
+  border: 1px solid rgba(250, 250, 235, 0.28);
+  border-radius: 10px;
+  background: rgba(254, 240, 138, 0.08);
+  color: var(--paper);
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 800;
+  cursor: pointer;
+  touch-action: none;
+  user-select: none;
+}
+
+.domino-pad-btn:hover { background: rgba(254, 240, 138, 0.2); border-color: rgba(250, 250, 235, 0.58); }
+.domino-pad-btn:focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
+.domino-pad-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+.domino-pad-btn.is-active { background: #fef08a; border-color: #fefce8; color: #3b2a05; }
+.domino-pad-center { display: grid; place-items: center; color: #fef08a; font-size: 0.78rem; }
+
+.domino-place {
+  width: 100%;
+  min-height: 50px;
+  margin-top: 9px;
+  border: 0;
+  border-radius: 12px;
+  background: linear-gradient(180deg, #fefce8, #fde047);
+  color: #3b2a05;
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 900;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  box-shadow: 0 4px 0 #a16207;
+}
+
+.domino-place:hover { background: linear-gradient(180deg, #fffef5, #fef08a); }
+.domino-place:active { transform: translateY(2px); box-shadow: 0 2px 0 #a16207; }
+.domino-place:focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
+.domino-place:disabled { opacity: 0.35; cursor: not-allowed; transform: none; box-shadow: none; }
+
+.domino-info-row, .domino-time-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 8px;
+  color: rgba(247, 241, 227, 0.66);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.domino-info-row { margin-top: 10px; padding-top: 9px; border-top: 1px solid rgba(250, 250, 235, 0.14); }
+.domino-time-row { margin-top: 4px; }
+.domino-info-row strong { color: #fde047; font-size: 0.9rem; }
+.domino-time-row strong { color: rgba(254, 243, 199, 0.8); font-size: 0.84rem; font-variant-numeric: tabular-nums; }
+.domino-time-row strong.is-danger { color: #fda4af; }
+.domino-time-meter { height: 8px; margin-top: 5px; overflow: hidden; border-radius: 999px; background: rgba(255, 255, 255, 0.1); }
+.domino-time-meter span { display: block; width: 100%; height: 100%; border-radius: inherit; background: #86efac; transition: width 80ms linear; }
+.domino-time-meter span.is-warn { background: #fbbf24; }
+.domino-time-meter span.is-danger { background: #fb7185; }
+.domino-tip { margin: 8px 0 0; color: rgba(247, 241, 227, 0.56); font-size: 0.7rem; font-weight: 700; line-height: 1.4; text-align: center; }
+
+.domino-legend-card {
+  padding: 12px 14px;
+  border: 1px solid rgba(254, 240, 138, 0.18);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.045);
+}
+
+.domino-legend-title {
+  margin: 0 0 7px;
+  color: rgba(247, 241, 227, 0.62);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.domino-legend { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 8px; }
+.domino-legend span { display: flex; align-items: center; gap: 5px; min-width: 0; color: rgba(247, 241, 227, 0.65); font-size: 0.68rem; font-weight: 700; }
+
+.domino-glyph { display: block; width: 18px; height: 14px; flex: 0 0 auto; border-radius: 4px; }
+.domino-glyph.mark-gardener { background: #f8fafc; }
+.domino-glyph.mark-domino { background: #fefce8; }
+.domino-glyph.mark-bee { background: #fde047; }
+.domino-glyph.mark-sprinkler { background: #7dd3fc; }
+
+.domino-best { margin: 0; color: rgba(247, 241, 227, 0.65); font-size: 0.8rem; font-weight: 800; }
+.domino-notes .section-head { margin-bottom: clamp(24px, 3vw, 34px); }
+
+@media (max-width: 980px) {
+  .domino-layout { grid-template-columns: minmax(0, 1fr); }
+  .domino-board-shell { width: 100%; max-width: 720px; margin-inline: auto; }
+  .domino-panel { display: flex; align-items: stretch; width: 100%; max-width: 480px; margin-inline: auto; }
+}
+
+@media (max-width: 720px) {
+  .domino-journey { padding: 14px; }
+  .domino-log { max-height: 116px; }
+  .domino-stats .score-box strong { font-size: 1rem; }
+}
+
+@media (max-width: 430px) {
+  .domino-board-shell .game-caption { display: none; }
+  .domino-journey { padding: 12px; }
+  .domino-journey h2 { font-size: 1.1rem; }
+  .domino-journey p { margin-bottom: 9px; font-size: 0.8rem; }
+  .domino-terminal { padding: 10px 11px; }
+  .domino-log { max-height: 104px; }
+  .domino-line { font-size: 0.76rem; }
+  .domino-status-card { padding: 11px; gap: 9px; }
+  .domino-status-card span:last-child { font-size: 0.84rem; }
+  .domino-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+  .domino-stats .score-box { padding: 6px 6px 5px; }
+  .domino-stats .score-box span { font-size: 0.6rem; letter-spacing: 0.08em; }
+  .domino-stats .score-box strong { font-size: 0.86rem; }
+  .domino-controls-card, .domino-legend-card { padding: 10px 11px; }
+  .domino-pad { max-width: 168px; gap: 3px; }
+  .domino-pad-btn { min-height: 38px; }
+  .domino-place { min-height: 46px; font-size: 0.9rem; }
+  .domino-info-row, .domino-time-row { font-size: 0.66rem; }
+  .domino-tip { font-size: 0.66rem; }
+  .domino-legend span { font-size: 0.62rem; }
+  .domino-glyph { width: 16px; height: 12px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

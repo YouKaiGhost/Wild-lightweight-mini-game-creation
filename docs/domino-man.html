@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en" data-title-key="meta.dominoManTitle" data-description-key="meta.dominoManDescription">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#14200f">
+  <meta name="description" content="A small Domino Man: lay every domino in the garden before the clock runs out and dodge bees and sprinklers.">
+  <title>Domino Man, but small — Wild Lightweight Mini-Game Creation</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
+
+  <header class="site-header">
+    <div class="header-inner wrap">
+      <a class="brand" href="index.html" aria-label="Wild Lightweight Mini-Game Creation">
+        <span class="brand-mark" aria-hidden="true">W</span>
+        <span class="brand-name">wild<br><span>mini</span></span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <a href="games.html" class="is-active" data-i18n="nav.games">Games</a>
+        <a href="index.html#log" data-i18n="nav.log">Recreation log</a>
+        <a href="index.html#notes" data-i18n="nav.notes">Design notes</a>
+        <a href="index.html#assets" data-i18n="nav.assets">Assets</a>
+        <a href="index.html#maker" data-i18n="nav.about">About</a>
+      </nav>
+
+      <button id="lang-toggle" class="lang-toggle" type="button" aria-label="Switch to Chinese">
+        <span aria-hidden="true">中文</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="section play-section domino-play" id="play">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker" data-i18n="domino.kicker">Recreation 112</p>
+          <h1 data-i18n="domino.title">Domino Man, but small</h1>
+          <p class="section-lede" data-i18n="domino.lead">Lay every domino in the garden before the clock runs out.</p>
+        </div>
+
+        <div class="game-layout domino-layout">
+          <div class="game-board domino-board-shell">
+            <div class="domino-board-wrap">
+              <canvas id="domino-canvas" class="domino-canvas" width="720" height="640" tabindex="0" role="img" aria-label="Domino Man. A gardener places giant dominoes around a lawn while bees and sprinklers threaten the clock." data-i18n-aria-label="domino.boardLabel"></canvas>
+            </div>
+
+            <div id="domino-journey" class="domino-journey">
+              <span class="domino-journey-kicker" data-i18n="domino.journeyKicker">Plan, place, repeat</span>
+              <h2 id="domino-journey-title">Lay the garden</h2>
+              <p id="domino-journey-text">Move with the arrow keys or WASD. Stand near an empty domino spot and press Space to place one. Place every domino before the timer runs out. Bees and sprinklers cost time, so route around them. Three gardens, three lives.</p>
+              <div class="domino-journey-actions">
+                <button id="domino-journey-next" class="button button-primary" type="button" data-i18n="domino.startRoute">Start the route</button>
+              </div>
+            </div>
+
+            <div class="domino-terminal">
+              <div id="domino-log" class="domino-log" role="log" aria-label="Garden log" aria-live="polite" data-i18n-aria-label="domino.logLabel"></div>
+            </div>
+
+            <p class="game-caption" data-i18n="domino.caption">Arrows / WASD move · Space place · R new game.</p>
+          </div>
+
+          <aside class="game-panel domino-panel">
+            <div class="domino-status-card">
+              <span class="domino-status-dot" id="domino-status-dot" aria-hidden="true"></span>
+              <span id="domino-status-text" aria-live="polite">Ready. Plan the route.</span>
+            </div>
+
+            <div class="score-row domino-stats">
+              <div class="score-box">
+                <span data-i18n="domino.score">Score</span>
+                <strong id="domino-score">0</strong>
+              </div>
+              <div class="score-box">
+                <span data-i18n="domino.gardenStat">Garden</span>
+                <strong id="domino-stage">1 / 3</strong>
+              </div>
+              <div class="score-box">
+                <span data-i18n="domino.placedStat">Placed</span>
+                <strong id="domino-spots">0/10</strong>
+              </div>
+              <div class="score-box">
+                <span data-i18n="domino.livesStat">Lives</span>
+                <strong id="domino-lives">3</strong>
+              </div>
+            </div>
+
+            <div class="domino-controls-card">
+              <div class="domino-pad" role="group" aria-label="Move" data-i18n-aria-label="domino.dpadLabel">
+                <span></span>
+                <button class="domino-pad-btn" type="button" data-domino-move="up" aria-label="Move up" data-i18n-aria-label="domino.dir.up">↑</button>
+                <span></span>
+                <button class="domino-pad-btn" type="button" data-domino-move="left" aria-label="Move left" data-i18n-aria-label="domino.dir.left">←</button>
+                <span class="domino-pad-center" aria-hidden="true">✦</span>
+                <button class="domino-pad-btn" type="button" data-domino-move="right" aria-label="Move right" data-i18n-aria-label="domino.dir.right">→</button>
+                <span></span>
+                <button class="domino-pad-btn" type="button" data-domino-move="down" aria-label="Move down" data-i18n-aria-label="domino.dir.down">↓</button>
+                <span></span>
+              </div>
+              <button id="domino-place" class="domino-place" type="button" data-i18n="domino.place">Place</button>
+              <div class="domino-info-row">
+                <span data-i18n="domino.leftLabel">Left</span>
+                <strong id="domino-left">10</strong>
+              </div>
+              <div class="domino-time-row">
+                <span data-i18n="domino.timeLabel">Time</span>
+                <strong id="domino-time">20.0s</strong>
+              </div>
+              <div class="domino-time-meter" aria-hidden="true"><span id="domino-time-fill"></span></div>
+              <p class="domino-tip" data-i18n="domino.tip">Stand on a ghost pad until its ring lights up, then place. Bees and sprinklers subtract time.</p>
+            </div>
+
+            <div class="domino-legend-card">
+              <p class="domino-legend-title" data-i18n="domino.legendTitle">Legend</p>
+              <div class="domino-legend">
+                <span><b class="domino-glyph mark-gardener"></b><span data-i18n="domino.legendGardener">Gardener</span></span>
+                <span><b class="domino-glyph mark-domino"></b><span data-i18n="domino.legendDomino">Domino</span></span>
+                <span><b class="domino-glyph mark-bee"></b><span data-i18n="domino.legendBee">Bee</span></span>
+                <span><b class="domino-glyph mark-sprinkler"></b><span data-i18n="domino.legendSprinkler">Sprinkler</span></span>
+              </div>
+            </div>
+
+            <p class="domino-best" id="domino-best">Best —</p>
+
+            <div class="game-actions">
+              <button id="domino-new" class="button button-primary" type="button" data-i18n="domino.newGame">New game</button>
+            </div>
+
+            <p class="game-hint" data-i18n="domino.controls">Move with the arrow keys or WASD. Stand near a ghost domino pad until its ring lights, then press Space to place a domino. Place every domino before the timer runs out. Bees cost time when they touch you; sprinklers cost time when their water is on. Three gardens, three lives. R new game.</p>
+            <p class="game-hint" data-i18n="domino.touch">Touch: hold the arrows to move, stand on a pad, and tap Place.</p>
+            <p class="game-note" data-i18n="domino.note">The best final score is stored only in your browser.</p>
+            <p class="game-next"><a class="text-link" href="food-fight.html" data-i18n="domino.nextFoodFight">Also try Food Fight →</a></p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap domino-notes" id="notes">
+      <div class="section-head">
+        <p class="kicker" data-i18n="domino.notesKicker">Prototype notes</p>
+        <h2 data-i18n="domino.notesTitle">What this one is teaching me</h2>
+        <p class="section-lede" data-i18n="domino.notesLead">Two lessons from a garden where the timer is the real antagonist.</p>
+      </div>
+
+      <div class="note-grid">
+        <article class="note-card">
+          <span class="note-index">01</span>
+          <h3 data-i18n="domino.note1Title">The clock forces the route</h3>
+          <p data-i18n="domino.note1Text">Every pad can be visited in any order, so the route is chosen, not given. With a timer and hazards, the shortest path is not always the safest one.</p>
+        </article>
+        <article class="note-card">
+          <span class="note-index">02</span>
+          <h3 data-i18n="domino.note2Title">Hazards cost the resource that matters</h3>
+          <p data-i18n="domino.note2Text">Bees and sprinklers do not remove a life directly; they take seconds. That makes the timer both the fail state and the punishment, so a hit changes the route immediately.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p data-i18n="footer.note">This site is built with plain HTML, CSS, and JavaScript. No trackers, no build step. The games can use anything.</p>
+      <p><a href="https://github.com/YouKaiGhost/Wild-lightweight-mini-game-creation" data-i18n="footer.repo">Source on GitHub</a> · <a href="games.html" data-i18n="footer.games">All games</a> · <a id="footer-assets-link" href="https://github.com/YouKaiGhost/Wild-lightweight-mini-game-creation/blob/main/assets/README.md" data-i18n="footer.assets">Assets guide</a> · <span data-i18n="footer.license">MIT licensed. Take what is useful.</span></p>
+    </div>
+  </footer>
+
+  <noscript>
+    <p class="noscript">This demo needs JavaScript for the game and the language toggle. / 本 demo 需要 JavaScript 才能运行游戏和切换语言。</p>
+  </noscript>
+
+  <script src="i18n.js"></script>
+  <script src="domino-man-core.js"></script>
+  <script src="domino-man.js"></script>
+</body>
+</html>
