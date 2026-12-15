@@ -36627,6 +36627,18 @@ a:focus-visible {
 .amidar-jump:focus-visible { outline: 3px solid #fbbf24; outline-offset: 2px; }
 .amidar-jump:disabled { opacity: 0.4; cursor: not-allowed; }
 
+/* Gyruss */
+.game-card-gyruss { border-top-color: #38bdf8; }
+.gry-legend .lock-glyph.mark-thief { background: #38bdf8; }
+.gry-legend .lock-glyph.mark-cop { background: #f472b6; }
+.gry-legend .lock-glyph.mark-coin { background: #fb923c; }
+.gry-legend .lock-glyph.mark-door { background: #fde047; }
+.gry-controls .gry-move-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.gry-controls .gry-move-row .lock-seal { margin-top: 0; padding-inline: 6px; font-size: 0.82rem; letter-spacing: 0.03em; }
+.gry-controls .gry-fire { background: linear-gradient(180deg, #fde68a, #fb923c); color: #3b1704; box-shadow: 0 4px 0 #b45309; }
+.gry-controls .gry-fire:hover { background: linear-gradient(180deg, #fef3c7, #fdba74); }
+.gry-controls .lock-seal.is-active { transform: translateY(2px); filter: brightness(1.08); }
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
