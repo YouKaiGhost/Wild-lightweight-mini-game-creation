@@ -36540,6 +36540,14 @@ a:focus-visible {
 @media (max-width: 980px) { .lock-layout { grid-template-columns: minmax(0, 1fr); } .lock-board-shell { width: 100%; max-width: 720px; margin-inline: auto; } .lock-panel { display: flex; align-items: stretch; width: 100%; max-width: 480px; margin-inline: auto; } }
 @media (max-width: 720px) { .lock-journey { padding: 14px; } .lock-log { max-height: 116px; } .lock-stats .score-box strong { font-size: 1rem; } }
 @media (max-width: 430px) { .lock-board-shell .game-caption { display: none; } .lock-journey { padding: 12px; } .lock-journey h2 { font-size: 1.1rem; } .lock-journey p { margin-bottom: 9px; font-size: 0.8rem; } .lock-terminal { padding: 10px 11px; } .lock-log { max-height: 104px; } .lock-line { font-size: 0.76rem; } .lock-status-card { padding: 11px; gap: 9px; } .lock-status-card span:last-child { font-size: 0.84rem; } .lock-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; } .lock-stats .score-box { padding: 6px 6px 5px; } .lock-stats .score-box span { font-size: 0.6rem; letter-spacing: 0.08em; } .lock-stats .score-box strong { font-size: 0.86rem; } .lock-controls-card, .lock-legend-card { padding: 10px 11px; } .lock-pad { max-width: 168px; gap: 3px; } .lock-pad-btn { min-height: 38px; } .lock-seal { min-height: 46px; font-size: 0.9rem; } .lock-tip { font-size: 0.66rem; } .lock-legend span { font-size: 0.62rem; } .lock-glyph { width: 16px; height: 12px; } }
+/* Flicky */
+.game-card-flicky { border-top-color: #22c55e; }
+.flicky-legend .kangaroo-glyph.mark-kangaroo { background: #38bdf8; }
+.flicky-legend .kangaroo-glyph.mark-joey { background: #fde047; }
+.flicky-legend .kangaroo-glyph.mark-monkey { background: #fb923c; }
+.flicky-legend .kangaroo-glyph.mark-fruit { background: #22c55e; }
+.kangaroo-info-row strong.flicky-open { color: #86efac; }
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
