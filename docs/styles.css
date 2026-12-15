@@ -36609,6 +36609,13 @@ a:focus-visible {
 .keystone-legend .kangaroo-glyph.mark-monkey { background: #fb7185; }
 .keystone-legend .kangaroo-glyph.mark-fruit { background: #2dd4bf; }
 
+/* Moon Patrol */
+.game-card-moon { border-top-color: #818cf8; }
+.moon-legend .lock-glyph.mark-thief { background: #f97316; }
+.moon-legend .lock-glyph.mark-cop { background: #1e293b; border: 1px solid #94a3b8; }
+.moon-legend .lock-glyph.mark-coin { background: #a8a29e; }
+.moon-legend .lock-glyph.mark-door { background: #fbbf24; }
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
