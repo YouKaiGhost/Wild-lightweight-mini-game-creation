@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en" data-title-key="meta.thepitTitle" data-description-key="meta.thepitDescription">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1a1020">
+  <meta name="description" content="A small The Pit: dig down through the mine, grab every treasure, and dodge loose boulders.">
+  <title>The Pit, but small — Wild Lightweight Mini-Game Creation</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner wrap">
+      <a class="brand" href="index.html" aria-label="Wild Lightweight Mini-Game Creation"><span class="brand-mark" aria-hidden="true">W</span><span class="brand-name">wild<br><span>mini</span></span></a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="games.html" class="is-active" data-i18n="nav.games">Games</a>
+        <a href="index.html#log" data-i18n="nav.log">Recreation log</a>
+        <a href="index.html#notes" data-i18n="nav.notes">Design notes</a>
+        <a href="index.html#assets" data-i18n="nav.assets">Assets</a>
+        <a href="index.html#maker" data-i18n="nav.about">About</a>
+      </nav>
+      <button id="lang-toggle" class="lang-toggle" type="button" aria-label="Switch to Chinese"><span aria-hidden="true">中文</span></button>
+    </div>
+  </header>
+  <main id="main">
+    <section class="section play-section kangaroo-play" id="play">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker" data-i18n="thepit.kicker">Recreation 121</p>
+          <h1 data-i18n="thepit.title">The Pit, but small</h1>
+          <p class="section-lede" data-i18n="thepit.lead">Dig down through the mine, grab every treasure, and dodge the loose boulders.</p>
+        </div>
+        <div class="game-layout kangaroo-layout">
+          <div class="game-board kangaroo-board-shell">
+            <div class="kangaroo-board-wrap">
+              <canvas id="pit-canvas" class="kangaroo-canvas" width="720" height="640" tabindex="0" role="img" aria-label="The Pit. A miner digs left, right, and down through dirt, collects buried treasure, dodges rolling boulders, and reaches the bottom exit." data-i18n-aria-label="thepit.boardLabel"></canvas>
+            </div>
+            <div id="pit-journey" class="kangaroo-journey">
+              <span class="kangaroo-journey-kicker" data-i18n="thepit.journeyKicker">Dig, dodge, descend</span>
+              <h2 id="pit-journey-title">Dig for the treasure</h2>
+              <p id="pit-journey-text">Move with the arrow keys or WASD. Dig left, right, or down through the dirt. You cannot climb back up, so sweep each row before you drop deeper. Collect every treasure; the exit at the bottom stays locked until you have them all. Loose boulders fall and roll when you dig under them. Three mines, three lives.</p>
+              <div class="kangaroo-journey-actions"><button id="pit-journey-next" class="button button-primary" type="button" data-i18n="thepit.startDescent">Start the descent</button></div>
+            </div>
+            <div class="kangaroo-terminal"><div id="pit-log" class="kangaroo-log" role="log" aria-label="Mine log" aria-live="polite" data-i18n-aria-label="thepit.logLabel"></div></div>
+            <p class="game-caption" data-i18n="thepit.caption">Arrows / WASD move or dig · R new game.</p>
+          </div>
+          <aside class="game-panel kangaroo-panel">
+            <div class="kangaroo-status-card"><span class="kangaroo-status-dot" id="pit-status-dot" aria-hidden="true"></span><span id="pit-status-text" aria-live="polite">Ready. Start the descent.</span></div>
+            <div class="score-row kangaroo-stats">
+              <div class="score-box"><span data-i18n="thepit.score">Score</span><strong id="pit-score">0</strong></div>
+              <div class="score-box"><span data-i18n="thepit.mineStat">Mine</span><strong id="pit-stage">1 / 3</strong></div>
+              <div class="score-box"><span data-i18n="thepit.treasureStat">Treasure</span><strong id="pit-treasure">0/3</strong></div>
+              <div class="score-box"><span data-i18n="thepit.livesStat">Lives</span><strong id="pit-lives">3</strong></div>
+            </div>
+            <div class="kangaroo-controls-card">
+              <div class="kangaroo-pad" role="group" aria-label="Move" data-i18n-aria-label="thepit.dpadLabel">
+                <span></span><button class="kangaroo-pad-btn" type="button" data-pit-move="up" disabled aria-label="Cannot climb up" data-i18n-aria-label="thepit.dir.up">↑</button><span></span>
+                <button class="kangaroo-pad-btn" type="button" data-pit-move="left" aria-label="Move left" data-i18n-aria-label="thepit.dir.left">←</button><span class="kangaroo-pad-center" aria-hidden="true">✦</span><button class="kangaroo-pad-btn" type="button" data-pit-move="right" aria-label="Move right" data-i18n-aria-label="thepit.dir.right">→</button>
+                <span></span><button class="kangaroo-pad-btn" type="button" data-pit-move="down" aria-label="Dig down" data-i18n-aria-label="thepit.dir.down">↓</button><span></span>
+              </div>
+              <div class="kangaroo-info-row"><span data-i18n="thepit.exitLabel">Exit</span><strong id="pit-exit">Locked</strong></div>
+              <p class="kangaroo-tip" data-i18n="thepit.tip">You cannot climb back up. Clear all treasure on a row before dropping deeper, and step out from under loose boulders.</p>
+            </div>
+            <div class="kangaroo-legend-card">
+              <p class="kangaroo-legend-title" data-i18n="thepit.legendTitle">Legend</p>
+              <div class="kangaroo-legend pit-legend">
+                <span><b class="kangaroo-glyph mark-kangaroo"></b><span data-i18n="thepit.legendMiner">Miner</span></span>
+                <span><b class="kangaroo-glyph mark-joey"></b><span data-i18n="thepit.legendTreasure">Treasure</span></span>
+                <span><b class="kangaroo-glyph mark-monkey"></b><span data-i18n="thepit.legendBoulder">Boulder</span></span>
+                <span><b class="kangaroo-glyph mark-fruit"></b><span data-i18n="thepit.legendExit">Exit</span></span>
+              </div>
+            </div>
+            <p class="kangaroo-best" id="pit-best">Best —</p>
+            <div class="game-actions"><button id="pit-new" class="button button-primary" type="button" data-i18n="thepit.newGame">New game</button></div>
+            <p class="game-hint" data-i18n="thepit.controls">Move with the arrow keys or WASD. Dig left, right, or down through the dirt; you cannot climb back up. Collect every treasure before you enter the exit at the bottom. Loose boulders fall and roll when you dig beneath them; being hit costs a life and sends you back to the top. Stepping on the exit with treasure still missing also costs a life. Three mines, three lives. R new game.</p>
+            <p class="game-hint" data-i18n="thepit.touch">Touch: tap or hold the arrows to move and dig. Up is blocked.</p>
+            <p class="game-note" data-i18n="thepit.note">The best final score is stored only in your browser.</p>
+            <p class="game-next"><a class="text-link" href="blue-print.html" data-i18n="thepit.nextBlueprint">Also try Blue Print →</a></p>
+          </aside>
+        </div>
+      </div>
+    </section>
+    <section class="section wrap kangaroo-notes" id="notes">
+      <div class="section-head">
+        <p class="kicker" data-i18n="thepit.notesKicker">Prototype notes</p>
+        <h2 data-i18n="thepit.notesTitle">What this one is teaching me</h2>
+        <p class="section-lede" data-i18n="thepit.notesLead">Two lessons from a mine where the only way out is down and the floor can fall on you.</p>
+      </div>
+      <div class="note-grid">
+        <article class="note-card"><span class="note-index">01</span><h3 data-i18n="thepit.note1Title">A one-way route turns digging into planning</h3><p data-i18n="thepit.note1Text">Because you cannot climb back up, every row is a checklist. Dropping too early can leave a treasure above you forever, so the route has to be finished before the descent.</p></article>
+        <article class="note-card"><span class="note-index">02</span><h3 data-i18n="thepit.note2Title">Loose boulders punish careless tunnels</h3><p data-i18n="thepit.note2Text">Boulders stay put while they are buried in dirt. Dig beneath or beside them and they fall or roll into the new tunnel, so the same digging that opens the route also creates the hazard.</p></article>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p data-i18n="footer.note">This site is built with plain HTML, CSS, and JavaScript. No trackers, no build step. The games can use anything.</p>
+      <p><a href="https://github.com/YouKaiGhost/Wild-lightweight-mini-game-creation" data-i18n="footer.repo">Source on GitHub</a> · <a href="games.html" data-i18n="footer.games">All games</a> · <a id="footer-assets-link" href="https://github.com/YouKaiGhost/Wild-lightweight-mini-game-creation/blob/main/assets/README.md" data-i18n="footer.assets">Assets guide</a> · <span data-i18n="footer.license">MIT licensed. Take what is useful.</span></p>
+    </div>
+  </footer>
+  <noscript><p class="noscript">This demo needs JavaScript for the game and the language toggle. / 本 demo 需要 JavaScript 才能运行游戏和切换语言。</p></noscript>
+  <script src="i18n.js"></script>
+  <script src="the-pit-core.js"></script>
+  <script src="the-pit.js"></script>
+</body>
+</html>
