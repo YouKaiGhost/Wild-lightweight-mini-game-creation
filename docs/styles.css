@@ -36602,6 +36602,13 @@ a:focus-visible {
 .frost-legend .lock-glyph.mark-door { background: #fb7185; }
 .lock-info-row strong.frost-cold { color: #fda4af; }
 
+/* Keystone Kapers */
+.game-card-keystone { border-top-color: #f59e0b; }
+.keystone-legend .kangaroo-glyph.mark-kangaroo { background: #3b82f6; }
+.keystone-legend .kangaroo-glyph.mark-joey { background: #e2e8f0; }
+.keystone-legend .kangaroo-glyph.mark-monkey { background: #fb7185; }
+.keystone-legend .kangaroo-glyph.mark-fruit { background: #2dd4bf; }
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
