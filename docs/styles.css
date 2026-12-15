@@ -36660,6 +36660,17 @@ a:focus-visible {
 .mrdo-legend .kangaroo-glyph.mark-monkey { background: #f472b6; }
 .mrdo-legend .kangaroo-glyph.mark-fruit { background: #fb923c; }
 
+/* Space Zap */
+.game-card-spzap { border-top-color: #38bdf8; }
+.spzap-legend .lock-glyph.mark-thief { background: #38bdf8; }
+.spzap-legend .lock-glyph.mark-cop { background: #f472b6; }
+.spzap-legend .lock-glyph.mark-coin { background: #fb923c; }
+.spzap-legend .lock-glyph.mark-door { background: #fde047; }
+.spzap-controls .spzap-fire-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.spzap-controls .spzap-fire-grid .lock-seal { margin-top: 0; padding-inline: 6px; font-size: 0.86rem; letter-spacing: 0.03em; background: linear-gradient(180deg, #e0f2fe, #60a5fa); color: #0b1e3a; box-shadow: 0 4px 0 #1d4ed8; }
+.spzap-controls .spzap-fire-grid .lock-seal:hover { background: linear-gradient(180deg, #f0f9ff, #93c5fd); }
+.spzap-controls .lock-seal.is-active { transform: translateY(2px); filter: brightness(1.08); }
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
