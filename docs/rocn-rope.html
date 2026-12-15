@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en" data-title-key="meta.rocnRopeTitle" data-description-key="meta.rocnRopeDescription">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08161c">
+  <meta name="description" content="A small Roc'n Rope: swing from anchor to anchor, release at the right angle, and climb the cliff.">
+  <title>Roc'n Rope, but small — Wild Lightweight Mini-Game Creation</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
+
+  <header class="site-header">
+    <div class="header-inner wrap">
+      <a class="brand" href="index.html" aria-label="Wild Lightweight Mini-Game Creation">
+        <span class="brand-mark" aria-hidden="true">W</span>
+        <span class="brand-name">wild<br><span>mini</span></span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <a href="games.html" class="is-active" data-i18n="nav.games">Games</a>
+        <a href="index.html#log" data-i18n="nav.log">Recreation log</a>
+        <a href="index.html#notes" data-i18n="nav.notes">Design notes</a>
+        <a href="index.html#assets" data-i18n="nav.assets">Assets</a>
+        <a href="index.html#maker" data-i18n="nav.about">About</a>
+      </nav>
+
+      <button id="lang-toggle" class="lang-toggle" type="button" aria-label="Switch to Chinese">
+        <span aria-hidden="true">中文</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="section play-section roc-play" id="play">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker" data-i18n="roc.kicker">Recreation 105</p>
+          <h1 data-i18n="roc.title">Roc'n Rope, but small</h1>
+          <p class="section-lede" data-i18n="roc.lead">Swing from anchor to anchor, release at the right angle, and climb the cliff.</p>
+        </div>
+
+        <div class="game-layout roc-layout">
+          <div class="game-board roc-board-shell">
+            <div class="roc-board-wrap">
+              <canvas id="roc-canvas" class="roc-canvas" width="720" height="640" tabindex="0" role="img" aria-label="Roc'n Rope. A climber swings on a rope between cliff anchors while rocs fly past." data-i18n-aria-label="roc.boardLabel"></canvas>
+            </div>
+
+            <div id="roc-journey" class="roc-journey">
+              <span class="roc-journey-kicker" data-i18n="roc.journeyKicker">Swing, release, latch</span>
+              <h2 id="roc-journey-title">Climb the cliff</h2>
+              <p id="roc-journey-text">Hold on and build your swing. Press Space as you rise to let go; you automatically grab the next anchor you pass. Reach the summit anchor before the rocs knock you loose. Each cliff swings faster. Three lives.</p>
+              <div class="roc-journey-actions">
+                <button id="roc-journey-next" class="button button-primary" type="button" data-i18n="roc.startClimb">Start the climb</button>
+              </div>
+            </div>
+
+            <div class="roc-terminal">
+              <div id="roc-log" class="roc-log" role="log" aria-label="Climb log" aria-live="polite" data-i18n-aria-label="roc.logLabel"></div>
+            </div>
+
+            <p class="game-caption" data-i18n="roc.caption">Space release · automatic latch · R new game.</p>
+          </div>
+
+          <aside class="game-panel roc-panel">
+            <div class="roc-status-card">
+              <span class="roc-status-dot" id="roc-status-dot" aria-hidden="true"></span>
+              <span id="roc-status-text" aria-live="polite">Ready. Start the climb.</span>
+            </div>
+
+            <div class="score-row roc-stats">
+              <div class="score-box">
+                <span data-i18n="roc.score">Score</span>
+                <strong id="roc-score">0</strong>
+              </div>
+              <div class="score-box">
+                <span data-i18n="roc.cliffStat">Cliff</span>
+                <strong id="roc-stage">1 / 3</strong>
+              </div>
+              <div class="score-box">
+                <span data-i18n="roc.anchorStat">Anchor</span>
+                <strong id="roc-anchor">1/5</strong>
+              </div>
+              <div class="score-box">
+                <span data-i18n="roc.livesStat">Lives</span>
+                <strong id="roc-lives">3</strong>
+              </div>
+            </div>
+
+            <div class="roc-controls-card">
+              <button id="roc-release" class="roc-release" type="button" data-i18n="roc.release">Release</button>
+              <p class="roc-control-hint" data-i18n="roc.releaseHint">Press Space at the top of the swing to let go. You latch onto the next anchor automatically.</p>
+            </div>
+
+            <div class="roc-legend-card">
+              <p class="roc-legend-title" data-i18n="roc.legendTitle">Legend</p>
+              <div class="roc-legend">
+                <span><b class="roc-glyph mark-climber"></b><span data-i18n="roc.legendClimber">Climber</span></span>
+                <span><b class="roc-glyph mark-anchor"></b><span data-i18n="roc.legendAnchor">Anchor</span></span>
+                <span><b class="roc-glyph mark-roc"></b><span data-i18n="roc.legendRoc">Roc</span></span>
+                <span><b class="roc-glyph mark-rope"></b><span data-i18n="roc.legendRope">Rope</span></span>
+              </div>
+            </div>
+
+            <p class="roc-best" id="roc-best">Best —</p>
+
+            <div class="game-actions">
+              <button id="roc-new" class="button button-primary" type="button" data-i18n="roc.newGame">New game</button>
+            </div>
+
+            <p class="game-hint" data-i18n="roc.controls">Press Space to release the rope while swinging upward toward the next anchor. You grab the next anchor automatically if you pass close enough. Touching a roc or falling costs a life and returns you to the last anchor. Reach the summit anchor on three cliffs. R new game.</p>
+            <p class="game-hint" data-i18n="roc.touch">Touch: tap Release at the top of the swing.</p>
+            <p class="game-note" data-i18n="roc.note">The best final score is stored only in your browser.</p>
+            <p class="game-next"><a class="text-link" href="circus-charlie.html" data-i18n="roc.nextCircus">Also try Circus Charlie →</a></p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap roc-notes" id="notes">
+      <div class="section-head">
+        <p class="kicker" data-i18n="roc.notesKicker">Prototype notes</p>
+        <h2 data-i18n="roc.notesTitle">What this one is teaching me</h2>
+        <p class="section-lede" data-i18n="roc.notesLead">Two lessons from a climb where holding on is free and letting go is the move.</p>
+      </div>
+
+      <div class="note-grid">
+        <article class="note-card">
+          <span class="note-index">01</span>
+          <h3 data-i18n="roc.note1Title">Release timing is the whole verb</h3>
+          <p data-i18n="roc.note1Text">Riding the rope is automatic. The decision is when to let go: release on the rising side of the swing and the arc carries you to the next anchor; release late and you drop.</p>
+        </article>
+        <article class="note-card">
+          <span class="note-index">02</span>
+          <h3 data-i18n="roc.note2Title">A safety anchor keeps falls fair</h3>
+          <p data-i18n="roc.note2Text">A roc or a missed release costs a life, but the climber returns to the last anchor. Progress is kept, so the climb stays about reading the arc instead of replaying the cliff.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p data-i18n="footer.note">This site is built with plain HTML, CSS, and JavaScript. No trackers, no build step. The games can use anything.</p>
+      <p><a href="https://github.com/YouKaiGhost/Wild-lightweight-mini-game-creation" data-i18n="footer.repo">Source on GitHub</a> · <a href="games.html" data-i18n="footer.games">All games</a> · <a id="footer-assets-link" href="https://github.com/YouKaiGhost/Wild-lightweight-mini-game-creation/blob/main/assets/README.md" data-i18n="footer.assets">Assets guide</a> · <span data-i18n="footer.license">MIT licensed. Take what is useful.</span></p>
+    </div>
+  </footer>
+
+  <noscript>
+    <p class="noscript">This demo needs JavaScript for the game and the language toggle. / 本 demo 需要 JavaScript 才能运行游戏和切换语言。</p>
+  </noscript>
+
+  <script src="i18n.js"></script>
+  <script src="rocn-rope-core.js"></script>
+  <script src="rocn-rope.js"></script>
+</body>
+</html>

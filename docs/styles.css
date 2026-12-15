@@ -34207,6 +34207,229 @@ a:focus-visible {
   .circus-glyph { width: 16px; height: 12px; }
 }
 
+/* Roc'n Rope */
+
+.game-card-roc { border-top-color: #2dd4bf; }
+
+.roc-play { padding-top: clamp(44px, 6vw, 64px); }
+
+.roc-layout {
+  grid-template-columns: minmax(0, 720px) minmax(290px, 340px);
+  align-items: start;
+  justify-content: center;
+}
+
+.roc-board-shell { width: 100%; max-width: 720px; min-width: 0; }
+
+.roc-board-wrap {
+  position: relative;
+  overflow: hidden;
+  border-radius: 22px;
+  background: #08161c;
+  box-shadow: inset 0 0 0 1px rgba(45, 212, 191, 0.22), 0 18px 44px rgba(2, 9, 12, 0.55);
+}
+
+.roc-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 9 / 8;
+  background: #08161c;
+  outline: none;
+  touch-action: none;
+}
+
+.roc-canvas:focus-visible { outline: 2px solid rgba(45, 212, 191, 0.9); outline-offset: -2px; }
+
+.roc-journey {
+  margin-top: 12px;
+  padding: 18px;
+  border: 1px solid rgba(45, 212, 191, 0.38);
+  border-radius: 18px;
+  background: rgba(247, 241, 227, 0.98);
+  color: var(--ink);
+  box-shadow: 0 14px 30px rgba(2, 9, 12, 0.3);
+  text-align: center;
+}
+
+.roc-journey.is-hidden { display: none; }
+
+.roc-journey-kicker {
+  display: block;
+  color: var(--green);
+  font-size: 0.68rem;
+  font-weight: 900;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.roc-journey h2 {
+  margin: 2px 0 6px;
+  color: var(--green-dark);
+  font-size: clamp(1.2rem, 2.4vw, 1.6rem);
+  line-height: 1.15;
+}
+
+.roc-journey p {
+  max-width: 40rem;
+  margin: 0 auto 12px;
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.roc-journey-actions .button { background: #2dd4bf; color: #052e2b; box-shadow: 0 5px 0 #14857c; }
+.roc-journey-actions .button:hover,
+.roc-journey-actions .button:focus-visible { box-shadow: 0 7px 0 #14857c; }
+
+.roc-terminal {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border: 1px solid rgba(45, 212, 191, 0.2);
+  border-radius: 18px;
+  background: rgba(5, 16, 21, 0.82);
+}
+
+.roc-log { display: grid; gap: 5px; max-height: 128px; padding: 2px 4px; overflow-y: auto; scrollbar-width: thin; }
+
+.roc-line {
+  margin: 0;
+  color: rgba(236, 254, 255, 0.82);
+  font-family: "Courier New", "Cascadia Mono", "Segoe UI Mono", monospace;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.roc-line.is-system { color: rgba(236, 254, 255, 0.56); font-style: italic; }
+.roc-line.is-good { color: #fbbf24; }
+.roc-line.is-bad { color: #ffb38a; font-weight: 700; }
+
+.roc-panel { gap: 12px; justify-content: flex-start; }
+
+.roc-status-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid rgba(45, 212, 191, 0.22);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.065);
+}
+
+.roc-status-dot {
+  width: 14px;
+  height: 14px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: #fbbf24;
+  box-shadow: 0 0 0 5px rgba(251, 191, 36, 0.16);
+}
+
+.roc-status-dot.playing { background: var(--lime); box-shadow: 0 0 0 5px rgba(199, 243, 107, 0.14); }
+.roc-status-dot.won { background: #8ce99a; box-shadow: 0 0 0 5px rgba(140, 233, 154, 0.16); }
+.roc-status-dot.lost { background: var(--orange); box-shadow: 0 0 0 5px rgba(228, 87, 46, 0.18); }
+
+.roc-status-card span:last-child { color: var(--paper); font-size: 0.96rem; font-weight: 800; line-height: 1.35; }
+
+.roc-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.roc-stats .score-box { padding: 10px 12px 8px; }
+.roc-stats .score-box strong { font-size: 1.05rem; letter-spacing: -0.02em; white-space: nowrap; }
+
+.roc-controls-card {
+  padding: 12px 14px;
+  border: 1px solid rgba(45, 212, 191, 0.2);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.045);
+}
+
+.roc-release {
+  width: 100%;
+  min-height: 56px;
+  border: 0;
+  border-radius: 14px;
+  background: linear-gradient(180deg, #fef3c7, #fbbf24);
+  color: #3f2a05;
+  font: inherit;
+  font-size: 1.08rem;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  box-shadow: 0 5px 0 #a16207;
+}
+
+.roc-release:hover { background: linear-gradient(180deg, #fffbeb, #fde047); }
+.roc-release:active { transform: translateY(2px); box-shadow: 0 3px 0 #a16207; }
+.roc-release:focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
+.roc-release:disabled { opacity: 0.35; cursor: not-allowed; transform: none; box-shadow: none; }
+
+.roc-control-hint { margin: 9px 2px 0; color: rgba(247, 241, 227, 0.62); font-size: 0.72rem; font-weight: 700; line-height: 1.4; text-align: center; }
+
+.roc-legend-card {
+  padding: 12px 14px;
+  border: 1px solid rgba(45, 212, 191, 0.2);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.045);
+}
+
+.roc-legend-title {
+  margin: 0 0 7px;
+  color: rgba(247, 241, 227, 0.62);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.roc-legend { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 8px; }
+.roc-legend span { display: flex; align-items: center; gap: 5px; min-width: 0; color: rgba(247, 241, 227, 0.65); font-size: 0.68rem; font-weight: 700; }
+
+.roc-glyph { display: block; width: 18px; height: 14px; flex: 0 0 auto; border-radius: 4px; }
+.roc-glyph.mark-climber { background: #2dd4bf; }
+.roc-glyph.mark-anchor { background: #fbbf24; }
+.roc-glyph.mark-roc { background: #fb7185; }
+.roc-glyph.mark-rope { background: #d6a35c; }
+
+.roc-best { margin: 0; color: rgba(247, 241, 227, 0.65); font-size: 0.8rem; font-weight: 800; }
+.roc-notes .section-head { margin-bottom: clamp(24px, 3vw, 34px); }
+
+@media (max-width: 980px) {
+  .roc-layout { grid-template-columns: minmax(0, 1fr); }
+  .roc-board-shell { width: 100%; max-width: 720px; margin-inline: auto; }
+  .roc-panel { display: flex; align-items: stretch; width: 100%; max-width: 480px; margin-inline: auto; }
+}
+
+@media (max-width: 720px) {
+  .roc-journey { padding: 14px; }
+  .roc-log { max-height: 116px; }
+  .roc-stats .score-box strong { font-size: 1rem; }
+  .roc-release { min-height: 52px; }
+}
+
+@media (max-width: 430px) {
+  .roc-board-shell .game-caption { display: none; }
+  .roc-journey { padding: 12px; }
+  .roc-journey h2 { font-size: 1.1rem; }
+  .roc-journey p { margin-bottom: 9px; font-size: 0.8rem; }
+  .roc-terminal { padding: 10px 11px; }
+  .roc-log { max-height: 104px; }
+  .roc-line { font-size: 0.76rem; }
+  .roc-status-card { padding: 11px; gap: 9px; }
+  .roc-status-card span:last-child { font-size: 0.84rem; }
+  .roc-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+  .roc-stats .score-box { padding: 6px 6px 5px; }
+  .roc-stats .score-box span { font-size: 0.6rem; letter-spacing: 0.08em; }
+  .roc-stats .score-box strong { font-size: 0.86rem; }
+  .roc-controls-card, .roc-legend-card { padding: 10px 11px; }
+  .roc-release { min-height: 48px; font-size: 0.98rem; }
+  .roc-control-hint { font-size: 0.66rem; }
+  .roc-legend span { font-size: 0.62rem; }
+  .roc-glyph { width: 16px; height: 12px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
