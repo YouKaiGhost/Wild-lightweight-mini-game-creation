@@ -36653,6 +36653,13 @@ a:focus-visible {
 .carnival-controls .lock-seal.is-active { transform: translateY(2px); filter: brightness(1.08); }
 .lock-info-row strong.carnival-ammo-low { color: #fda4af; }
 
+/* Mr. Do! */
+.game-card-mrdo { border-top-color: #fb923c; }
+.mrdo-legend .kangaroo-glyph.mark-kangaroo { background: #38bdf8; }
+.mrdo-legend .kangaroo-glyph.mark-joey { background: #ef4444; }
+.mrdo-legend .kangaroo-glyph.mark-monkey { background: #f472b6; }
+.mrdo-legend .kangaroo-glyph.mark-fruit { background: #fb923c; }
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
