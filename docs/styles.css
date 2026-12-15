@@ -34669,6 +34669,278 @@ a:focus-visible {
   .mikie-glyph { width: 16px; height: 12px; }
 }
 
+/* Tapper */
+
+.game-card-tapper { border-top-color: #f59e0b; }
+
+.tapper-play { padding-top: clamp(44px, 6vw, 64px); }
+
+.tapper-layout {
+  grid-template-columns: minmax(0, 720px) minmax(290px, 340px);
+  align-items: start;
+  justify-content: center;
+}
+
+.tapper-board-shell { width: 100%; max-width: 720px; min-width: 0; }
+
+.tapper-board-wrap {
+  position: relative;
+  overflow: hidden;
+  border-radius: 22px;
+  background: #140904;
+  box-shadow: inset 0 0 0 1px rgba(251, 191, 36, 0.22), 0 18px 44px rgba(8, 4, 2, 0.55);
+}
+
+.tapper-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 9 / 8;
+  background: #140904;
+  outline: none;
+  touch-action: none;
+}
+
+.tapper-canvas:focus-visible { outline: 2px solid rgba(251, 191, 36, 0.9); outline-offset: -2px; }
+
+.tapper-journey {
+  margin-top: 12px;
+  padding: 18px;
+  border: 1px solid rgba(251, 191, 36, 0.4);
+  border-radius: 18px;
+  background: rgba(247, 241, 227, 0.98);
+  color: var(--ink);
+  box-shadow: 0 14px 30px rgba(8, 4, 2, 0.3);
+  text-align: center;
+}
+
+.tapper-journey.is-hidden { display: none; }
+
+.tapper-journey-kicker {
+  display: block;
+  color: var(--green);
+  font-size: 0.68rem;
+  font-weight: 900;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.tapper-journey h2 {
+  margin: 2px 0 6px;
+  color: var(--green-dark);
+  font-size: clamp(1.2rem, 2.4vw, 1.6rem);
+  line-height: 1.15;
+}
+
+.tapper-journey p {
+  max-width: 40rem;
+  margin: 0 auto 12px;
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.tapper-journey-actions .button { background: #fbbf24; color: #3f2a05; box-shadow: 0 5px 0 #a16207; }
+.tapper-journey-actions .button:hover,
+.tapper-journey-actions .button:focus-visible { box-shadow: 0 7px 0 #a16207; }
+
+.tapper-terminal {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border: 1px solid rgba(251, 191, 36, 0.2);
+  border-radius: 18px;
+  background: rgba(18, 8, 5, 0.84);
+}
+
+.tapper-log { display: grid; gap: 5px; max-height: 128px; padding: 2px 4px; overflow-y: auto; scrollbar-width: thin; }
+
+.tapper-line {
+  margin: 0;
+  color: rgba(255, 245, 235, 0.84);
+  font-family: "Courier New", "Cascadia Mono", "Segoe UI Mono", monospace;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.tapper-line.is-system { color: rgba(255, 245, 235, 0.56); font-style: italic; }
+.tapper-line.is-good { color: #fde047; }
+.tapper-line.is-bad { color: #ffb38a; font-weight: 700; }
+
+.tapper-panel { gap: 12px; justify-content: flex-start; }
+
+.tapper-status-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid rgba(251, 191, 36, 0.22);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.065);
+}
+
+.tapper-status-dot {
+  width: 14px;
+  height: 14px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: #fbbf24;
+  box-shadow: 0 0 0 5px rgba(251, 191, 36, 0.16);
+}
+
+.tapper-status-dot.playing { background: var(--lime); box-shadow: 0 0 0 5px rgba(199, 243, 107, 0.14); }
+.tapper-status-dot.playing.danger { background: var(--orange); box-shadow: 0 0 0 5px rgba(228, 87, 46, 0.18); }
+.tapper-status-dot.won { background: #8ce99a; box-shadow: 0 0 0 5px rgba(140, 233, 154, 0.16); }
+.tapper-status-dot.lost { background: var(--orange); box-shadow: 0 0 0 5px rgba(228, 87, 46, 0.18); }
+
+.tapper-status-card span:last-child { color: var(--paper); font-size: 0.96rem; font-weight: 800; line-height: 1.35; }
+
+.tapper-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.tapper-stats .score-box { padding: 10px 12px 8px; }
+.tapper-stats .score-box strong { font-size: 1.05rem; letter-spacing: -0.02em; white-space: nowrap; }
+
+.tapper-controls-card {
+  padding: 12px 14px;
+  border: 1px solid rgba(251, 191, 36, 0.2);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.045);
+}
+
+.tapper-control-row { display: grid; grid-template-columns: 54px minmax(0, 1fr) 54px; gap: 8px; align-items: stretch; }
+
+.tapper-move-btn {
+  min-height: 52px;
+  border: 1px solid rgba(254, 243, 199, 0.3);
+  border-radius: 12px;
+  background: rgba(251, 191, 36, 0.09);
+  color: var(--paper);
+  font: inherit;
+  font-size: 1.15rem;
+  font-weight: 800;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+}
+
+.tapper-move-btn:hover { background: rgba(251, 191, 36, 0.24); border-color: rgba(254, 243, 199, 0.62); }
+.tapper-move-btn:focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
+.tapper-move-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+
+.tapper-serve {
+  min-height: 52px;
+  border: 0;
+  border-radius: 12px;
+  background: linear-gradient(180deg, #fde68a, #f59e0b);
+  color: #3f2a05;
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 900;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  box-shadow: 0 4px 0 #a16207;
+}
+
+.tapper-serve:hover { background: linear-gradient(180deg, #fef3c7, #fbbf24); }
+.tapper-serve:active { transform: translateY(2px); box-shadow: 0 2px 0 #a16207; }
+.tapper-serve:focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
+.tapper-serve:disabled { opacity: 0.35; cursor: not-allowed; transform: none; box-shadow: none; }
+
+.tapper-mug-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 11px;
+  color: rgba(247, 241, 227, 0.68);
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.tapper-mug-row strong { color: #86efac; font-size: 0.86rem; letter-spacing: 0.08em; }
+.tapper-mug-row strong.is-empty { color: #fda4af; }
+
+.tapper-tap-meter {
+  height: 8px;
+  margin-top: 6px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.tapper-tap-meter span { display: block; width: 100%; height: 100%; border-radius: inherit; background: #fbbf24; transition: width 60ms linear; }
+.tapper-tap-meter span.is-full { background: #86efac; }
+.tapper-tap-meter span.is-filling { background: linear-gradient(90deg, #fbbf24, #86efac); }
+
+.tapper-tap-caption { margin: 8px 0 0; color: rgba(247, 241, 227, 0.58); font-size: 0.7rem; font-weight: 700; line-height: 1.4; text-align: center; }
+
+.tapper-legend-card {
+  padding: 12px 14px;
+  border: 1px solid rgba(251, 191, 36, 0.2);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.045);
+}
+
+.tapper-legend-title {
+  margin: 0 0 7px;
+  color: rgba(247, 241, 227, 0.62);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.tapper-legend { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 8px; }
+.tapper-legend span { display: flex; align-items: center; gap: 5px; min-width: 0; color: rgba(247, 241, 227, 0.65); font-size: 0.68rem; font-weight: 700; }
+
+.tapper-glyph { display: block; width: 18px; height: 14px; flex: 0 0 auto; border-radius: 4px; }
+.tapper-glyph.mark-bartender { background: #f8fafc; }
+.tapper-glyph.mark-regular { background: #38bdf8; }
+.tapper-glyph.mark-rowdy { background: #fb7185; }
+.tapper-glyph.mark-tap { background: #fbbf24; }
+
+.tapper-best { margin: 0; color: rgba(247, 241, 227, 0.65); font-size: 0.8rem; font-weight: 800; }
+.tapper-notes .section-head { margin-bottom: clamp(24px, 3vw, 34px); }
+
+@media (max-width: 980px) {
+  .tapper-layout { grid-template-columns: minmax(0, 1fr); }
+  .tapper-board-shell { width: 100%; max-width: 720px; margin-inline: auto; }
+  .tapper-panel { display: flex; align-items: stretch; width: 100%; max-width: 480px; margin-inline: auto; }
+}
+
+@media (max-width: 720px) {
+  .tapper-journey { padding: 14px; }
+  .tapper-log { max-height: 116px; }
+  .tapper-stats .score-box strong { font-size: 1rem; }
+}
+
+@media (max-width: 430px) {
+  .tapper-board-shell .game-caption { display: none; }
+  .tapper-journey { padding: 12px; }
+  .tapper-journey h2 { font-size: 1.1rem; }
+  .tapper-journey p { margin-bottom: 9px; font-size: 0.8rem; }
+  .tapper-terminal { padding: 10px 11px; }
+  .tapper-log { max-height: 104px; }
+  .tapper-line { font-size: 0.76rem; }
+  .tapper-status-card { padding: 11px; gap: 9px; }
+  .tapper-status-card span:last-child { font-size: 0.84rem; }
+  .tapper-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+  .tapper-stats .score-box { padding: 6px 6px 5px; }
+  .tapper-stats .score-box span { font-size: 0.6rem; letter-spacing: 0.08em; }
+  .tapper-stats .score-box strong { font-size: 0.86rem; }
+  .tapper-controls-card, .tapper-legend-card { padding: 10px 11px; }
+  .tapper-control-row { grid-template-columns: 48px minmax(0, 1fr) 48px; gap: 6px; }
+  .tapper-move-btn, .tapper-serve { min-height: 48px; }
+  .tapper-serve { font-size: 0.92rem; }
+  .tapper-tap-caption { font-size: 0.66rem; }
+  .tapper-legend span { font-size: 0.62rem; }
+  .tapper-glyph { width: 16px; height: 12px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
