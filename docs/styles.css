@@ -36948,6 +36948,21 @@ a:focus-visible {
 .xevious-controls .xevious-bomb:hover { background: linear-gradient(180deg, #fef9c3, #fde047); }
 .xevious-controls .lock-seal.is-active { transform: translateY(2px); filter: brightness(1.08); }
 
+/* Make Trax */
+.game-card-maketrax { border-top-color: #a78bfa; }
+.maketrax-legend .lock-glyph.mark-thief { background: #f472b6; }
+.maketrax-legend .lock-glyph.mark-cop { background: #fde047; }
+.maketrax-legend .lock-glyph.mark-coin { background: #38bdf8; }
+.maketrax-legend .lock-glyph.mark-door { background: #f8fafc; }
+.maketrax-controls .maketrax-pad { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.maketrax-controls .maketrax-dir { margin-top: 0; padding-inline: 4px; font-size: 0.84rem; letter-spacing: 0.02em; background: linear-gradient(180deg, #fef08a, #fbbf24); color: #3f2604; box-shadow: 0 4px 0 #b45309; }
+.maketrax-controls .maketrax-dir:hover { background: linear-gradient(180deg, #fef9c3, #fde047); }
+.maketrax-controls #maketrax-up { grid-column: 2; grid-row: 1; }
+.maketrax-controls #maketrax-left { grid-column: 1; grid-row: 2; }
+.maketrax-controls #maketrax-down { grid-column: 2; grid-row: 2; }
+.maketrax-controls #maketrax-right { grid-column: 3; grid-row: 2; }
+.maketrax-controls .lock-seal.is-active { transform: translateY(2px); filter: brightness(1.08); }
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
