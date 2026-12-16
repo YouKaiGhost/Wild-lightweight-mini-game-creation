@@ -36775,6 +36775,23 @@ a:focus-visible {
 .mooncresta-controls .mooncresta-fire:hover { background: linear-gradient(180deg, #fef9c3, #fde047); }
 .mooncresta-controls .lock-seal.is-active { transform: translateY(2px); filter: brightness(1.08); }
 
+/* Kung-Fu Master */
+.game-card-kungfu { border-top-color: #fb923c; }
+.kungfu-legend .lock-glyph.mark-thief { background: #f8fafc; }
+.kungfu-legend .lock-glyph.mark-cop { background: #2f855a; }
+.kungfu-legend .lock-glyph.mark-coin { background: #fde047; }
+.kungfu-legend .lock-glyph.mark-door { background: #dc2626; }
+.kungfu-controls .kungfu-steer-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.kungfu-controls .kungfu-action-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; margin-top: 8px; }
+.kungfu-controls .lock-seal { margin-top: 0; padding-inline: 4px; font-size: 0.85rem; letter-spacing: 0.03em; }
+.kungfu-controls .kungfu-punch { background: linear-gradient(180deg, #fef3c7, #fbbf24); color: #3f2604; box-shadow: 0 4px 0 #b45309; }
+.kungfu-controls .kungfu-punch:hover { background: linear-gradient(180deg, #fffbeb, #fde047); }
+.kungfu-controls .kungfu-kick { background: linear-gradient(180deg, #fed7aa, #fb923c); color: #3b1004; box-shadow: 0 4px 0 #c2410c; }
+.kungfu-controls .kungfu-kick:hover { background: linear-gradient(180deg, #ffedd5, #fdba74); }
+.kungfu-controls .kungfu-jump { background: linear-gradient(180deg, #bae6fd, #38bdf8); color: #082f49; box-shadow: 0 4px 0 #0369a1; }
+.kungfu-controls .kungfu-jump:hover { background: linear-gradient(180deg, #e0f2fe, #7dd3fc); }
+.kungfu-controls .lock-seal.is-active { transform: translateY(2px); filter: brightness(1.08); }
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
