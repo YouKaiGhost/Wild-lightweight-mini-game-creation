@@ -36851,6 +36851,17 @@ a:focus-visible {
 .goblins-controls .goblins-throw:hover { background: linear-gradient(180deg, #ffedd5, #fdba74); }
 .goblins-controls .lock-seal.is-active { transform: translateY(2px); filter: brightness(1.08); }
 
+/* Warlords */
+.game-card-warlords { border-top-color: #fbbf24; }
+.warlords-legend .lock-glyph.mark-thief { background: #38bdf8; }
+.warlords-legend .lock-glyph.mark-cop { background: #fb923c; }
+.warlords-legend .lock-glyph.mark-coin { background: #c4b5fd; }
+.warlords-legend .lock-glyph.mark-door { background: #fb7185; }
+.warlords-controls .warlords-steer-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.warlords-controls .lock-seal { margin-top: 0; padding-inline: 6px; font-size: 0.85rem; letter-spacing: 0.03em; background: linear-gradient(180deg, #bae6fd, #38bdf8); color: #082f49; box-shadow: 0 4px 0 #0369a1; }
+.warlords-controls .lock-seal:hover { background: linear-gradient(180deg, #e0f2fe, #7dd3fc); }
+.warlords-controls .lock-seal.is-active { transform: translateY(2px); filter: brightness(1.08); }
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
