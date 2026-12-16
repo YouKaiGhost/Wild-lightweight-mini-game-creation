@@ -36761,6 +36761,20 @@ a:focus-visible {
 .nibbler-legend .kangaroo-glyph.mark-monkey { background: #64748b; }
 .nibbler-legend .kangaroo-glyph.mark-fruit { background: #86efac; }
 
+/* Moon Cresta */
+.game-card-mooncresta { border-top-color: #fbbf24; }
+.mooncresta-legend .lock-glyph.mark-thief { background: #38bdf8; }
+.mooncresta-legend .lock-glyph.mark-cop { background: #fbbf24; }
+.mooncresta-legend .lock-glyph.mark-coin { background: #f472b6; }
+.mooncresta-legend .lock-glyph.mark-door { background: #fde047; }
+.mooncresta-controls .mooncresta-steer-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.mooncresta-controls .mooncresta-fire-row { margin-top: 8px; }
+.mooncresta-controls .lock-seal { margin-top: 0; padding-inline: 6px; font-size: 0.85rem; letter-spacing: 0.03em; background: linear-gradient(180deg, #e0f2fe, #7dd3fc); color: #082f49; box-shadow: 0 4px 0 #0369a1; }
+.mooncresta-controls .lock-seal:hover { background: linear-gradient(180deg, #f0f9ff, #bae6fd); }
+.mooncresta-controls .mooncresta-fire { background: linear-gradient(180deg, #fef08a, #fbbf24); color: #3f2604; box-shadow: 0 4px 0 #b45309; }
+.mooncresta-controls .mooncresta-fire:hover { background: linear-gradient(180deg, #fef9c3, #fde047); }
+.mooncresta-controls .lock-seal.is-active { transform: translateY(2px); filter: brightness(1.08); }
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
