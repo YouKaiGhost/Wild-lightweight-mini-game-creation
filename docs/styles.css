@@ -36918,6 +36918,20 @@ a:focus-visible {
 .dk3-controls .dk3-spray:hover { background: linear-gradient(180deg, #fef3c7, #fdba74); }
 .dk3-controls .lock-seal.is-active { transform: translateY(2px); filter: brightness(1.08); }
 
+/* Bomb Jack */
+.game-card-bombjack { border-top-color: #fbbf24; }
+.bombjack-legend .lock-glyph.mark-thief { background: #f8fafc; }
+.bombjack-legend .lock-glyph.mark-cop { background: #1e293b; }
+.bombjack-legend .lock-glyph.mark-coin { background: #efe9cd; }
+.bombjack-legend .lock-glyph.mark-door { background: #f0b24a; }
+.bombjack-controls .bombjack-steer-row, .bombjack-controls .bombjack-jump-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.bombjack-controls .bombjack-jump-row { margin-top: 8px; grid-template-columns: 1fr; }
+.bombjack-controls .lock-seal { margin-top: 0; padding-inline: 6px; font-size: 0.85rem; letter-spacing: 0.03em; background: linear-gradient(180deg, #fffbeb, #fcd34d); color: #422006; box-shadow: 0 4px 0 #b45309; }
+.bombjack-controls .lock-seal:hover { background: linear-gradient(180deg, #ffffff, #fde68a); }
+.bombjack-controls .bombjack-jump { background: linear-gradient(180deg, #fecdd3, #fb7185); color: #4c0519; box-shadow: 0 4px 0 #9f1239; }
+.bombjack-controls .bombjack-jump:hover { background: linear-gradient(180deg, #ffe4e6, #fda4af); }
+.bombjack-controls .lock-seal.is-active { transform: translateY(2px); filter: brightness(1.08); }
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
