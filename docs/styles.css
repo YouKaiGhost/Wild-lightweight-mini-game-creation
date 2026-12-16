@@ -36963,6 +36963,27 @@ a:focus-visible {
 .maketrax-controls #maketrax-right { grid-column: 3; grid-row: 2; }
 .maketrax-controls .lock-seal.is-active { transform: translateY(2px); filter: brightness(1.08); }
 
+/* Spelunker */
+.game-card-spelunker { border-top-color: #d97706; }
+.spelunker-legend .lock-glyph.mark-thief { background: #fbbf24; }
+.spelunker-legend .lock-glyph.mark-cop { background: #b45309; }
+.spelunker-legend .lock-glyph.mark-coin { background: #c084fc; }
+.spelunker-legend .lock-glyph.mark-door { background: #d6a25e; }
+.spelunker-controls .spelunker-pad { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.spelunker-controls .spelunker-action-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 8px; }
+.spelunker-controls .spelunker-dir { margin-top: 0; padding-inline: 4px; font-size: 0.84rem; letter-spacing: 0.02em; background: linear-gradient(180deg, #fde68a, #d97706); color: #2b1607; box-shadow: 0 4px 0 #7c2d12; }
+.spelunker-controls .spelunker-dir:hover { background: linear-gradient(180deg, #fef3c7, #f59e0b); }
+.spelunker-controls #spelunker-up { grid-column: 2; grid-row: 1; }
+.spelunker-controls #spelunker-left { grid-column: 1; grid-row: 2; }
+.spelunker-controls #spelunker-down { grid-column: 2; grid-row: 2; }
+.spelunker-controls #spelunker-right { grid-column: 3; grid-row: 2; }
+.spelunker-controls .lock-seal { margin-top: 0; padding-inline: 4px; font-size: 0.84rem; letter-spacing: 0.02em; }
+.spelunker-controls .spelunker-jump { background: linear-gradient(180deg, #d9f99d, #65a30d); color: #1a2e05; box-shadow: 0 4px 0 #3f6212; }
+.spelunker-controls .spelunker-jump:hover { background: linear-gradient(180deg, #ecfccb, #84cc16); }
+.spelunker-controls .spelunker-bomb { background: linear-gradient(180deg, #fed7aa, #fb923c); color: #431407; box-shadow: 0 4px 0 #c2410c; }
+.spelunker-controls .spelunker-bomb:hover { background: linear-gradient(180deg, #ffedd5, #fdba74); }
+.spelunker-controls .lock-seal.is-active { transform: translateY(2px); filter: brightness(1.08); }
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
