@@ -36932,6 +36932,22 @@ a:focus-visible {
 .bombjack-controls .bombjack-jump:hover { background: linear-gradient(180deg, #ffe4e6, #fda4af); }
 .bombjack-controls .lock-seal.is-active { transform: translateY(2px); filter: brightness(1.08); }
 
+/* Xevious */
+.game-card-xevious { border-top-color: #38bdf8; }
+.xevious-legend .lock-glyph.mark-thief { background: #e0f2fe; }
+.xevious-legend .lock-glyph.mark-cop { background: #fb7185; }
+.xevious-legend .lock-glyph.mark-coin { background: #86efac; }
+.xevious-legend .lock-glyph.mark-door { background: #fde047; }
+.xevious-controls .xevious-steer-row, .xevious-controls .xevious-action-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.xevious-controls .xevious-action-row { margin-top: 8px; }
+.xevious-controls .lock-seal { margin-top: 0; padding-inline: 4px; font-size: 0.82rem; letter-spacing: 0.02em; background: linear-gradient(180deg, #e0f2fe, #7dd3fc); color: #082f49; box-shadow: 0 4px 0 #0369a1; }
+.xevious-controls .lock-seal:hover { background: linear-gradient(180deg, #f0f9ff, #bae6fd); }
+.xevious-controls .xevious-fire { background: linear-gradient(180deg, #fecdd3, #fb7185); color: #4c0519; box-shadow: 0 4px 0 #9f1239; }
+.xevious-controls .xevious-fire:hover { background: linear-gradient(180deg, #ffe4e6, #fda4af); }
+.xevious-controls .xevious-bomb { background: linear-gradient(180deg, #fef08a, #fbbf24); color: #422006; box-shadow: 0 4px 0 #b45309; }
+.xevious-controls .xevious-bomb:hover { background: linear-gradient(180deg, #fef9c3, #fde047); }
+.xevious-controls .lock-seal.is-active { transform: translateY(2px); filter: brightness(1.08); }
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
