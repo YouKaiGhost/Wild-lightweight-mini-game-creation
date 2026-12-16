@@ -36754,6 +36754,13 @@ a:focus-visible {
 .yars-meter.shield.is-active > strong { color: #7dd3fc; }
 .yars-meter strong { min-width: 46px; text-align: right; color: #fef3c7; font-size: 0.78rem; }
 
+/* Nibbler */
+.game-card-nibbler { border-top-color: #4ade80; }
+.nibbler-legend .kangaroo-glyph.mark-kangaroo { background: #22c55e; }
+.nibbler-legend .kangaroo-glyph.mark-joey { background: #fde047; }
+.nibbler-legend .kangaroo-glyph.mark-monkey { background: #64748b; }
+.nibbler-legend .kangaroo-glyph.mark-fruit { background: #86efac; }
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
