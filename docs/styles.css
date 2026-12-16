@@ -36984,6 +36984,23 @@ a:focus-visible {
 .spelunker-controls .spelunker-bomb:hover { background: linear-gradient(180deg, #ffedd5, #fdba74); }
 .spelunker-controls .lock-seal.is-active { transform: translateY(2px); filter: brightness(1.08); }
 
+/* Snow Bros. */
+.game-card-snowbros { border-top-color: #38bdf8; }
+.snowbros-legend .lock-glyph.mark-thief { background: #7dd3fc; }
+.snowbros-legend .lock-glyph.mark-cop { background: #c084fc; }
+.snowbros-legend .lock-glyph.mark-coin { background: #f8fafc; }
+.snowbros-legend .lock-glyph.mark-door { background: #fde047; }
+.snowbros-controls .snowbros-pad { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.snowbros-controls .snowbros-action-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 8px; }
+.snowbros-controls .lock-seal { margin-top: 0; padding-inline: 4px; font-size: 0.84rem; letter-spacing: 0.02em; }
+.snowbros-controls .snowbros-dir { background: linear-gradient(180deg, #bae6fd, #3b82f6); color: #082f49; box-shadow: 0 4px 0 #1e3a8a; }
+.snowbros-controls .snowbros-dir:hover { background: linear-gradient(180deg, #e0f2fe, #60a5fa); }
+.snowbros-controls .snowbros-jump { background: linear-gradient(180deg, #d9f99d, #65a30d); color: #1a2e05; box-shadow: 0 4px 0 #3f6212; }
+.snowbros-controls .snowbros-jump:hover { background: linear-gradient(180deg, #ecfccb, #84cc16); }
+.snowbros-controls .snowbros-snow { background: linear-gradient(180deg, #fbcfe8, #fb7185); color: #4c0519; box-shadow: 0 4px 0 #9f1239; }
+.snowbros-controls .snowbros-snow:hover { background: linear-gradient(180deg, #fce7f3, #fda4af); }
+.snowbros-controls .lock-seal.is-active { transform: translateY(2px); filter: brightness(1.08); }
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
