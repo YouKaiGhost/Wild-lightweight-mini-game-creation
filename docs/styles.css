@@ -36688,6 +36688,18 @@ a:focus-visible {
 .pole-controls .lock-seal.is-active { transform: translateY(2px); filter: brightness(1.08); }
 .score-box strong.pole-time-low { color: #fda4af; }
 
+/* Bump 'n' Jump */
+.game-card-bump { border-top-color: #facc15; }
+.bump-legend .lock-glyph.mark-thief { background: #ef4444; }
+.bump-legend .lock-glyph.mark-cop { background: #3b82f6; }
+.bump-legend .lock-glyph.mark-coin { background: #fb923c; }
+.bump-legend .lock-glyph.mark-door { background: #0ea5e9; }
+.bump-controls .bump-steer-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.bump-controls .bump-steer-row .lock-seal { margin-top: 0; padding-inline: 6px; font-size: 0.85rem; letter-spacing: 0.03em; }
+.bump-controls .bump-jump { margin-top: 8px; background: linear-gradient(180deg, #fef08a, #facc15); color: #3f2a04; box-shadow: 0 4px 0 #a16207; }
+.bump-controls .bump-jump:hover { background: linear-gradient(180deg, #fef9c3, #fde047); }
+.bump-controls .lock-seal.is-active { transform: translateY(2px); filter: brightness(1.08); }
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
