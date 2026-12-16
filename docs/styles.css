@@ -36862,6 +36862,20 @@ a:focus-visible {
 .warlords-controls .lock-seal:hover { background: linear-gradient(180deg, #e0f2fe, #7dd3fc); }
 .warlords-controls .lock-seal.is-active { transform: translateY(2px); filter: brightness(1.08); }
 
+/* River Raid */
+.game-card-river { border-top-color: #38bdf8; }
+.river-legend .lock-glyph.mark-thief { background: #60a5fa; }
+.river-legend .lock-glyph.mark-cop { background: #fbbf24; }
+.river-legend .lock-glyph.mark-coin { background: #fb7185; }
+.river-legend .lock-glyph.mark-door { background: #f5d6a0; }
+.river-controls .river-steer-row, .river-controls .river-fire-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.river-controls .river-fire-row { margin-top: 8px; grid-template-columns: 1fr; }
+.river-controls .lock-seal { margin-top: 0; padding-inline: 6px; font-size: 0.85rem; letter-spacing: 0.03em; background: linear-gradient(180deg, #e0f2fe, #7dd3fc); color: #082f49; box-shadow: 0 4px 0 #0369a1; }
+.river-controls .lock-seal:hover { background: linear-gradient(180deg, #f0f9ff, #bae6fd); }
+.river-controls .river-fire { background: linear-gradient(180deg, #fef08a, #fbbf24); color: #3f2604; box-shadow: 0 4px 0 #b45309; }
+.river-controls .river-fire:hover { background: linear-gradient(180deg, #fef9c3, #fde047); }
+.river-controls .lock-seal.is-active { transform: translateY(2px); filter: brightness(1.08); }
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
