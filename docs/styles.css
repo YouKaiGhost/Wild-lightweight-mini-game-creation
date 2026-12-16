@@ -36876,6 +36876,20 @@ a:focus-visible {
 .river-controls .river-fire:hover { background: linear-gradient(180deg, #fef9c3, #fde047); }
 .river-controls .lock-seal.is-active { transform: translateY(2px); filter: brightness(1.08); }
 
+/* Pitfall! */
+.game-card-pitfall { border-top-color: #84cc16; }
+.pitfall-legend .lock-glyph.mark-thief { background: #e8d7a8; }
+.pitfall-legend .lock-glyph.mark-cop { background: #f0cd85; }
+.pitfall-legend .lock-glyph.mark-coin { background: #8f5c2f; }
+.pitfall-legend .lock-glyph.mark-door { background: #67e8f9; }
+.pitfall-controls .pitfall-steer-row, .pitfall-controls .pitfall-jump-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.pitfall-controls .pitfall-jump-row { margin-top: 8px; grid-template-columns: 1fr; }
+.pitfall-controls .lock-seal { margin-top: 0; padding-inline: 6px; font-size: 0.85rem; letter-spacing: 0.03em; background: linear-gradient(180deg, #e6f4c8, #a3cf6d); color: #1a3510; box-shadow: 0 4px 0 #4d7c1e; }
+.pitfall-controls .lock-seal:hover { background: linear-gradient(180deg, #f2fadf, #b9dd88); }
+.pitfall-controls .pitfall-jump { background: linear-gradient(180deg, #fde68a, #f59e0b); color: #3f2604; box-shadow: 0 4px 0 #b45309; }
+.pitfall-controls .pitfall-jump:hover { background: linear-gradient(180deg, #fef3c7, #fbbf24); }
+.pitfall-controls .lock-seal.is-active { transform: translateY(2px); filter: brightness(1.08); }
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
