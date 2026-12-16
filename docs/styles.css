@@ -36714,6 +36714,46 @@ a:focus-visible {
 .loco-controls .loco-dir:disabled { opacity: 0.35; cursor: not-allowed; transform: none; }
 .loco-pad-dot { display: grid; place-items: center; color: #38bdf8; font-size: 0.9rem; }
 
+/* Phoenix */
+.game-card-phoenix { border-top-color: #f97316; }
+.phoenix-legend .lock-glyph.mark-thief { background: #38bdf8; }
+.phoenix-legend .lock-glyph.mark-cop { background: #fb923c; }
+.phoenix-legend .lock-glyph.mark-coin { background: #a855f7; }
+.phoenix-legend .lock-glyph.mark-door { background: #7dd3fc; }
+.phoenix-controls .phoenix-steer-row, .phoenix-controls .phoenix-action-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.phoenix-controls .phoenix-action-row { margin-top: 8px; }
+.phoenix-controls .lock-seal { margin-top: 0; padding-inline: 6px; font-size: 0.85rem; letter-spacing: 0.03em; }
+.phoenix-controls .phoenix-fire { background: linear-gradient(180deg, #fed7aa, #fb923c); color: #3b1604; box-shadow: 0 4px 0 #c2410c; }
+.phoenix-controls .phoenix-fire:hover { background: linear-gradient(180deg, #ffedd5, #fdba74); }
+.phoenix-controls .phoenix-shield-btn { background: linear-gradient(180deg, #bae6fd, #38bdf8); color: #082f49; box-shadow: 0 4px 0 #0369a1; }
+.phoenix-controls .phoenix-shield-btn:hover { background: linear-gradient(180deg, #e0f2fe, #7dd3fc); }
+.phoenix-controls .lock-seal.is-active { transform: translateY(2px); filter: brightness(1.08); }
+.lock-info-row strong.phoenix-shield-active { color: #7dd3fc; }
+.lock-info-row strong.phoenix-shield-cooling { color: #fda4af; }
+
+/* Yars' Revenge */
+.game-card-yars { border-top-color: #a855f7; }
+.yars-legend .lock-glyph.mark-thief { background: #22d3ee; }
+.yars-legend .lock-glyph.mark-cop { background: #f472b6; }
+.yars-legend .lock-glyph.mark-coin { background: #fbbf24; }
+.yars-legend .lock-glyph.mark-door { background: #7dd3fc; }
+.yars-controls .yars-steer-row, .yars-controls .yars-action-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.yars-controls .yars-action-row { margin-top: 8px; }
+.yars-controls .lock-seal { margin-top: 0; padding-inline: 6px; font-size: 0.85rem; letter-spacing: 0.03em; }
+.yars-controls .yars-charge-btn { background: linear-gradient(180deg, #fef08a, #fbbf24); color: #3b2604; box-shadow: 0 4px 0 #b45309; }
+.yars-controls .yars-charge-btn:hover { background: linear-gradient(180deg, #fef9c3, #fde047); }
+.yars-controls .yars-shield-btn { background: linear-gradient(180deg, #bae6fd, #38bdf8); color: #082f49; box-shadow: 0 4px 0 #0369a1; }
+.yars-controls .yars-shield-btn:hover { background: linear-gradient(180deg, #e0f2fe, #7dd3fc); }
+.yars-controls .lock-seal.is-active { transform: translateY(2px); filter: brightness(1.08); }
+.yars-meter { display: flex; align-items: center; gap: 8px; margin-top: 9px; color: rgba(247, 241, 227, 0.68); font-size: 0.72rem; font-weight: 800; }
+.yars-meter > span { flex: 0 0 auto; min-width: 44px; }
+.yars-meter-track { flex: 1; height: 8px; border-radius: 4px; background: rgba(255, 255, 255, 0.1); overflow: hidden; }
+.yars-meter-track i { display: block; height: 100%; width: 0%; background: linear-gradient(90deg, #fbbf24, #fb923c); transition: width 0.06s linear; }
+.yars-meter.shield .yars-meter-track i { background: linear-gradient(90deg, #38bdf8, #a5f3fc); }
+.yars-meter.shield.is-broken .yars-meter-track i { background: linear-gradient(90deg, #fb7185, #fda4af); }
+.yars-meter.shield.is-active > strong { color: #7dd3fc; }
+.yars-meter strong { min-width: 46px; text-align: right; color: #fef3c7; font-size: 0.78rem; }
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
