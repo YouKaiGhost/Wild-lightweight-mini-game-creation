@@ -36904,6 +36904,20 @@ a:focus-visible {
 .galaxian-controls .galaxian-fire:hover { background: linear-gradient(180deg, #ffe4e6, #fda4af); }
 .galaxian-controls .lock-seal.is-active { transform: translateY(2px); filter: brightness(1.08); }
 
+/* Donkey Kong 3 */
+.game-card-dk3 { border-top-color: #fb923c; }
+.dk3-legend .lock-glyph.mark-thief { background: #facc15; }
+.dk3-legend .lock-glyph.mark-cop { background: #c084fc; }
+.dk3-legend .lock-glyph.mark-coin { background: #a16207; }
+.dk3-legend .lock-glyph.mark-door { background: #f5d6a0; }
+.dk3-controls .dk3-steer-row, .dk3-controls .dk3-spray-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.dk3-controls .dk3-spray-row { margin-top: 8px; grid-template-columns: 1fr; }
+.dk3-controls .lock-seal { margin-top: 0; padding-inline: 6px; font-size: 0.85rem; letter-spacing: 0.03em; background: linear-gradient(180deg, #ecfccb, #a3e635); color: #1a2e05; box-shadow: 0 4px 0 #4d7c0f; }
+.dk3-controls .lock-seal:hover { background: linear-gradient(180deg, #f7fee7, #bef264); }
+.dk3-controls .dk3-spray { background: linear-gradient(180deg, #fde68a, #fb923c); color: #431407; box-shadow: 0 4px 0 #c2410c; }
+.dk3-controls .dk3-spray:hover { background: linear-gradient(180deg, #fef3c7, #fdba74); }
+.dk3-controls .lock-seal.is-active { transform: translateY(2px); filter: brightness(1.08); }
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
