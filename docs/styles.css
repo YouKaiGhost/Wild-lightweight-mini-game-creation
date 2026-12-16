@@ -36890,6 +36890,20 @@ a:focus-visible {
 .pitfall-controls .pitfall-jump:hover { background: linear-gradient(180deg, #fef3c7, #fbbf24); }
 .pitfall-controls .lock-seal.is-active { transform: translateY(2px); filter: brightness(1.08); }
 
+/* Galaxian */
+.game-card-galaxian { border-top-color: #fb7185; }
+.galaxian-legend .lock-glyph.mark-thief { background: #e0f2fe; }
+.galaxian-legend .lock-glyph.mark-cop { background: #38bdf8; }
+.galaxian-legend .lock-glyph.mark-coin { background: #fbbf24; }
+.galaxian-legend .lock-glyph.mark-door { background: #fb7185; }
+.galaxian-controls .galaxian-steer-row, .galaxian-controls .galaxian-fire-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.galaxian-controls .galaxian-fire-row { margin-top: 8px; grid-template-columns: 1fr; }
+.galaxian-controls .lock-seal { margin-top: 0; padding-inline: 6px; font-size: 0.85rem; letter-spacing: 0.03em; background: linear-gradient(180deg, #e0f2fe, #7dd3fc); color: #082f49; box-shadow: 0 4px 0 #0369a1; }
+.galaxian-controls .lock-seal:hover { background: linear-gradient(180deg, #f0f9ff, #bae6fd); }
+.galaxian-controls .galaxian-fire { background: linear-gradient(180deg, #fecdd3, #fb7185); color: #4c0519; box-shadow: 0 4px 0 #9f1239; }
+.galaxian-controls .galaxian-fire:hover { background: linear-gradient(180deg, #ffe4e6, #fda4af); }
+.galaxian-controls .lock-seal.is-active { transform: translateY(2px); filter: brightness(1.08); }
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
