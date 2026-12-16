@@ -36835,6 +36835,22 @@ a:focus-visible {
 .gradius-controls .gradius-power-btn:hover { background: linear-gradient(180deg, #fce7f3, #f9a8d4); }
 .gradius-controls .lock-seal.is-active { transform: translateY(2px); filter: brightness(1.08); }
 
+/* Ghosts 'n Goblins */
+.game-card-goblins { border-top-color: #fb923c; }
+.goblins-legend .lock-glyph.mark-thief { background: #e2e8f0; }
+.goblins-legend .lock-glyph.mark-cop { background: #84cc16; }
+.goblins-legend .lock-glyph.mark-coin { background: #a78bfa; }
+.goblins-legend .lock-glyph.mark-door { background: #fb923c; }
+.goblins-controls .goblins-steer-row, .goblins-controls .goblins-action-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.goblins-controls .goblins-action-row { margin-top: 8px; }
+.goblins-controls .lock-seal { margin-top: 0; padding-inline: 6px; font-size: 0.85rem; letter-spacing: 0.03em; background: linear-gradient(180deg, #e2e8f0, #94a3b8); color: #1e293b; box-shadow: 0 4px 0 #475569; }
+.goblins-controls .lock-seal:hover { background: linear-gradient(180deg, #f8fafc, #cbd5e1); }
+.goblins-controls .goblins-jump { background: linear-gradient(180deg, #bae6fd, #38bdf8); color: #082f49; box-shadow: 0 4px 0 #0369a1; }
+.goblins-controls .goblins-jump:hover { background: linear-gradient(180deg, #e0f2fe, #7dd3fc); }
+.goblins-controls .goblins-throw { background: linear-gradient(180deg, #fed7aa, #fb923c); color: #3b1004; box-shadow: 0 4px 0 #c2410c; }
+.goblins-controls .goblins-throw:hover { background: linear-gradient(180deg, #ffedd5, #fdba74); }
+.goblins-controls .lock-seal.is-active { transform: translateY(2px); filter: brightness(1.08); }
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
