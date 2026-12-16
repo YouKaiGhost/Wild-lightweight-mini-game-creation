@@ -36792,6 +36792,22 @@ a:focus-visible {
 .kungfu-controls .kungfu-jump:hover { background: linear-gradient(180deg, #e0f2fe, #7dd3fc); }
 .kungfu-controls .lock-seal.is-active { transform: translateY(2px); filter: brightness(1.08); }
 
+/* Crystal Castles */
+.game-card-crystal { border-top-color: #c084fc; }
+.crystal-legend .lock-glyph.mark-thief { background: #60a5fa; }
+.crystal-legend .lock-glyph.mark-cop { background: #67e8f9; }
+.crystal-legend .lock-glyph.mark-coin { background: #c084fc; }
+.crystal-legend .lock-glyph.mark-door { background: #fb923c; }
+.crystal-controls .crystal-pad { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+.crystal-controls .crystal-dir { min-height: 44px; border: 1px solid rgba(221, 214, 254, 0.35); border-radius: 12px; background: linear-gradient(180deg, rgba(139, 92, 246, 0.24), rgba(76, 29, 149, 0.34)); color: #ede9fe; font: inherit; font-size: 1.25rem; font-weight: 900; cursor: pointer; touch-action: none; user-select: none; }
+.crystal-controls .crystal-dir:hover { background: linear-gradient(180deg, rgba(167, 139, 250, 0.35), rgba(109, 40, 217, 0.42)); border-color: rgba(237, 233, 254, 0.7); }
+.crystal-controls .crystal-dir:focus-visible, .crystal-controls .crystal-jump:focus-visible { outline: 3px solid #fde047; outline-offset: 2px; }
+.crystal-controls .crystal-dir:disabled, .crystal-controls .crystal-jump:disabled { opacity: 0.35; cursor: not-allowed; }
+.crystal-controls .crystal-dir.is-active { background: #a78bfa; color: #1e1046; transform: translateY(2px); }
+.crystal-controls .crystal-jump { margin-top: 8px; background: linear-gradient(180deg, #fef08a, #fbbf24); color: #3f2604; box-shadow: 0 4px 0 #b45309; }
+.crystal-controls .crystal-jump:hover { background: linear-gradient(180deg, #fef9c3, #fde047); }
+.crystal-controls .crystal-jump.is-active { transform: translateY(2px); filter: brightness(1.08); }
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
