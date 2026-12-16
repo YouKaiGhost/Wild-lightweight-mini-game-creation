@@ -36700,6 +36700,20 @@ a:focus-visible {
 .bump-controls .bump-jump:hover { background: linear-gradient(180deg, #fef9c3, #fde047); }
 .bump-controls .lock-seal.is-active { transform: translateY(2px); filter: brightness(1.08); }
 
+/* Loco-Motion */
+.game-card-loco { border-top-color: #fbbf24; }
+.loco-legend .lock-glyph.mark-thief { background: #fbbf24; }
+.loco-legend .lock-glyph.mark-cop { background: #a855f7; }
+.loco-legend .lock-glyph.mark-coin { background: #22c55e; }
+.loco-legend .lock-glyph.mark-door { background: #38bdf8; }
+.loco-controls .loco-pad { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; max-width: 190px; margin-inline: auto; }
+.loco-controls .loco-dir { min-height: 46px; border: 2px solid #7dd3fc; border-radius: 12px; background: #12233b; color: #e0f2fe; font: inherit; font-weight: 900; font-size: 1.1rem; cursor: pointer; touch-action: manipulation; }
+.loco-controls .loco-dir:hover { background: #1b3558; border-color: #bae6fd; }
+.loco-controls .loco-dir:active, .loco-controls .loco-dir.is-active { background: #38bdf8; color: #082f49; transform: translateY(2px); }
+.loco-controls .loco-dir:focus-visible { outline: 3px solid #fde047; outline-offset: 2px; }
+.loco-controls .loco-dir:disabled { opacity: 0.35; cursor: not-allowed; transform: none; }
+.loco-pad-dot { display: grid; place-items: center; color: #38bdf8; font-size: 0.9rem; }
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
