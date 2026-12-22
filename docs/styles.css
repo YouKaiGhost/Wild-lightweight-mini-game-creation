@@ -37053,6 +37053,20 @@ a:focus-visible {
 .solomon-controls .solomon-break:hover { background: linear-gradient(180deg, #ffe4e6, #fda4af); }
 .solomon-controls .lock-seal.is-active { transform: translateY(2px); filter: brightness(1.08); }
 
+/* Balloon Fight */
+.game-card-balloon { border-top-color: #38bdf8; }
+.balloon-legend .lock-glyph.mark-thief { background: #fde047; }
+.balloon-legend .lock-glyph.mark-cop { background: #4ade80; }
+.balloon-legend .lock-glyph.mark-coin { background: #fb7185; }
+.balloon-legend .lock-glyph.mark-door { background: #0ea5e9; }
+.balloon-controls .balloon-pad { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.balloon-controls .lock-seal { margin-top: 0; padding-inline: 4px; font-size: 0.84rem; letter-spacing: 0.02em; }
+.balloon-controls .balloon-dir { background: linear-gradient(180deg, #bae6fd, #2563eb); color: #082f49; box-shadow: 0 4px 0 #1e3a8a; }
+.balloon-controls .balloon-dir:hover { background: linear-gradient(180deg, #e0f2fe, #3b82f6); }
+.balloon-controls .balloon-thrust { width: 100%; margin-top: 8px; background: linear-gradient(180deg, #fecdd3, #fb7185); color: #4c0519; box-shadow: 0 4px 0 #9f1239; }
+.balloon-controls .balloon-thrust:hover { background: linear-gradient(180deg, #ffe4e6, #fda4af); }
+.balloon-controls .lock-seal.is-active { transform: translateY(2px); filter: brightness(1.08); }
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
