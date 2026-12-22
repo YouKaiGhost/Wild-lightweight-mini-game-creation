@@ -37020,6 +37020,20 @@ a:focus-visible {
 .rainbow-controls .rainbow-drop:hover { background: linear-gradient(180deg, #fef3c7, #fdba74); }
 .rainbow-controls .lock-seal.is-active { transform: translateY(2px); filter: brightness(1.08); }
 
+/* Montezuma's Revenge */
+.game-card-montezuma { border-top-color: #d97706; }
+.montezuma-legend .lock-glyph.mark-thief { background: #fbbf24; }
+.montezuma-legend .lock-glyph.mark-door { background: #67e8f9; }
+.montezuma-legend .lock-glyph.mark-coin { background: #34d399; }
+.montezuma-legend .lock-glyph.mark-cop { background: #e7d7b8; }
+.montezuma-controls .montezuma-pad { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.montezuma-controls .lock-seal { margin-top: 0; padding-inline: 4px; font-size: 0.84rem; letter-spacing: 0.02em; }
+.montezuma-controls .montezuma-dir { background: linear-gradient(180deg, #fde68a, #d97706); color: #3b1c05; box-shadow: 0 4px 0 #92400e; }
+.montezuma-controls .montezuma-dir:hover { background: linear-gradient(180deg, #fef3c7, #f59e0b); }
+.montezuma-controls .montezuma-jump { width: 100%; margin-top: 8px; background: linear-gradient(180deg, #a7f3d0, #059669); color: #022c22; box-shadow: 0 4px 0 #065f46; }
+.montezuma-controls .montezuma-jump:hover { background: linear-gradient(180deg, #d1fae5, #10b981); }
+.montezuma-controls .lock-seal.is-active { transform: translateY(2px); filter: brightness(1.08); }
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
