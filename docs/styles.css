@@ -37001,6 +37001,25 @@ a:focus-visible {
 .snowbros-controls .snowbros-snow:hover { background: linear-gradient(180deg, #fce7f3, #fda4af); }
 .snowbros-controls .lock-seal.is-active { transform: translateY(2px); filter: brightness(1.08); }
 
+/* Rainbow Islands */
+.game-card-rainbow-islands { border-top-color: #a78bfa; }
+.rainbow-legend .lock-glyph.mark-thief { background: #fb7185; }
+.rainbow-legend .lock-glyph.mark-door { background: #fde047; }
+.rainbow-legend .lock-glyph.mark-coin { background: linear-gradient(135deg, #fb7185, #fde047, #4ade80, #38bdf8, #a78bfa); }
+.rainbow-legend .lock-glyph.mark-cop { background: #a78bfa; }
+.rainbow-controls .rainbow-pad { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.rainbow-controls .rainbow-action-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 8px; }
+.rainbow-controls .lock-seal { margin-top: 0; padding-inline: 4px; font-size: 0.84rem; letter-spacing: 0.02em; }
+.rainbow-controls .rainbow-dir { background: linear-gradient(180deg, #c4b5fd, #7c3aed); color: #f5f3ff; box-shadow: 0 4px 0 #4c1d95; }
+.rainbow-controls .rainbow-dir:hover { background: linear-gradient(180deg, #ede9fe, #8b5cf6); }
+.rainbow-controls .rainbow-jump { background: linear-gradient(180deg, #d9f99d, #65a30d); color: #1a2e05; box-shadow: 0 4px 0 #3f6212; }
+.rainbow-controls .rainbow-jump:hover { background: linear-gradient(180deg, #ecfccb, #84cc16); }
+.rainbow-controls .rainbow-make { background: linear-gradient(180deg, #fbcfe8, #f472b6); color: #500724; box-shadow: 0 4px 0 #9d174d; }
+.rainbow-controls .rainbow-make:hover { background: linear-gradient(180deg, #fce7f3, #f9a8d4); }
+.rainbow-controls .rainbow-drop { width: 100%; margin-top: 8px; background: linear-gradient(180deg, #fde68a, #fb923c); color: #431407; box-shadow: 0 4px 0 #c2410c; }
+.rainbow-controls .rainbow-drop:hover { background: linear-gradient(180deg, #fef3c7, #fdba74); }
+.rainbow-controls .lock-seal.is-active { transform: translateY(2px); filter: brightness(1.08); }
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
