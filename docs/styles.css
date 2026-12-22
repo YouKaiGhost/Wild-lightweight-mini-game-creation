@@ -37120,6 +37120,20 @@ a:focus-visible {
 .wrecking-controls .wrecking-swing:hover { background: linear-gradient(180deg, #fee2e2, #fca5a5); }
 .wrecking-controls .lock-seal.is-active { transform: translateY(2px); filter: brightness(1.08); }
 
+/* Nuts & Milk */
+.game-card-nutsmilk { border-top-color: #22c55e; }
+.nutsmilk-legend .lock-glyph.mark-thief { background: #ef4444; }
+.nutsmilk-legend .lock-glyph.mark-coin { background: #f8fafc; }
+.nutsmilk-legend .lock-glyph.mark-door { background: #fb923c; }
+.nutsmilk-legend .lock-glyph.mark-cop { background: #7c3aed; }
+.nutsmilk-controls .nutsmilk-pad { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.nutsmilk-controls .lock-seal { margin-top: 0; padding-inline: 4px; font-size: 0.84rem; letter-spacing: 0.02em; }
+.nutsmilk-controls .nutsmilk-dir { background: linear-gradient(180deg, #bbf7d0, #16a34a); color: #052e16; box-shadow: 0 4px 0 #166534; }
+.nutsmilk-controls .nutsmilk-dir:hover { background: linear-gradient(180deg, #dcfce7, #4ade80); }
+.nutsmilk-controls .nutsmilk-jump { width: 100%; margin-top: 8px; background: linear-gradient(180deg, #fde68a, #f59e0b); color: #422006; box-shadow: 0 4px 0 #b45309; }
+.nutsmilk-controls .nutsmilk-jump:hover { background: linear-gradient(180deg, #fef3c7, #fbbf24); }
+.nutsmilk-controls .lock-seal.is-active { transform: translateY(2px); filter: brightness(1.08); }
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
