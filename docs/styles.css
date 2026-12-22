@@ -37085,6 +37085,23 @@ a:focus-visible {
 .bubbleghost-controls .bubbleghost-blow:hover { background: linear-gradient(180deg, #e0f2fe, #7dd3fc); }
 .bubbleghost-controls .lock-seal.is-active { transform: translateY(2px); filter: brightness(1.08); }
 
+/* Ice Climber */
+.game-card-iceclimber { border-top-color: #38bdf8; }
+.iceclimber-legend .lock-glyph.mark-thief { background: #fb923c; }
+.iceclimber-legend .lock-glyph.mark-coin { background: #4ade80; }
+.iceclimber-legend .lock-glyph.mark-cop { background: #60a5fa; }
+.iceclimber-legend .lock-glyph.mark-door { background: #f8fafc; }
+.iceclimber-controls .iceclimber-pad { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.iceclimber-controls .iceclimber-action-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 8px; }
+.iceclimber-controls .lock-seal { margin-top: 0; padding-inline: 4px; font-size: 0.84rem; letter-spacing: 0.02em; }
+.iceclimber-controls .iceclimber-dir { background: linear-gradient(180deg, #bae6fd, #0284c7); color: #082f49; box-shadow: 0 4px 0 #075985; }
+.iceclimber-controls .iceclimber-dir:hover { background: linear-gradient(180deg, #e0f2fe, #38bdf8); }
+.iceclimber-controls .iceclimber-jump { background: linear-gradient(180deg, #d9f99d, #65a30d); color: #1a2e05; box-shadow: 0 4px 0 #3f6212; }
+.iceclimber-controls .iceclimber-jump:hover { background: linear-gradient(180deg, #ecfccb, #84cc16); }
+.iceclimber-controls .iceclimber-break { background: linear-gradient(180deg, #fbcfe8, #fb7185); color: #4c0519; box-shadow: 0 4px 0 #9f1239; }
+.iceclimber-controls .iceclimber-break:hover { background: linear-gradient(180deg, #fce7f3, #fda4af); }
+.iceclimber-controls .lock-seal.is-active { transform: translateY(2px); filter: brightness(1.08); }
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
