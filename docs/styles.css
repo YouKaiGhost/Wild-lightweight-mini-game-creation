@@ -37145,6 +37145,24 @@ a:focus-visible {
 .hunchback-controls .hunchback-jump:active { transform: translateY(2px); box-shadow: 0 3px 0 #92400e; }
 .hunchback-controls .hunchback-jump.is-active { transform: translateY(2px); filter: brightness(1.08); }
 
+/* Oil's Well */
+.game-card-oilswell { border-top-color: #f59e0b; }
+.oilswell-legend .lock-glyph.mark-thief { background: #e2e8f0; }
+.oilswell-legend .lock-glyph.mark-coin { background: #fbbf24; }
+.oilswell-legend .lock-glyph.mark-door { background: #ef4444; }
+.oilswell-legend .lock-glyph.mark-cop { background: #4ade80; }
+.oilswell-controls .oilswell-pad { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-areas: ". up ." "left . right" ". down ."; gap: 7px; }
+.oilswell-controls .oilswell-dir { margin-top: 0; min-height: 44px; padding-inline: 2px; font-size: 0.78rem; letter-spacing: 0.01em; background: linear-gradient(180deg, #e0f2fe, #38bdf8); color: #082f49; box-shadow: 0 4px 0 #0369a1; }
+.oilswell-controls .oilswell-dir:hover { background: linear-gradient(180deg, #f0f9ff, #7dd3fc); }
+.oilswell-controls .oilswell-dir.is-active { transform: translateY(2px); filter: brightness(1.08); }
+.oilswell-controls .oilswell-up { grid-area: up; }
+.oilswell-controls .oilswell-left { grid-area: left; }
+.oilswell-controls .oilswell-right { grid-area: right; }
+.oilswell-controls .oilswell-down { grid-area: down; }
+.oilswell-controls .oilswell-retract { width: 100%; margin-top: 8px; min-height: 52px; background: linear-gradient(180deg, #fde68a, #f59e0b); color: #422006; box-shadow: 0 4px 0 #b45309; }
+.oilswell-controls .oilswell-retract:hover { background: linear-gradient(180deg, #fef3c7, #fbbf24); }
+.oilswell-controls .oilswell-retract.is-active { transform: translateY(2px); filter: brightness(1.08); }
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
