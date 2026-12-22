@@ -37102,6 +37102,24 @@ a:focus-visible {
 .iceclimber-controls .iceclimber-break:hover { background: linear-gradient(180deg, #fce7f3, #fda4af); }
 .iceclimber-controls .lock-seal.is-active { transform: translateY(2px); filter: brightness(1.08); }
 
+/* Wrecking Crew */
+.game-card-wrecking { border-top-color: #f97316; }
+.wrecking-legend .lock-glyph.mark-thief { background: #fbbf24; }
+.wrecking-legend .lock-glyph.mark-coin { background: #f87171; }
+.wrecking-legend .lock-glyph.mark-cop { background: #60a5fa; }
+.wrecking-legend .lock-glyph.mark-door { background: #d97706; }
+.wrecking-controls .wrecking-pad { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.wrecking-controls .lock-seal { margin-top: 0; padding-inline: 4px; font-size: 0.84rem; letter-spacing: 0.02em; }
+.wrecking-controls .wrecking-dir { background: linear-gradient(180deg, #fde68a, #f59e0b); color: #3b1c05; box-shadow: 0 4px 0 #92400e; }
+.wrecking-controls .wrecking-dir:hover { background: linear-gradient(180deg, #fef3c7, #fbbf24); }
+.wrecking-controls #wrecking-up { grid-column: 2; grid-row: 1; }
+.wrecking-controls #wrecking-left { grid-column: 1; grid-row: 2; }
+.wrecking-controls #wrecking-down { grid-column: 2; grid-row: 2; }
+.wrecking-controls #wrecking-right { grid-column: 3; grid-row: 2; }
+.wrecking-controls .wrecking-swing { width: 100%; margin-top: 8px; background: linear-gradient(180deg, #fecaca, #f87171); color: #450a0a; box-shadow: 0 4px 0 #991b1b; }
+.wrecking-controls .wrecking-swing:hover { background: linear-gradient(180deg, #fee2e2, #fca5a5); }
+.wrecking-controls .lock-seal.is-active { transform: translateY(2px); filter: brightness(1.08); }
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
