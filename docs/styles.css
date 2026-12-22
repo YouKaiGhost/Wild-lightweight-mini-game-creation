@@ -37134,6 +37134,17 @@ a:focus-visible {
 .nutsmilk-controls .nutsmilk-jump:hover { background: linear-gradient(180deg, #fef3c7, #fbbf24); }
 .nutsmilk-controls .lock-seal.is-active { transform: translateY(2px); filter: brightness(1.08); }
 
+/* Hunchback */
+.game-card-hunchback { border-top-color: #b91c1c; }
+.hunchback-legend .lock-glyph.mark-thief { background: #b91c1c; }
+.hunchback-legend .lock-glyph.mark-coin { background: #f97316; }
+.hunchback-legend .lock-glyph.mark-door { background: #57534e; }
+.hunchback-legend .lock-glyph.mark-cop { background: #fbbf24; }
+.hunchback-controls .hunchback-jump { width: 100%; margin-top: 0; min-height: 64px; font-size: 1.15rem; letter-spacing: 0.1em; background: linear-gradient(180deg, #fef3c7, #f59e0b); color: #451a03; box-shadow: 0 5px 0 #92400e; }
+.hunchback-controls .hunchback-jump:hover { background: linear-gradient(180deg, #fffbeb, #fbbf24); }
+.hunchback-controls .hunchback-jump:active { transform: translateY(2px); box-shadow: 0 3px 0 #92400e; }
+.hunchback-controls .hunchback-jump.is-active { transform: translateY(2px); filter: brightness(1.08); }
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
