@@ -37067,6 +37067,24 @@ a:focus-visible {
 .balloon-controls .balloon-thrust:hover { background: linear-gradient(180deg, #ffe4e6, #fda4af); }
 .balloon-controls .lock-seal.is-active { transform: translateY(2px); filter: brightness(1.08); }
 
+/* Bubble Ghost */
+.game-card-bubbleghost { border-top-color: #a78bfa; }
+.bubbleghost-legend .lock-glyph.mark-thief { background: #e0f2fe; }
+.bubbleghost-legend .lock-glyph.mark-coin { background: #7dd3fc; }
+.bubbleghost-legend .lock-glyph.mark-cop { background: #fb923c; }
+.bubbleghost-legend .lock-glyph.mark-door { background: #fde047; }
+.bubbleghost-controls .bubbleghost-pad { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.bubbleghost-controls .lock-seal { margin-top: 0; padding-inline: 4px; font-size: 0.84rem; letter-spacing: 0.02em; }
+.bubbleghost-controls .bubbleghost-dir { background: linear-gradient(180deg, #e0e7ff, #818cf8); color: #1e1b4b; box-shadow: 0 4px 0 #3730a3; }
+.bubbleghost-controls .bubbleghost-dir:hover { background: linear-gradient(180deg, #eef2ff, #a5b4fc); }
+.bubbleghost-controls #bubbleghost-up { grid-column: 2; grid-row: 1; }
+.bubbleghost-controls #bubbleghost-left { grid-column: 1; grid-row: 2; }
+.bubbleghost-controls #bubbleghost-down { grid-column: 2; grid-row: 2; }
+.bubbleghost-controls #bubbleghost-right { grid-column: 3; grid-row: 2; }
+.bubbleghost-controls .bubbleghost-blow { width: 100%; margin-top: 8px; background: linear-gradient(180deg, #bae6fd, #38bdf8); color: #082f49; box-shadow: 0 4px 0 #075985; }
+.bubbleghost-controls .bubbleghost-blow:hover { background: linear-gradient(180deg, #e0f2fe, #7dd3fc); }
+.bubbleghost-controls .lock-seal.is-active { transform: translateY(2px); filter: brightness(1.08); }
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
