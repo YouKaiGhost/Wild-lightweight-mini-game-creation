@@ -37034,6 +37034,25 @@ a:focus-visible {
 .montezuma-controls .montezuma-jump:hover { background: linear-gradient(180deg, #d1fae5, #10b981); }
 .montezuma-controls .lock-seal.is-active { transform: translateY(2px); filter: brightness(1.08); }
 
+/* Solomon's Key */
+.game-card-solomon { border-top-color: #8b5cf6; }
+.solomon-legend .lock-glyph.mark-thief { background: #5eead4; }
+.solomon-legend .lock-glyph.mark-coin { background: #fbbf24; }
+.solomon-legend .lock-glyph.mark-door { background: #67e8f9; }
+.solomon-legend .lock-glyph.mark-cop { background: #fb7185; }
+.solomon-controls .solomon-pad { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.solomon-controls .solomon-action-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 8px; }
+.solomon-controls .lock-seal { margin-top: 0; padding-inline: 4px; font-size: 0.84rem; letter-spacing: 0.02em; }
+.solomon-controls .solomon-dir { background: linear-gradient(180deg, #c4b5fd, #7c3aed); color: #f5f3ff; box-shadow: 0 4px 0 #4c1d95; }
+.solomon-controls .solomon-dir:hover { background: linear-gradient(180deg, #ede9fe, #8b5cf6); }
+.solomon-controls .solomon-jump { background: linear-gradient(180deg, #a7f3d0, #0d9488); color: #042f2e; box-shadow: 0 4px 0 #115e59; }
+.solomon-controls .solomon-jump:hover { background: linear-gradient(180deg, #d1fae5, #14b8a6); }
+.solomon-controls .solomon-make { background: linear-gradient(180deg, #fef08a, #f59e0b); color: #422006; box-shadow: 0 4px 0 #b45309; }
+.solomon-controls .solomon-make:hover { background: linear-gradient(180deg, #fef9c3, #fbbf24); }
+.solomon-controls .solomon-break { width: 100%; margin-top: 8px; background: linear-gradient(180deg, #fecdd3, #fb7185); color: #4c0519; box-shadow: 0 4px 0 #9f1239; }
+.solomon-controls .solomon-break:hover { background: linear-gradient(180deg, #ffe4e6, #fda4af); }
+.solomon-controls .lock-seal.is-active { transform: translateY(2px); filter: brightness(1.08); }
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
