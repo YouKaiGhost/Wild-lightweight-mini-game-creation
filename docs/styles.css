@@ -37508,6 +37508,25 @@ a:focus-visible {
 .ttt-controls .lock-info-row strong.is-calm { color: #86efac; }
 .ttt-controls .lock-info-row strong.is-warn { color: #fcd34d; }
 
+/* Red Baron */
+.game-card-baron { border-top-color: #f97316; }
+.baron-legend .lock-glyph.mark-thief { background: transparent; border: 2px solid #fde047; border-radius: 50%; width: 16px; height: 16px; margin-top: 0; }
+.baron-legend .lock-glyph.mark-coin { background: #dc2626; clip-path: polygon(50% 0, 62% 35%, 100% 35%, 70% 58%, 82% 100%, 50% 74%, 18% 100%, 30% 58%, 0 35%, 38% 35%); }
+.baron-legend .lock-glyph.mark-door { background: radial-gradient(circle at 35% 35%, #fef3c7, #f59e0b 55%, #b45309); border-radius: 50% 50% 45% 45%; }
+.baron-legend .lock-glyph.mark-cop { background: linear-gradient(180deg, #93c5fd, #f59e0b); height: 5px; margin-top: 5px; border-radius: 2px; }
+.baron-controls .baron-pad { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-areas: ". up ." "left down right" "fire fire fire"; gap: 7px; }
+.baron-controls .baron-dir { margin-top: 0; min-height: 40px; padding-inline: 2px; font-size: 0.76rem; background: linear-gradient(180deg, #fef3c7, #fbbf24); color: #431407; box-shadow: 0 4px 0 #b45309; }
+.baron-controls .baron-up { grid-area: up; }
+.baron-controls .baron-left { grid-area: left; }
+.baron-controls .baron-down { grid-area: down; }
+.baron-controls .baron-right { grid-area: right; }
+.baron-controls .baron-fire { grid-area: fire; margin-top: 0; min-height: 42px; font-size: 0.86rem; background: linear-gradient(180deg, #fecaca, #ef4444); color: #450a0a; box-shadow: 0 4px 0 #991b1b; }
+.baron-controls .baron-dir:hover { background: linear-gradient(180deg, #fffbeb, #fcd34d); }
+.baron-controls .baron-fire:hover { background: linear-gradient(180deg, #fee2e2, #f87171); }
+.baron-controls .lock-seal.is-active { transform: translateY(2px); filter: brightness(1.08); }
+.baron-controls .lock-seal:disabled { opacity: 0.55; }
+.baron-controls .lock-info-row strong.is-calm { color: #86efac; }
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
