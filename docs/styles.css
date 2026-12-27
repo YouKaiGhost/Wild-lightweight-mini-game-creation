@@ -37234,6 +37234,24 @@ a:focus-visible {
 .chack-controls .chack-bomb-left { grid-area: bomb-left; }
 .chack-controls .chack-bomb-right { grid-area: bomb-right; }
 
+/* Clu Clu Land */
+.game-card-cluclu { border-top-color: #0ea5e9; }
+.cluclu-legend .lock-glyph.mark-thief { background: #fb7185; }
+.cluclu-legend .lock-glyph.mark-coin { background: #fde047; }
+.cluclu-legend .lock-glyph.mark-door { background: #8b5cf6; }
+.cluclu-legend .lock-glyph.mark-cop { background: #fbbf24; }
+.cluclu-controls .cluclu-pad { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-areas: ". up ." "left wave right" ". down ."; gap: 7px; }
+.cluclu-controls .cluclu-dir { margin-top: 0; min-height: 44px; padding-inline: 2px; font-size: 0.76rem; letter-spacing: 0.01em; background: linear-gradient(180deg, #cffafe, #38bdf8); color: #082f49; box-shadow: 0 4px 0 #0369a1; }
+.cluclu-controls .cluclu-dir:hover { background: linear-gradient(180deg, #ecfeff, #7dd3fc); }
+.cluclu-controls .cluclu-wave { margin-top: 0; min-height: 44px; padding-inline: 2px; font-size: 0.82rem; letter-spacing: 0.04em; background: linear-gradient(180deg, #fde68a, #fb7185); color: #4c0519; box-shadow: 0 4px 0 #9f1239; }
+.cluclu-controls .cluclu-wave:hover { background: linear-gradient(180deg, #fef3c7, #fda4af); }
+.cluclu-controls .cluclu-up { grid-area: up; }
+.cluclu-controls .cluclu-left { grid-area: left; }
+.cluclu-controls .cluclu-right { grid-area: right; }
+.cluclu-controls .cluclu-down { grid-area: down; }
+.cluclu-controls .cluclu-wave { grid-area: wave; }
+.cluclu-controls .lock-seal.is-active { transform: translateY(2px); filter: brightness(1.08); }
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
