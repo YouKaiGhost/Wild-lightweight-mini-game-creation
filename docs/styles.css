@@ -37542,6 +37542,26 @@ a:focus-visible {
 .gorf-controls .lock-seal:disabled { opacity: 0.55; }
 .gorf-controls .lock-info-row strong.is-calm { color: #fde047; }
 
+/* Reactor */
+.game-card-reactor { border-top-color: #14b8a6; }
+.reactor-legend .lock-glyph.mark-thief { background: transparent; border: 2px solid #38bdf8; border-radius: 50%; }
+.reactor-legend .lock-glyph.mark-coin { background: radial-gradient(circle at 35% 35%, #fff, #fde047 50%, #f59e0b); border-radius: 50%; box-shadow: 0 0 6px #fde047; }
+.reactor-legend .lock-glyph.mark-door { background: #facc15; border-radius: 4px; width: 7px; height: 16px; margin-top: 0; box-shadow: 0 0 5px #fde047; }
+.reactor-legend .lock-glyph.mark-cop { background: radial-gradient(circle at 35% 35%, #fef08a, #fb923c 45%, #b91c1c); border-radius: 50%; }
+.reactor-controls .reactor-pad { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-areas: ". up ." "left down right" "pol pol pol"; gap: 7px; }
+.reactor-controls .reactor-dir { margin-top: 0; min-height: 40px; padding-inline: 2px; font-size: 0.76rem; background: linear-gradient(180deg, #ccfbf1, #2dd4bf); color: #042f2e; box-shadow: 0 4px 0 #0f766e; }
+.reactor-controls .reactor-up { grid-area: up; }
+.reactor-controls .reactor-left { grid-area: left; }
+.reactor-controls .reactor-down { grid-area: down; }
+.reactor-controls .reactor-right { grid-area: right; }
+.reactor-controls .reactor-polarity { grid-area: pol; margin-top: 0; min-height: 42px; font-size: 0.82rem; background: linear-gradient(180deg, #fed7aa, #fb923c); color: #431407; box-shadow: 0 4px 0 #c2410c; }
+.reactor-controls .reactor-dir:hover { background: linear-gradient(180deg, #f0fdfa, #5eead4); }
+.reactor-controls .reactor-polarity:hover { background: linear-gradient(180deg, #fff7ed, #fdba74); }
+.reactor-controls .lock-seal.is-active { transform: translateY(2px); filter: brightness(1.08); }
+.reactor-controls .lock-seal:disabled { opacity: 0.55; }
+.reactor-controls .lock-info-row strong.is-calm { color: #7dd3fc; }
+.reactor-controls .lock-info-row strong.is-warn { color: #fdba74; }
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
