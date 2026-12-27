@@ -37396,6 +37396,21 @@ a:focus-visible {
 .demon-controls .lock-info-row strong.is-calm { color: #86efac; }
 .demon-controls .lock-info-row strong.is-danger { color: #fda4af; }
 
+/* Dodge 'Em */
+.game-card-dodge { border-top-color: #38bdf8; }
+.dodge-legend .lock-glyph.mark-thief { background: #ef4444; border-radius: 8px 4px 4px 8px; }
+.dodge-legend .lock-glyph.mark-door { background: #38bdf8; border-radius: 8px 4px 4px 8px; }
+.dodge-legend .lock-glyph.mark-coin { background: #fef3c7; border-radius: 50%; width: 8px; height: 8px; margin: 0 5px; }
+.dodge-legend .lock-glyph.mark-cop { background: #fde047; clip-path: polygon(0 25%, 35% 25%, 50% 0, 65% 25%, 100% 25%, 100% 75%, 65% 75%, 50% 100%, 35% 75%, 0 75%); }
+.dodge-controls .dodge-pad { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
+.dodge-controls .dodge-dir { margin-top: 0; min-height: 46px; padding-inline: 2px; font-size: 0.82rem; letter-spacing: 0.01em; background: linear-gradient(180deg, #cffafe, #38bdf8); color: #082f49; box-shadow: 0 4px 0 #0369a1; }
+.dodge-controls .dodge-dir:hover { background: linear-gradient(180deg, #ecfeff, #7dd3fc); }
+.dodge-controls .dodge-gas { margin-top: 0; min-height: 46px; padding-inline: 2px; font-size: 0.84rem; letter-spacing: 0.04em; background: linear-gradient(180deg, #fef08a, #f97316); color: #431407; box-shadow: 0 4px 0 #c2410c; }
+.dodge-controls .dodge-gas:hover { background: linear-gradient(180deg, #fef9c3, #fb923c); }
+.dodge-controls .lock-seal.is-active { transform: translateY(2px); filter: brightness(1.08); }
+.dodge-controls .lock-info-row strong.is-open { color: #fde047; }
+.dodge-controls .lock-info-row strong.is-gas { color: #fb923c; }
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
