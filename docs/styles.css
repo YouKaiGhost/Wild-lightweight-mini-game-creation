@@ -37562,6 +37562,25 @@ a:focus-visible {
 .reactor-controls .lock-info-row strong.is-calm { color: #7dd3fc; }
 .reactor-controls .lock-info-row strong.is-warn { color: #fdba74; }
 
+/* Crazy Climber */
+.game-card-climber { border-top-color: #ef4444; }
+.climber-legend .lock-glyph.mark-thief { background: #ef4444; border-radius: 5px 5px 2px 2px; box-shadow: 0 -5px 0 -1px #1d4ed8; }
+.climber-legend .lock-glyph.mark-coin { background: #b45309; border-radius: 2px 2px 6px 6px; box-shadow: 0 -5px 0 -2px #22c55e; }
+.climber-legend .lock-glyph.mark-door { background: #e2e8f0; clip-path: polygon(0 55%, 40% 45%, 50% 15%, 60% 45%, 100% 55%, 62% 68%, 50% 90%, 38% 68%); }
+.climber-legend .lock-glyph.mark-cop { background: #94a3b8; height: 5px; margin-top: 5px; border-radius: 2px; box-shadow: 0 -6px 0 -1px #fde047; }
+.climber-controls .climber-pad { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+.climber-controls .climber-move { margin-top: 0; min-height: 44px; font-size: 0.82rem; background: linear-gradient(180deg, #cffafe, #38bdf8); color: #082f49; box-shadow: 0 4px 0 #0369a1; }
+.climber-controls .climber-hand { margin-top: 0; min-height: 44px; font-size: 0.82rem; color: #450a0a; }
+.climber-controls .climber-hand-l { background: linear-gradient(180deg, #bae6fd, #60a5fa); box-shadow: 0 4px 0 #1d4ed8; }
+.climber-controls .climber-hand-r { background: linear-gradient(180deg, #fed7aa, #fb923c); box-shadow: 0 4px 0 #c2410c; }
+.climber-controls .climber-move:hover { background: linear-gradient(180deg, #ecfeff, #7dd3fc); }
+.climber-controls .climber-hand-l:hover { background: linear-gradient(180deg, #e0f2fe, #93c5fd); }
+.climber-controls .climber-hand-r:hover { background: linear-gradient(180deg, #fff7ed, #fdba74); }
+.climber-controls .lock-seal.is-active { transform: translateY(2px); filter: brightness(1.08); }
+.climber-controls .lock-seal:disabled { opacity: 0.55; }
+.climber-controls .lock-info-row strong.is-calm { color: #7dd3fc; }
+.climber-controls .lock-info-row strong.is-warn { color: #fdba74; }
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
