@@ -37274,6 +37274,17 @@ a:focus-visible {
 .hero-controls .hero-tnt { grid-area: tnt; }
 .hero-controls .hero-key.is-active { transform: translateY(2px); filter: brightness(1.08); }
 
+/* Kaboom! */
+.game-card-kaboom { border-top-color: #ec4899; }
+.kaboom-legend .lock-glyph.mark-thief { background: #fbbf24; }
+.kaboom-legend .lock-glyph.mark-coin { background: #1e293b; }
+.kaboom-legend .lock-glyph.mark-door { background: #ef4444; }
+.kaboom-legend .lock-glyph.mark-cop { background: #38bdf8; }
+.kaboom-controls .kaboom-pad { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.kaboom-controls .kaboom-key { margin-top: 0; min-height: 48px; padding-inline: 4px; font-size: 0.86rem; letter-spacing: 0.02em; background: linear-gradient(180deg, #cffafe, #22d3ee); color: #083344; box-shadow: 0 4px 0 #0e7490; }
+.kaboom-controls .kaboom-key:hover { background: linear-gradient(180deg, #ecfeff, #67e8f9); }
+.kaboom-controls .kaboom-key.is-active { transform: translateY(2px); filter: brightness(1.08); }
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
