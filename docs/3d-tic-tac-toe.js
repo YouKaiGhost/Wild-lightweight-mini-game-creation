@@ -77,7 +77,7 @@
   function renderStatus() { statusText.textContent = statusMessage(); statusDot.className = `lock-status-dot ${state.game.phase}`; }
   function updateButtons() { const g = state.game, canAct = g.phase === 'playing' && g.turn === 'human'; [prevBtn, nextBtn, placeBtn].forEach(b => { if (b) b.disabled = !canAct; }); }
   function renderStats() {
-    const g = state.game, c = Core.counts(g); updateButtons(); scoreEl.textContent = String(g.score); youEl.textContent = String(c.humanCount); aiEl.textContent = String(c.aiCount); recordEl.textContent = `${c.record.wins}W · ${c.record.draws}D · ${c.record.losses}L`; bestEl.textContent = state.best === null ? t('ttt.bestNone') : format(t('ttt.bestLine'), { best: state.best });
+    const g = state.game, c = Core.counts(g); updateButtons(); scoreEl.textContent = String(g.score); youEl.textContent = String(c.humanCount); aiEl.textContent = String(c.aiCount); recordEl.textContent = `${c.record.wins}-${c.record.draws}-${c.record.losses}`; bestEl.textContent = state.best === null ? t('ttt.bestNone') : format(t('ttt.bestLine'), { best: state.best });
     turnEl.textContent = turnText(g); turnEl.className = g.phase === 'won' ? 'is-calm' : g.phase === 'lost' ? 'is-warn' : g.phase === 'playing' && g.turn === 'ai' ? 'is-warn' : ''; lastAiEl.textContent = g.lastAi === null ? '—' : format(t('ttt.cellFormat'), { layer: Math.floor(g.lastAi / 16) + 1, row: Math.floor(g.lastAi / 4) % 4 + 1, column: g.lastAi % 4 + 1 }); lastAiEl.className = g.lastAi === null ? '' : 'is-calm'; linesEl.textContent = '76';
   }
   function renderLog() {
