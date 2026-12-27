@@ -37323,6 +37323,28 @@ a:focus-visible {
 .tempest-controls .lock-info-row strong.is-ready { color: #86efac; }
 .tempest-controls .lock-info-row strong.is-spent { color: #fda4af; }
 
+/* Seaquest */
+.game-card-seaquest { border-top-color: #f59e0b; }
+.seaquest-legend .lock-glyph.mark-thief { background: #fbbf24; border-radius: 8px 12px 12px 8px; }
+.seaquest-legend .lock-glyph.mark-coin { background: #22d3ee; border-radius: 50%; border: 2px solid #fbbf24; }
+.seaquest-legend .lock-glyph.mark-door { background: #fb7185; clip-path: polygon(0 35%, 55% 10%, 100% 55%, 62% 95%, 22% 75%, 0 95%, 12% 55%); }
+.seaquest-legend .lock-glyph.mark-cop { background: #fb923c; border-radius: 50%; box-shadow: 0 0 0 2px #1e293b inset; }
+.seaquest-controls .seaquest-pad { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-areas: ". up ." "left fire right" ". down ."; gap: 7px; }
+.seaquest-controls .seaquest-dir { margin-top: 0; min-height: 44px; padding-inline: 2px; font-size: 0.76rem; letter-spacing: 0.01em; background: linear-gradient(180deg, #cffafe, #38bdf8); color: #082f49; box-shadow: 0 4px 0 #0369a1; }
+.seaquest-controls .seaquest-dir:hover { background: linear-gradient(180deg, #ecfeff, #7dd3fc); }
+.seaquest-controls .seaquest-fire { margin-top: 0; min-height: 44px; padding-inline: 2px; font-size: 0.82rem; letter-spacing: 0.04em; background: linear-gradient(180deg, #fef08a, #f59e0b); color: #451a03; box-shadow: 0 4px 0 #b45309; }
+.seaquest-controls .seaquest-fire:hover { background: linear-gradient(180deg, #fef9c3, #fbbf24); }
+.seaquest-controls .seaquest-up { grid-area: up; }
+.seaquest-controls .seaquest-left { grid-area: left; }
+.seaquest-controls .seaquest-right { grid-area: right; }
+.seaquest-controls .seaquest-down { grid-area: down; }
+.seaquest-controls .seaquest-fire { grid-area: fire; }
+.seaquest-controls .lock-seal.is-active { transform: translateY(2px); filter: brightness(1.08); }
+.seaquest-controls .lock-info-row strong.is-under { color: #7dd3fc; }
+.seaquest-controls .lock-info-row strong.is-refill { color: #fcd34d; }
+.seaquest-controls .lock-info-row strong.is-dive { color: #86efac; }
+.seaquest-legend .lock-glyph.mark-coin { border: 1.5px solid #fbbf24; }
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
