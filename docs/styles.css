@@ -37427,6 +37427,24 @@ a:focus-visible {
 .night-controls .lock-info-row strong.is-warn { color: #fcd34d; }
 .night-controls .lock-info-row strong.is-gas { color: #fb923c; }
 
+/* Omega Race */
+.game-card-omega { border-top-color: #06b6d4; }
+.omega-legend .lock-glyph.mark-thief { background: #22d3ee; border-radius: 3px 10px 3px 10px; }
+.omega-legend .lock-glyph.mark-coin { background: #fb923c; border-radius: 4px; transform: rotate(45deg) scale(0.85); }
+.omega-legend .lock-glyph.mark-door { background: #f472b6; clip-path: polygon(50% 0, 100% 85%, 50% 65%, 0 85%); }
+.omega-legend .lock-glyph.mark-cop { background: #fde047; border-radius: 50%; box-shadow: 0 0 0 2px #78350f inset; }
+.omega-controls .omega-pad { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+.omega-controls .omega-dir { margin-top: 0; min-height: 44px; padding-inline: 2px; font-size: 0.8rem; background: linear-gradient(180deg, #cffafe, #22d3ee); color: #083344; box-shadow: 0 4px 0 #0e7490; }
+.omega-controls .omega-thrust { margin-top: 0; min-height: 44px; padding-inline: 2px; font-size: 0.82rem; background: linear-gradient(180deg, #fef08a, #f59e0b); color: #431407; box-shadow: 0 4px 0 #b45309; }
+.omega-controls .omega-fire { margin-top: 0; min-height: 44px; padding-inline: 2px; font-size: 0.82rem; background: linear-gradient(180deg, #fbcfe8, #ec4899); color: #500724; box-shadow: 0 4px 0 #9d174d; }
+.omega-controls .omega-dir:hover { background: linear-gradient(180deg, #ecfeff, #67e8f9); }
+.omega-controls .omega-thrust:hover { background: linear-gradient(180deg, #fef9c3, #fbbf24); }
+.omega-controls .omega-fire:hover { background: linear-gradient(180deg, #fdf2f8, #f472b6); }
+.omega-controls .lock-seal.is-active { transform: translateY(2px); filter: brightness(1.08); }
+.omega-controls .lock-seal:disabled { opacity: 0.55; }
+.omega-controls .lock-info-row strong.is-gas { color: #fbbf24; }
+.omega-controls .lock-info-row strong.is-calm { color: #86efac; }
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
