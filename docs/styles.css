@@ -37581,6 +37581,24 @@ a:focus-visible {
 .climber-controls .lock-info-row strong.is-calm { color: #7dd3fc; }
 .climber-controls .lock-info-row strong.is-warn { color: #fdba74; }
 
+/* Turtles */
+.game-card-turtles { border-top-color: #14b8a6; }
+.turtles-legend .lock-glyph.mark-thief { background: #0f766e; border-radius: 50%; box-shadow: 0 0 0 2px #5eead4 inset; }
+.turtles-legend .lock-glyph.mark-coin { background: #4ade80; border-radius: 50%; box-shadow: 0 0 0 2px #dcfce7 inset; transform: scale(0.8); }
+.turtles-legend .lock-glyph.mark-door { background: #fde047; clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+.turtles-legend .lock-glyph.mark-cop { background: #fb923c; border-radius: 50% 50% 40% 40%; box-shadow: 0 -3px 0 -1px #f97316; }
+.turtles-controls .turtles-dpad { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-areas: ". up ." "left down right"; gap: 7px; }
+.turtles-controls .turtles-dir { margin-top: 0; min-height: 42px; padding-inline: 2px; font-size: 0.78rem; background: linear-gradient(180deg, #ccfbf1, #2dd4bf); color: #042f2e; box-shadow: 0 4px 0 #0f766e; }
+.turtles-controls .turtles-up { grid-area: up; }
+.turtles-controls .turtles-left { grid-area: left; }
+.turtles-controls .turtles-down { grid-area: down; }
+.turtles-controls .turtles-right { grid-area: right; }
+.turtles-controls .turtles-dir:hover { background: linear-gradient(180deg, #f0fdfa, #5eead4); }
+.turtles-controls .lock-seal.is-active { transform: translateY(2px); filter: brightness(1.08); }
+.turtles-controls .lock-seal:disabled { opacity: 0.55; }
+.turtles-controls .lock-info-row strong.is-calm { color: #86efac; }
+.turtles-controls .lock-info-row strong.is-warn { color: #fcd34d; }
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
