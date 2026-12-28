@@ -37708,6 +37708,26 @@ a:focus-visible {
 .gunfight-controls .lock-info-row strong.is-calm { color: #86efac; }
 .gunfight-controls .lock-info-row strong.is-warn { color: #fcd34d; }
 
+/* Speed Race */
+.game-card-speedrace { border-top-color: #f97316; }
+.speedrace-legend .lock-glyph.mark-coin { background: linear-gradient(180deg, #7dd3fc, #0284c7); border: 1px solid #e0f2fe; border-radius: 4px 4px 3px 3px; width: 10px; height: 16px; }
+.speedrace-legend .lock-glyph.mark-cop { background: linear-gradient(180deg, #fda4af, #dc2626); border: 1px solid #fee2e2; border-radius: 4px 4px 3px 3px; width: 10px; height: 16px; }
+.speedrace-legend .lock-glyph.mark-door { background: repeating-linear-gradient(90deg, #fbbf24 0 3px, #78350f 3px 6px); border-radius: 2px; height: 6px; margin-top: 5px; width: 18px; }
+.speedrace-legend .lock-glyph.mark-thief { background: linear-gradient(135deg, #f0fdf4 50%, #16a34a 50%); border-radius: 3px; width: 14px; height: 14px; }
+.speedrace-controls .speedrace-pad { display: grid; grid-template-columns: 0.8fr 1.45fr 0.8fr; gap: 6px; align-items: stretch; }
+.speedrace-controls .speedrace-steer { margin-top: 0; min-height: 84px; padding: 0; font-size: 0.9rem; background: linear-gradient(180deg, #bae6fd, #38bdf8); color: #082f49; box-shadow: 0 4px 0 #075985; }
+.speedrace-controls .speedrace-pedals { display: grid; grid-template-rows: 1fr 1fr; gap: 6px; }
+.speedrace-controls .speedrace-gas, .speedrace-controls .speedrace-brake { margin-top: 0; min-height: 39px; padding: 0 4px; font-size: 0.78rem; letter-spacing: 0.04em; }
+.speedrace-controls .speedrace-gas { background: linear-gradient(180deg, #bbf7d0, #22c55e); color: #052e16; box-shadow: 0 3px 0 #15803d; }
+.speedrace-controls .speedrace-brake { background: linear-gradient(180deg, #fecaca, #ef4444); color: #450a0a; box-shadow: 0 3px 0 #991b1b; }
+.speedrace-controls .speedrace-steer:hover { background: linear-gradient(180deg, #e0f2fe, #7dd3fc); }
+.speedrace-controls .speedrace-gas:hover { background: linear-gradient(180deg, #dcfce7, #4ade80); }
+.speedrace-controls .speedrace-brake:hover { background: linear-gradient(180deg, #fee2e2, #f87171); }
+.speedrace-controls .lock-seal.is-active { transform: translateY(2px); filter: brightness(1.08); }
+.speedrace-controls .lock-seal:disabled { opacity: 0.5; }
+.speedrace-controls .lock-info-row strong.is-calm { color: #86efac; }
+.speedrace-controls .lock-info-row strong.is-warn { color: #fcd34d; }
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
