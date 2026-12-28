@@ -37687,6 +37687,27 @@ a:focus-visible {
 .circusatari-controls .lock-info-row strong.is-calm { color: #86efac; }
 .circusatari-controls .lock-info-row strong.is-warn { color: #fcd34d; }
 
+/* Gun Fight */
+.game-card-gunfight { border-top-color: #d97706; }
+.gunfight-legend .lock-glyph.mark-thief { background: linear-gradient(180deg, #4ade80, #15803d); border-radius: 4px 4px 1px 1px; width: 8px; height: 15px; }
+.gunfight-legend .lock-glyph.mark-door { background: linear-gradient(180deg, #fbbf24, #92400e); border-radius: 2px; width: 14px; height: 14px; }
+.gunfight-legend .lock-glyph.mark-coin { background: #0ea5e9; border: 2px solid #e0f2fe; border-radius: 50%; }
+.gunfight-legend .lock-glyph.mark-cop { background: #dc2626; border: 2px solid #fecaca; border-radius: 50%; }
+.gunfight-controls .gunfight-controls-row { display: flex; gap: 8px; align-items: stretch; }
+.gunfight-controls .gunfight-pad { flex: 1.45; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(38px, auto)); gap: 5px; }
+.gunfight-controls .gunfight-dir { margin-top: 0; min-height: 38px; height: 38px; padding: 0; font-size: 0.8rem; line-height: 1; background: linear-gradient(180deg, #fef3c7, #f59e0b); color: #431407; box-shadow: 0 3px 0 #92400e; }
+.gunfight-controls .gunfight-up { grid-column: 2; grid-row: 1; }
+.gunfight-controls .gunfight-left { grid-column: 1; grid-row: 2; }
+.gunfight-controls .gunfight-down { grid-column: 2; grid-row: 2; }
+.gunfight-controls .gunfight-right { grid-column: 3; grid-row: 2; }
+.gunfight-controls .gunfight-fire { flex: 1; margin-top: 0; min-height: 81px; padding: 0 4px; font-size: 0.9rem; background: linear-gradient(180deg, #fca5a5, #dc2626); color: #fff7ed; box-shadow: 0 4px 0 #7f1d1d; text-shadow: 0 1px 0 rgba(69, 10, 10, 0.5); }
+.gunfight-controls .gunfight-dir:hover { background: linear-gradient(180deg, #fffbeb, #fbbf24); }
+.gunfight-controls .gunfight-fire:hover { background: linear-gradient(180deg, #fecaca, #ef4444); }
+.gunfight-controls .lock-seal.is-active { transform: translateY(2px); filter: brightness(1.08); }
+.gunfight-controls .lock-seal:disabled { opacity: 0.5; }
+.gunfight-controls .lock-info-row strong.is-calm { color: #86efac; }
+.gunfight-controls .lock-info-row strong.is-warn { color: #fcd34d; }
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
