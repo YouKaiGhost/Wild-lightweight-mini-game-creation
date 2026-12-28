@@ -37728,6 +37728,26 @@ a:focus-visible {
 .speedrace-controls .lock-info-row strong.is-calm { color: #86efac; }
 .speedrace-controls .lock-info-row strong.is-warn { color: #fcd34d; }
 
+/* Skiing */
+.game-card-skiing { border-top-color: #38bdf8; }
+.skiing-legend .lock-glyph.mark-coin { background: radial-gradient(circle at 35% 35%, #fff, #fb923c 55%, #c2410c); border: 2px solid #e0f2fe; border-radius: 50%; }
+.skiing-legend .lock-glyph.mark-thief { background: linear-gradient(90deg, #ef4444 0 45%, #f8fafc 45% 55%, #3b82f6 55% 100%); border-radius: 2px; height: 15px; width: 7px; }
+.skiing-legend .lock-glyph.mark-door { background: repeating-linear-gradient(45deg, #0f172a 0 4px, #fde047 4px 8px); border-radius: 2px; width: 18px; height: 10px; margin-top: 2px; }
+.skiing-legend .lock-glyph.mark-cop { background: transparent; border: 2px solid #f87171; border-radius: 50%; }
+.skiing-controls .skiing-pad { display: grid; grid-template-columns: 0.8fr 1.45fr 0.8fr; gap: 6px; align-items: stretch; }
+.skiing-controls .skiing-steer { margin-top: 0; min-height: 84px; padding: 0; font-size: 0.9rem; background: linear-gradient(180deg, #e0f2fe, #7dd3fc); color: #082f49; box-shadow: 0 4px 0 #0369a1; }
+.skiing-controls .skiing-pedals { display: grid; grid-template-rows: 1fr 1fr; gap: 6px; }
+.skiing-controls .skiing-tuck, .skiing-controls .skiing-brake { margin-top: 0; min-height: 39px; padding: 0 4px; font-size: 0.78rem; letter-spacing: 0.04em; }
+.skiing-controls .skiing-tuck { background: linear-gradient(180deg, #a7f3d0, #10b981); color: #022c22; box-shadow: 0 3px 0 #047857; }
+.skiing-controls .skiing-brake { background: linear-gradient(180deg, #fed7aa, #f97316); color: #431407; box-shadow: 0 3px 0 #c2410c; }
+.skiing-controls .skiing-steer:hover { background: linear-gradient(180deg, #f0f9ff, #bae6fd); }
+.skiing-controls .skiing-tuck:hover { background: linear-gradient(180deg, #d1fae5, #34d399); }
+.skiing-controls .skiing-brake:hover { background: linear-gradient(180deg, #ffedd5, #fb923c); }
+.skiing-controls .lock-seal.is-active { transform: translateY(2px); filter: brightness(1.08); }
+.skiing-controls .lock-seal:disabled { opacity: 0.5; }
+.skiing-controls .lock-info-row strong.is-calm { color: #86efac; }
+.skiing-controls .lock-info-row strong.is-warn { color: #fcd34d; }
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
