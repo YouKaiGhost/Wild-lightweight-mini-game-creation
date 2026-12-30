@@ -1,5 +1,7 @@
 # Frenzy, but small
 
+**English** · [中文](README.zh-CN.md)
+
 - **Status:** Playable · v0.1
 - **Language:** HTML, CSS, JavaScript
 - **Engine / runtime:** Browser; no build step

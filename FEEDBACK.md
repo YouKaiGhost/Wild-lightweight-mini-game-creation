@@ -1,5 +1,7 @@
 # Feedback and fixes
 
+**English** · [中文](FEEDBACK.zh-CN.md)
+
 Playtest notes for this workshop. Each entry records what was reported, what caused it, what changed, and how the fix was checked.
 
 ## 2026-11-30 · Chess board rows collapsed into rectangles

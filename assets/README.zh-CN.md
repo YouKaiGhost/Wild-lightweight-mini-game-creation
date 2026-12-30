@@ -1,19 +1,19 @@
 # 共享资源
 
+[English](README.md) · **中文**
+
 这个文件夹是仓库里所有游戏的公共资源架，不限定语言，也不限定引擎。
 
 规则很简单：如果不止一个原型可能用到它，就放在这里；如果某个资源只属于一个游戏，就放在那个游戏自己的文件夹里。
 
 ## 目录说明
 
-| 文件夹 | 放什么 | 推荐格式 |
-| --- | --- | --- |
-| `images/` | 精灵图、纹理、背景、UI、图标 | SVG、PNG、WebP |
-| `audio/` | 音乐、音效、环境声 | OGG、WAV、MP3 |
-| `fonts/` | 游戏或站点使用的字体 | WOFF2、TTF、OTF |
-| `models/` | 3D 模型、骨骼、动画 | glTF / GLB、OBJ、FBX |
-| `references/` | 情绪板、设计笔记、链接、截图 | Markdown、PDF、PNG |
-| `licenses/` | 需要保留完整许可证文本的资源 | TXT、Markdown |
+- **`images/`** — 精灵图、纹理、背景、UI、图标 · *格式：* SVG、PNG、WebP。
+- **`audio/`** — 音乐、音效、环境声 · *格式：* OGG、WAV、MP3。
+- **`fonts/`** — 游戏或站点使用的字体 · *格式：* WOFF2、TTF、OTF。
+- **`models/`** — 3D 模型、骨骼、动画 · *格式：* glTF / GLB、OBJ、FBX。
+- **`references/`** — 情绪板、设计笔记、链接、截图 · *格式：* Markdown、PDF、PNG。
+- **`licenses/`** — 需要保留完整许可证文本的资源 · *格式：* TXT、Markdown。
 
 `CREDITS.md` 是署名记录。每个第三方文件在提交前都要在表里加一行。
 
@@ -47,9 +47,11 @@ assets/
 
 每个第三方资源都在 `CREDITS.md` 里加一行：
 
+```markdown
 | 文件 | 作者 | 来源 | 许可证 | 用于 | 备注 |
 | --- | --- | --- | --- | --- | --- |
 | `images/example.png` | 示例作者 | https://example.com | CC BY 4.0 | `games/my-game` | 裁切并改色 |
+```
 
 如果是自己做的资源，作者写 `Original`，并为仓库选择一个许可证（MIT 覆盖代码；美术资源可以单独声明）。
 
