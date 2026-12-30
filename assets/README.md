@@ -1,19 +1,19 @@
 # Shared Assets
 
+**English** · [中文](README.zh-CN.md)
+
 This folder is the common resource shelf for every game in the repository, regardless of language or engine.
 
 The rule is simple: if more than one prototype might use it, it belongs here. If an asset is specific to one game, keep it next to that game instead.
 
 ## What goes where
 
-| Folder | Contents | Preferred formats |
-| --- | --- | --- |
-| `images/` | Sprites, textures, backgrounds, UI art, icons | SVG, PNG, WebP |
-| `audio/` | Music, sound effects, ambience | OGG, WAV, MP3 |
-| `fonts/` | Fonts used by games or the site | WOFF2, TTF, OTF |
-| `models/` | 3D models, rigs, animations | glTF / GLB, OBJ, FBX |
-| `references/` | Mood boards, design notes, links, screenshots | Markdown, PDF, PNG |
-| `licenses/` | Full license texts when an asset requires one | TXT, Markdown |
+- **`images/`** — Sprites, textures, backgrounds, UI art, icons · *Formats:* SVG, PNG, WebP.
+- **`audio/`** — Music, sound effects, ambience · *Formats:* OGG, WAV, MP3.
+- **`fonts/`** — Fonts used by games or the site · *Formats:* WOFF2, TTF, OTF.
+- **`models/`** — 3D models, rigs, animations · *Formats:* glTF / GLB, OBJ, FBX.
+- **`references/`** — Mood boards, design notes, links, screenshots · *Formats:* Markdown, PDF, PNG.
+- **`licenses/`** — Full license texts when an asset requires one · *Formats:* TXT, Markdown.
 
 `CREDITS.md` is the attribution log. Every third-party file gets a row there before it is committed.
 
@@ -47,9 +47,11 @@ assets/
 
 Copy this row into `CREDITS.md` for each third-party asset:
 
+```markdown
 | File | Author | Source | License | Used in | Notes |
 | --- | --- | --- | --- | --- | --- |
 | `images/example.png` | Example Artist | https://example.com | CC BY 4.0 | `games/my-game` | Cropped and recolored |
+```
 
 If you made the asset yourself, write `Original` in the Author column and choose a license for the repository (MIT covers code; art may need its own license statement).
 
