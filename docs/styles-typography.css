@@ -1,0 +1,256 @@
+.game-panel p,
+.game-panel [class$="-best"],
+[class$="-best"],
+[class$="-journey"],
+[class$="-tip"],
+[class$="-hint"],
+[class$="-note"],
+[class$="-caption"],
+.game-note,
+.game-next {
+  text-align: left;
+}
+
+.game-panel {
+  gap: 14px;
+}
+
+.game-panel .lock-info-row {
+  align-items: baseline;
+}
+
+.game-panel .lock-info-row span {
+  line-height: 1.45;
+}
+
+.game-panel .lock-info-row strong {
+  text-align: right;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-height: 1.45;
+}
+
+[class$="-journey"] {
+  padding: 16px;
+}
+
+[class$="-journey"] [class$="-kicker"] {
+  display: block;
+  margin-bottom: 4px;
+  letter-spacing: 0.12em;
+}
+
+[class$="-journey"] h2 {
+  margin: 2px 0 8px;
+  font-size: clamp(1.1rem, 4.5vw, 1.4rem);
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+
+[class$="-journey"] p {
+  max-width: none;
+  margin: 0 0 12px;
+  font-size: 0.84rem;
+  line-height: 1.65;
+}
+
+[class$="-journey"] [class$="-overlay-card"] {
+  align-items: flex-start;
+  width: 100%;
+}
+
+[class$="-journey"] [class$="-overlay-card"] .overlay-text {
+  width: 100%;
+  max-width: none;
+}
+
+.game-hint,
+[class$="-hint"],
+[class$="-tip"] {
+  font-size: 0.8rem;
+  line-height: 1.65;
+}
+
+.game-hint + .game-hint {
+  margin-top: -6px;
+}
+
+.game-note,
+[class$="-note"] {
+  font-size: 0.76rem;
+  line-height: 1.6;
+}
+
+.game-caption,
+[class$="-caption"] {
+  font-size: 0.78rem;
+  line-height: 1.6;
+}
+
+.game-next {
+  font-size: 0.8rem;
+  line-height: 1.6;
+}
+
+.lock-legend span,
+.kangaroo-legend span,
+.roc-legend span {
+  font-size: 0.72rem;
+  line-height: 1.5;
+}
+
+.game-panel [class$="-legend"] span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 720px) {
+  .section-head h1,
+  .section-head h2 {
+    line-height: 1.12;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+
+  html[lang="zh-CN"] .section-head h1,
+  html[lang="zh-CN"] .section-head h2 {
+    line-height: 1.22;
+    letter-spacing: 0;
+  }
+
+  .section-lede {
+    line-height: 1.68;
+  }
+
+  #log .table-wrap {
+    overflow: visible;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  #log .log-table {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    border-collapse: separate;
+  }
+
+  #log .log-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  #log .log-table tbody {
+    display: grid;
+    gap: 12px;
+  }
+
+  #log .log-table tr {
+    display: grid;
+    gap: 8px;
+    padding: 16px;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    background: var(--card);
+    box-shadow: var(--shadow-small);
+  }
+
+  #log .log-table td {
+    display: block;
+    padding: 0;
+    border: 0;
+    font-size: 0.92rem;
+    line-height: 1.6;
+  }
+
+  #log .log-table tbody tr:hover td {
+    background: transparent;
+  }
+
+  #log .log-table tbody tr:first-child td {
+    border-top: 0;
+  }
+
+  #log .log-table td:first-child {
+    font-size: 1rem;
+    line-height: 1.35;
+  }
+
+  #log .log-table td:last-child {
+    color: var(--muted);
+  }
+}
+
+@media (max-width: 520px) {
+  .score-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .score-row:has(> .score-box:nth-child(3)):not(:has(> .score-box:nth-child(4))) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .score-row > .score-box {
+    min-width: 0;
+    min-height: 62px;
+    padding: 10px 10px 9px;
+  }
+
+  .score-row > .score-box span {
+    font-size: 0.68rem;
+    line-height: 1.35;
+    letter-spacing: 0.08em;
+    overflow-wrap: anywhere;
+  }
+
+  .score-row > .score-box strong {
+    margin-top: 3px;
+    font-size: 1.02rem;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  [class$="-journey"] {
+    padding: 14px;
+  }
+
+  [class$="-journey"] p {
+    font-size: 0.82rem;
+    line-height: 1.65;
+  }
+
+  [class$="-journey-actions"] {
+    display: flex;
+    gap: 8px;
+  }
+
+  [class$="-journey-actions"] .button,
+  [class$="-journey"] [class$="-overlay-actions"] .button {
+    flex: 1 1 auto;
+    width: 100%;
+    justify-content: center;
+  }
+
+  [class$="-journey"] [class$="-overlay-actions"] {
+    display: flex;
+    width: 100%;
+  }
+
+  .lock-legend span,
+  .kangaroo-legend span,
+  .roc-legend span {
+    font-size: 0.72rem;
+  }
+}
