@@ -164,6 +164,11 @@ A collection of old, small games worth mining for the next one-screen prototype.
 - [Battle City](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/battle.html)
 - [Tempest](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/tempest.html)
 - [Seaquest](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/seaquest.html)
+- [Chuckie Egg](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/chuckie-egg.html)
+- [Ms. Pac-Man](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/ms-pac-man.html)
+- [Demon Attack](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/demon-attack.html)
+- [Dodge 'Em](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/dodge-em.html)
+- [Night Driver](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/night-driver.html)
 - [Omega Race](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/omega-race.html)
 - [Stampede](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/stampede.html)
 - [Adventure](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/adventure.html)
@@ -187,11 +192,6 @@ A collection of old, small games worth mining for the next one-screen prototype.
 - [Karate Champ](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/karate-champ.html)
 - [Mystery House](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/mystery-house.html)
 - [Hangman](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/hangman.html)
-- [Black Widow](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/black-widow.html)
-- [Pleiads](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/pleiads.html)
-- [Bowling](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/bowling.html)
-- [Gravitar](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/gravitar.html)
-- [Vanguard](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/vanguard.html)
 
 </details>
 

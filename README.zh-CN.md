@@ -6,7 +6,7 @@
 
 一个新手用来练习小游戏和经典复刻的公开工坊——不限语言，不限引擎。这里的一切都刻意保持轻量：一屏、一个机制、一口气能玩完。
 
-[全部游戏](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/games.html) · [试玩贪吃蛇](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/) · [设计笔记](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/#notes) · [资源说明](assets/README.md) · [反馈日志](FEEDBACK.md)
+**玩：** [游戏](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/games.html) · [贪吃蛇](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/)　 **读：** [设计](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/#notes) · [资源](assets/README.md) · [反馈](FEEDBACK.md)
 
 ---
 

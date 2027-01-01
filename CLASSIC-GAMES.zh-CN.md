@@ -164,6 +164,11 @@
 - [坦克大战（Battle City）](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/battle.html)
 - [暴风雨（Tempest）](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/tempest.html)
 - [海战巡潜（Seaquest）](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/seaquest.html)
+- [淘气蛋（Chuckie Egg）](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/chuckie-egg.html)
+- [吃豆人小姐（Ms. Pac-Man）](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/ms-pac-man.html)
+- [恶魔来袭（Demon Attack）](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/demon-attack.html)
+- [躲避（Dodge 'Em）](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/dodge-em.html)
+- [夜间司机（Night Driver）](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/night-driver.html)
 - [欧米伽赛车（Omega Race）](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/omega-race.html)
 - [牛仔赶牛（Stampede）](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/stampede.html)
 - [冒险（Adventure）](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/adventure.html)
@@ -187,11 +192,6 @@
 - [空手道冠军（Karate Champ）](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/karate-champ.html)
 - [神秘屋（Mystery House）](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/mystery-house.html)
 - [绞刑架猜词（Hangman）](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/hangman.html)
-- [黑寡妇（Black Widow）](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/black-widow.html)
-- [昴宿星（Pleiads）](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/pleiads.html)
-- [保龄球（Bowling）](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/bowling.html)
-- [引力战机（Gravitar）](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/gravitar.html)
-- [先锋（Vanguard）](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/vanguard.html)
 
 </details>
 
