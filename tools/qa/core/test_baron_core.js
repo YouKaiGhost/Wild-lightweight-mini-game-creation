@@ -1,0 +1,44 @@
+/*
+ * test_baron_core.js - Wild mini-game workshop core-logic test.
+ *
+ * Bootstrap copy (2027-01-01): the test body and all assertions are unchanged
+ * from the historical QA script collection; only repository-root path
+ * resolution was parameterized.
+ *
+ * Root resolution order:
+ *   1. WILD_REPO_ROOT environment variable (absolute path to repo root)
+ *   2. three directories above this file:
+ *      tools/qa/core -> tools/qa -> tools -> repository root
+ */
+const path = require('path');
+const REPO_ROOT = process.env.WILD_REPO_ROOT
+  ? path.resolve(process.env.WILD_REPO_ROOT)
+  : path.resolve(__dirname, '..', '..', '..');
+
+const fs=require('fs'),vm=require('vm'); const ctx={window:{}}; vm.createContext(ctx); vm.runInContext(fs.readFileSync(path.join(REPO_ROOT, "docs/red-baron-core.js"),'utf8'),ctx); const C=ctx.window.RedBaronCore; const assert=require('assert'); let passed=0; function ok(n,f){ f(); passed++; console.log('ok',n); }
+const DT=1/60; function tick(s,n=1,dt=DT){ let ev=[]; for(let i=0;i<n;i++) ev=ev.concat(C.update(s,dt)); return ev; }
+function near(a,b,e=1e-6){ assert(Math.abs(a-b)<=e,`${a} !~ ${b}`); }
+function addTarget(s,kind,az,el,range,id){ s.targets.push({id:id||900,kind,az,el,range,wobble:0}); return s.targets[s.targets.length-1]; }
+ok('constants/create/start/counts',()=>{ assert.strictEqual(C.W,720); assert.strictEqual(C.H,640); assert.strictEqual(C.TIME_LIMIT,60); assert.strictEqual(C.PLANE_POINTS,200); assert.strictEqual(C.BALLOON_POINTS,100); assert.strictEqual(C.AIM_X,360); assert.strictEqual(C.HORIZON,310); assert.strictEqual(C.MAX_YAW,0.72); assert.strictEqual(C.MAX_PITCH,0.36);
+ const s=C.create(); assert.strictEqual(s.phase,'ready'); assert.strictEqual(s.score,0); assert.strictEqual(s.timeLeft,60); assert.strictEqual(s.targets.length,0); assert.strictEqual(C.setAim(s,{left:true}),false); assert.strictEqual(C.fire(s),false); assert.strictEqual(C.update(s,DT).length,0); const ev=C.start(s); assert.strictEqual(s.phase,'playing'); assert.deepEqual(ev.map(e=>e.key),['baron.intro']); assert.strictEqual(s.timeLeft,60); assert.strictEqual(s.yaw,0); assert.strictEqual(s.pitch,0); assert.strictEqual(s.shots,0); assert.strictEqual(s.hits,0); const c=C.counts(s); assert.strictEqual(c.phase,'playing'); assert.strictEqual(c.targets.length,0); assert.strictEqual(c.log.length,1); });
+ok('aim inputs, clamps and bank smoothing',()=>{ const s=C.create(); C.start(s); assert.strictEqual(C.setAim(s,'left'),true); assert(s.input.left); tick(s,30); near(s.yaw,-C.YAW_SPEED*0.5,0.01); assert(s.bank<0); assert.strictEqual(C.setAim(s,'right'),true); tick(s,60); near(s.yaw,C.YAW_SPEED*0.5,0.01); assert(s.bank>0);
+ C.setAim(s,{left:true}); tick(s,180); near(s.yaw,-C.MAX_YAW); C.setAim(s,{right:true}); tick(s,180); near(s.yaw,C.MAX_YAW); C.setAim(s,{up:true}); tick(s,120); near(s.pitch,C.MAX_PITCH); C.setAim(s,{down:true}); tick(s,240); near(s.pitch,-C.MAX_PITCH); C.setAim(s,{left:false,right:false,up:false,down:false}); tick(s,120); near(s.bank,0,0.02); near(s.yaw,C.MAX_YAW); assert.strictEqual(C.setAim(s,'bogus'),true); assert(!s.input.left&&!s.input.right);
+ s.input={left:true,right:false,up:false,down:false}; tick(s,10); assert(s.yaw<C.MAX_YAW); });
+ok('targets spawn deterministically, approach, scale and pass',()=>{ const s=C.create(); C.start(s); tick(s,Math.ceil(C.START_SPAWN*60)+1); assert.strictEqual(s.targets.length,1); const t=s.targets[0]; assert(['plane','balloon'].includes(t.kind)); assert(Math.abs(t.az)<=0.56+1e-9&&Math.abs(t.el)<=0.27+1e-9); assert(t.range>700&&t.range<=1040); const r0=t.range; tick(s,60); near(t.range,r0-(t.kind==='plane'?C.PLANE_CLOSE:C.BALLOON_CLOSE),1.5); const c=C.counts(s); assert(c.targets[0].r>0&&c.targets[0].r<=64); assert(Math.hypot(c.targets[0].x-C.AIM_X,c.targets[0].y-C.HORIZON)>0);
+ // pass at range<=100
+ s.targets=[{id:77,kind:'plane',az:0,el:0,range:105,wobble:0}]; let ev=tick(s,2); assert(ev.find(e=>e.type==='pass'&&e.kind==='plane')); assert.strictEqual(s.targets.length,0); });
+ok('fire cooldown, miss event, and aimed hits for plane 200 / balloon 100',()=>{ const s=C.create(); C.start(s); s.targets=[]; s.spawnTimer=999; assert.strictEqual(C.fire(s),true); assert.strictEqual(s.shots,1); assert.strictEqual(s.fireCooldown,C.FIRE_COOLDOWN); assert.strictEqual(C.fire(s),false); let ev=tick(s,1); assert(ev.find(e=>e.type==='shot')); assert(ev.find(e=>e.type==='miss')); assert.strictEqual(s.score,0); assert.strictEqual(s.hits,0); tick(s,14); assert.strictEqual(s.fireCooldown,0);
+ addTarget(s,'plane',0.3,0.1,650,1); // off-center
+ C.fire(s); ev=tick(s,1); assert(ev.find(e=>e.type==='miss')); assert.strictEqual(s.score,0); s.targets=[]; tick(s,14);
+ // aim at plane: set yaw/pitch directly to target az/el
+ s.yaw=0.3; s.pitch=0.1; addTarget(s,'plane',0.3,0.1,650,2); s.fireCooldown=0; C.fire(s); ev=tick(s,1); const hit=ev.find(e=>e.type==='hit'&&e.kind==='plane'&&e.points===200); assert(hit); assert.strictEqual(s.score,200); assert.strictEqual(s.planes,1); assert.strictEqual(s.hits,1); assert.strictEqual(s.targets.length,0); assert.strictEqual(s.log.slice(-1)[0].key,'baron.hitPlane'); assert(Math.abs(hit.x-C.AIM_X)<1e-6&&Math.abs(hit.y-C.HORIZON)<1e-6);
+ s.fireCooldown=0; s.yaw=-0.25; s.pitch=-0.15; addTarget(s,'balloon',-0.25,-0.15,500,3); C.fire(s); ev=tick(s,1); const hb=ev.find(e=>e.type==='hit'&&e.kind==='balloon'&&e.points===100); assert(hb); assert.strictEqual(s.score,300); assert.strictEqual(s.balloons,1); assert.strictEqual(s.hits,2); assert.strictEqual(s.log.slice(-1)[0].key,'baron.hitBalloon');
+ // nearest target in crosshair wins
+ s.fireCooldown=0; addTarget(s,'balloon',s.yaw,s.pitch,420,4); addTarget(s,'plane',s.yaw,s.pitch,700,5); C.fire(s); ev=tick(s,1); assert(ev.find(e=>e.type==='hit'&&e.kind==='balloon'&&e.points===100)); assert.strictEqual(s.score,400); assert.strictEqual(s.targets.length,1); assert.strictEqual(s.targets[0].id,5); });
+ok('screen projection wraps azimuth and clamps radius',()=>{ const s=C.create(); C.start(s); s.yaw=0.6; const t={kind:'plane',az:-0.6,el:0,range:500}; // rel = -1.2 wrapped -> -1.2
+ let p=C.screenOf(s,t); near(p.x,360-1.2*520,1e-6); near(p.y,310); s.yaw=0; s.pitch=0; t.az=0; t.el=0; assert.strictEqual(C.radiusOf('plane',210),C.radiusOf('plane',150)); assert(C.radiusOf('plane',800)<C.radiusOf('plane',400)); assert(C.radiusOf('balloon',500)>C.radiusOf('plane',500)); });
+ok('timer ends run at 60s with matchEnd/log and freezes',()=>{ const s=C.create(); C.start(s); s.targets=[]; s.spawnTimer=999; s.score=450; s.planes=2; s.balloons=1; tick(s,Math.ceil(60*60)-1); assert.strictEqual(s.phase,'playing'); assert(s.timeLeft>0&&s.timeLeft<0.02); const ev=tick(s,2); assert.strictEqual(s.phase,'lost'); assert.strictEqual(s.timeLeft,0); assert.strictEqual(s.reason,'time'); const me=ev.find(e=>e.type==='matchEnd'&&e.won===false&&e.reason==='time'&&e.score===450); assert(me); assert.strictEqual(s.log.slice(-1)[0].key,'baron.runEnd'); assert.strictEqual(C.update(s,DT).length,0); assert.strictEqual(C.fire(s),false); assert.strictEqual(C.setAim(s,'left'),false); assert.strictEqual(C.counts(s).phase,'lost'); });
+function runBot(maxTicks){ const s=C.create(); C.start(s); let ticks=0,events=[]; for(;ticks<maxTicks&&s.phase==='playing';ticks++){ const c=C.counts(s); if(c.targets.length){ const t=c.targets.slice().sort((a,b)=>a.range-b.range)[0]; const inp={left:t.az<s.yaw-0.002,right:t.az>s.yaw+0.002,up:t.el>s.pitch+0.002,down:t.el<s.pitch-0.002}; C.setAim(s,inp); const dx=t.x-C.AIM_X,dy=t.y-C.HORIZON; if(Math.hypot(dx,dy)<=t.r+8&&s.fireCooldown<=0) C.fire(s); } else C.setAim(s,{left:false,right:false,up:false,down:false}); const ev=C.update(s,DT); events.push(...ev); } return {s,ticks,events}; }
+ok('assisted aiming bot scores across the 60s sortie',()=>{ const r=runBot(4000); console.log('bot',{phase:r.s.phase,score:r.s.score,planes:r.s.planes,balloons:r.s.balloons,shots:r.s.shots,hits:r.s.hits,time:+(r.s.time).toFixed(1),ticks:r.ticks,passes:r.events.filter(e=>e.type==='pass').length}); assert.strictEqual(r.s.phase,'lost'); assert.strictEqual(r.s.reason,'time'); assert(r.s.planes>=8&&r.s.balloons>=3); assert(r.s.score>=2000); assert.strictEqual(r.s.score,r.s.planes*200+r.s.balloons*100); assert(r.s.shots>=r.s.hits&&r.s.hits===r.s.planes+r.s.balloons); });
+ok('idle pilot scores nothing and finishes the 60s sortie',()=>{ const s=C.create(); C.start(s); let ticks=0, ev=[]; for(;ticks<4000&&s.phase==='playing';ticks++) ev=ev.concat(C.update(s,DT)); console.log('idle',{phase:s.phase,score:s.score,time:+s.time.toFixed(1),ticks,passes:ev.filter(e=>e.type==='pass').length,shots:s.shots}); assert.strictEqual(s.phase,'lost'); assert.strictEqual(s.reason,'time'); assert.strictEqual(s.score,0); assert.strictEqual(s.shots,0); assert.strictEqual(s.planes,0); assert.strictEqual(s.balloons,0); assert(ev.filter(e=>e.type==='pass').length>=25); });
+console.log('ALL RED BARON CORE TESTS PASSED',passed);
