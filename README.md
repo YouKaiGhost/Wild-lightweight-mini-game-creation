@@ -6,7 +6,7 @@
 
 A beginner's public workshop for tiny games and classic recreation attempts — in any language, on any engine. Everything is intentionally small: one screen, one mechanic, one sitting.
 
-[All games](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/games.html) · [Play Snake](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/) · [Design notes](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/#notes) · [Asset guide](assets/README.md) · [Feedback log](FEEDBACK.md)
+**Play:** [Games](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/games.html) · [Snake](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/)　 **Read:** [Design](https://youkaighost.github.io/Wild-lightweight-mini-game-creation/#notes) · [Assets](assets/README.md) · [Feedback](FEEDBACK.md)
 
 ---
 
