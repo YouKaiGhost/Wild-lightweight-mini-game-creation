@@ -28,7 +28,7 @@ The workshop is deliberately engine-agnostic. The 200 browser demos are plain HT
 
 - **Current demos:** `docs/` — one bilingual workshop page, a games index, and 200 playable demos listed below.
 - **Future prototypes:** one folder per game under [`games/`](games/), with a README that explains the language, engine, run steps, controls, and credits.
-- **Classic shortlist:** [`CLASSIC-GAMES.md`](CLASSIC-GAMES.md) — 46 old, small games to mine for the next one-screen prototype, with finished entries marked built and the quick picks refreshed for the remaining ideas.
+- **Classic shortlist:** [`CLASSIC-GAMES.md`](CLASSIC-GAMES.md) — 194 old, small games to mine for the next one-screen prototype: 183 across five categories, 2 low-risk variants, and 9 not to start with yet; 180 are marked built and 5 quick picks remain open.
 - **Shared resources:** [`assets/`](assets/) — images, audio, fonts, models, references, and license records.
 
 There is no required language, engine, or build system.
