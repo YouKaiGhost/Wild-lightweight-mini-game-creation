@@ -254,3 +254,18 @@
     font-size: 0.72rem;
   }
 }
+/* Desktop score type scale: 3 semantic tiers -- regular 1.05rem, large 1.35rem, extra-large 2rem.
+   Supersedes per-game .score-box strong font-size overrides at desktop widths; <=720px is unchanged. */
+@media (min-width: 721px) {
+  .score-row > .score-box strong {
+    font-size: var(--score-size, 1.05rem);
+  }
+
+  .score-row[data-score-size="lg"] > .score-box strong {
+    font-size: var(--score-size-lg, 1.35rem);
+  }
+
+  .score-row[data-score-size="xl"] > .score-box strong {
+    font-size: var(--score-size-xl, 2rem);
+  }
+}
