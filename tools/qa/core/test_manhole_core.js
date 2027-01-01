@@ -1,0 +1,39 @@
+/*
+ * test_manhole_core.js - Wild mini-game workshop core-logic test.
+ *
+ * Bootstrap copy (2027-01-01): the test body and all assertions are unchanged
+ * from the historical QA script collection; only repository-root path
+ * resolution was parameterized.
+ *
+ * Root resolution order:
+ *   1. WILD_REPO_ROOT environment variable (absolute path to repo root)
+ *   2. three directories above this file:
+ *      tools/qa/core -> tools/qa -> tools -> repository root
+ */
+const path = require('path');
+const REPO_ROOT = process.env.WILD_REPO_ROOT
+  ? path.resolve(process.env.WILD_REPO_ROOT)
+  : path.resolve(__dirname, '..', '..', '..');
+
+const fs=require('fs'),vm=require('vm'); const ctx={window:{}}; vm.createContext(ctx); vm.runInContext(fs.readFileSync(path.join(REPO_ROOT, "docs/manhole-game-and-watch-core.js"),'utf8'),ctx); const C=ctx.window.ManholeCore; const assert=require('assert'); let passed=0; function ok(n,f){ f(); passed++; console.log('ok',n); }
+const DT=1/60; function tick(s,n=1,dt=DT){ let ev=[]; for(let i=0;i<n;i++) ev=ev.concat(C.update(s,dt)); return ev; }
+function walker(s,lane,dir,x=340,speed=120,id=901,crossed=false){ s.walkers.push({id,lane,dir,x,y:C.LANES[lane],speed,wobble:0,crossed,age:0}); return s.walkers[s.walkers.length-1]; }
+ok('constants/create/start/counts',()=>{ assert.strictEqual(C.W,720); assert.strictEqual(C.H,640); assert.strictEqual(C.GAP_X,360); assert.deepEqual(C.LANES,[190,302,414,526]); assert.strictEqual(C.COVER_HALF,26); assert.strictEqual(C.COVER_SPEED,520); assert.strictEqual(C.START_LIVES,3); assert.strictEqual(C.SAVE_POINTS,100); assert.strictEqual(C.BASE_SPAWN,1.35); assert.strictEqual(C.MIN_SPAWN,0.55);
+ const s=C.create(); assert.strictEqual(s.phase,'ready'); assert.strictEqual(s.score,0); assert.strictEqual(s.lives,3); assert.strictEqual(s.coverY,C.LANES[1]); assert.strictEqual(s.walkers.length,0); assert.strictEqual(C.setMove(s,'up'),false); assert.strictEqual(C.update(s,DT).length,0); const ev=C.start(s); assert.strictEqual(s.phase,'playing'); assert.deepEqual(s.log.map(e=>e.key),['manhole.intro']); assert.strictEqual(s.coverY,C.LANES[1]); assert.strictEqual(s.saved,0); assert.strictEqual(s.misses,0); const c=C.counts(s); assert.strictEqual(c.gapX,360); assert.strictEqual(c.coverLane,1); assert.strictEqual(c.walkers.length,0); assert.strictEqual(c.coverHalf,26); });
+ok('cover moves up/down and clamps to first/last lanes',()=>{ const s=C.create(); C.start(s); C.setMove(s,'up'); tick(s,10); assert(Math.abs(s.coverY-(C.LANES[1]-C.COVER_SPEED/6))<3); C.setMove(s,{up:true}); tick(s,120); assert.strictEqual(s.coverY,C.LANES[0]); assert.strictEqual(C.counts(s).coverLane,0); C.setMove(s,{down:true}); tick(s,60); assert(s.coverY>C.LANES[0]); tick(s,240); assert.strictEqual(s.coverY,C.LANES[3]); C.setMove(s,{up:false,down:false}); const y=s.coverY; tick(s,10); assert.strictEqual(s.coverY,y); });
+ok('walkers spawn from edges, move toward gaps, and speed/spawn ramp with saves',()=>{ const s=C.create(); C.start(s); let ev=[]; for(let i=0;i<90&&!s.walkers.length;i++) ev=ev.concat(C.update(s,DT)); ev=ev.concat(C.update(s,DT)); const sp=ev.find(e=>e.type==='spawn'); assert(sp); const w=s.walkers[0]; assert(w.lane>=0&&w.lane<4); assert(w.dir===1||w.dir===-1); assert(w.x<=-10||w.x>=730); const x0=w.x; tick(s,10); assert(Math.abs(w.x-x0)>15); assert(w.speed>=108&&w.speed<=235);
+ const s2=C.create(); C.start(s2); s2.saved=40; s2.spawnTimer=0.001; tick(s2,2); assert(s2.walkers[0].speed>210); const s3=C.create(); C.start(s3); s3.saved=200; s3.spawnTimer=0.001; tick(s3,2); assert(s3.walkers[0].speed<=235); });
+ok('covered gap lets walker cross safely and exiting scores 100 + saved/log',()=>{ const s=C.create(); C.start(s); s.spawnTimer=999; s.coverY=C.LANES[1]; s.clock=0; s.time=0; const w=walker(s,1,1,340,120); let ev=tick(s,12); assert(ev.find(e=>e.type==='cover'&&e.id===w.id&&e.lane===1)); assert.strictEqual(w.crossed,true); assert.strictEqual(s.saved,0); assert.strictEqual(s.score,0); assert.strictEqual(s.lives,3); // walk to right exit (x>744) needs (744-360)/120=3.2s=192 ticks from gap; currently 360+ a bit
+ let ev2=[]; for(let i=0;i<220&&!ev2.find(e=>e.type==='saved');i++) ev2=ev2.concat(C.update(s,DT)); const saved=ev2.find(e=>e.type==='saved'&&e.id===w.id&&e.points===100&&e.total===1); assert(saved); assert.strictEqual(s.score,100); assert.strictEqual(s.saved,1); assert.strictEqual(s.walkers.length,0); assert.strictEqual(s.log.slice(-1)[0].key,'manhole.saved'); assert.strictEqual(s.log.slice(-1)[0].values.points,100); });
+ok('uncovered gap makes walker fall, costs a life; other lane covered still falls; misses/log/event',()=>{ const s=C.create(); C.start(s); s.spawnTimer=999; s.coverY=C.LANES[1]; const w=walker(s,0,1,340,120); let ev=tick(s,12); const fall=ev.find(e=>e.type==='fall'&&e.id===w.id&&e.lives===2&&e.lane===0); assert(fall); assert.strictEqual(s.lives,2); assert.strictEqual(s.misses,1); assert.strictEqual(s.walkers.length,0); assert.strictEqual(s.log.slice(-1)[0].key,'manhole.fall'); assert.strictEqual(s.log.slice(-1)[0].values.lives,2); assert(!ev.find(e=>e.type==='cover'));
+ // leftward walker in lane 3 covered at lane 1 should fall too
+ const w2=walker(s,3,-1,380,120,902); ev=tick(s,14); assert(ev.find(e=>e.type==='fall'&&e.id===902&&e.lives===1)); assert.strictEqual(s.lives,1); assert.strictEqual(s.misses,2); });
+ok('last life fall ends run with matchEnd/log and freezes',()=>{ const s=C.create(); C.start(s); s.spawnTimer=999; s.coverY=C.LANES[0]; s.lives=1; s.score=250; s.saved=2; const w=walker(s,2,-1,380,120); let ev=tick(s,14); assert(ev.find(e=>e.type==='fall'&&e.lives===0)); assert.strictEqual(s.phase,'lost'); assert.strictEqual(s.lives,0); assert.strictEqual(s.reason,'fall'); assert(ev.find(e=>e.type==='matchEnd'&&e.won===false&&e.score===250)); assert.strictEqual(s.log.slice(-1)[0].key,'manhole.runEnd'); assert.strictEqual(C.update(s,DT).length,0); assert.strictEqual(C.setMove(s,'up'),false); });
+ok('idle cover loses all lives as walkers cross uncovered gaps',()=>{ const s=C.create(); C.start(s); let ticks=0, falls=0, saves=0; for(;ticks<5000&&s.phase==='playing';ticks++){ const ev=C.update(s,DT); falls+=ev.filter(e=>e.type==='fall').length; saves+=ev.filter(e=>e.type==='saved').length; } console.log('idle',{phase:s.phase,lives:s.lives,misses:s.misses,saves,score:s.score,ticks,time:+(ticks/60).toFixed(1)}); assert.strictEqual(s.phase,'lost'); assert.strictEqual(s.lives,0); assert.strictEqual(falls,3); assert.strictEqual(s.misses,3); });
+function runBot(maxTicks){ const s=C.create(); C.start(s); let ticks=0, events=[]; for(;ticks<maxTicks&&s.phase==='playing';ticks++){ // choose lane of nearest walker approaching gap
+   let target=null, bestT=1e9; for(const w of s.walkers){ if(w.crossed) continue; const dist=Math.abs(w.x-C.GAP_X); const t=dist/w.speed; if(t<bestT){bestT=t; target=w;} }
+   if(target){ const ty=C.LANES[target.lane]; if(s.coverY<ty-4) C.setMove(s,{down:true}); else if(s.coverY>ty+4) C.setMove(s,{up:true}); else C.setMove(s,{up:false,down:false}); } else { // drift toward the lane where a walker is farthest from gap? just hold
+     if(s.walkers.length){ const w=s.walkers[0], ty=C.LANES[w.lane]; if(s.coverY<ty-4) C.setMove(s,{down:true}); else if(s.coverY>ty+4) C.setMove(s,{up:true}); else C.setMove(s,{up:false,down:false}); } else C.setMove(s,{up:false,down:false}); }
+   const ev=C.update(s,DT); events.push(...ev); } return {s,ticks,events}; }
+ok('assisted cover bot saves many walkers over a long shift',()=>{ const r=runBot(4200); console.log('bot',{phase:r.s.phase,score:r.s.score,saves:r.s.saved,misses:r.s.misses,lives:r.s.lives,ticks:r.ticks,time:+(r.ticks/60).toFixed(1),coverY:Math.round(r.s.coverY)}); assert(r.s.saved>=25,`saved ${r.s.saved}`); assert(r.s.score===r.s.saved*100); assert(r.events.filter(e=>e.type==='saved').length>=25); assert(r.s.misses<=3); });
+console.log('ALL MANHOLE CORE TESTS PASSED',passed);

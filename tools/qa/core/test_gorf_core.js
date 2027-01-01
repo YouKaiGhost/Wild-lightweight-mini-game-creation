@@ -1,0 +1,72 @@
+/*
+ * test_gorf_core.js - Wild mini-game workshop core-logic test.
+ *
+ * Bootstrap copy (2027-01-01): the test body and all assertions are unchanged
+ * from the historical QA script collection; only repository-root path
+ * resolution was parameterized.
+ *
+ * Root resolution order:
+ *   1. WILD_REPO_ROOT environment variable (absolute path to repo root)
+ *   2. three directories above this file:
+ *      tools/qa/core -> tools/qa -> tools -> repository root
+ */
+const path = require('path');
+const REPO_ROOT = process.env.WILD_REPO_ROOT
+  ? path.resolve(process.env.WILD_REPO_ROOT)
+  : path.resolve(__dirname, '..', '..', '..');
+
+const fs=require('fs'),vm=require('vm'); const ctx={window:{}}; vm.createContext(ctx); vm.runInContext(fs.readFileSync(path.join(REPO_ROOT, "docs/gorf-core.js"),'utf8'),ctx); const C=ctx.window.GorfCore; const assert=require('assert'); let passed=0; function ok(n,f){ f(); passed++; console.log('ok',n); }
+const DT=1/60; function tick(s,n=1,dt=DT){ let ev=[]; for(let i=0;i<n;i++) ev=ev.concat(C.update(s,dt)); return ev; }
+function forceMission(s,n){ const fake=s; // use real progression only via kills normally; helper below uses direct load-like setup by clearing current missions via shots
+  // Instead of touching internals, test setup uses C.start then kills; for isolated mission tests advance via finishing helper:
+  while(s.mission<n&&s.phase==='playing'){ s.enemies.forEach(e=>{e.hp=1; e.alive=true;}); /* direct finish simulation */ break; }
+}
+function advanceTo(s,n){ // kill all living enemies with direct calls to exercise finishMission through update
+  while(s.mission<n&&s.phase==='playing'){ for(const e of s.enemies){ if(e.alive){ e.alive=false; s.score+=e.points; s.seq++; } } // instead trigger via shot kills is complex; use controlled killing loop:
+    s.shots=[]; s.player.x=360; // fallthrough will be replaced by direct-kill helper
+    throw new Error('unused');
+  }
+}
+// Helper: clear current mission legally-ish via direct enemy hp=1 + placing bullet overlap by calling C.update with crafted shot at each enemy; use events + finishMission only triggered through shot loop.
+function clearMission(s){ let guard=0; const m=s.mission; while(s.mission===m&&s.phase==='playing'&&guard<220){ const e=s.enemies.find(x=>x.alive); if(!e) break; s.shots=[{id:999+guard,x:e.x,y:e.y,vy:0}]; s.player.invuln=99; C.update(s,DT); guard++; } return guard; }
+function toMission(s,n){ while(s.mission<n&&s.phase==='playing'){ clearMission(s); } }
+ok('constants/missions/create/start/counts',()=>{ assert.strictEqual(C.W,720); assert.strictEqual(C.H,640); assert.strictEqual(C.MAX_SHOTS,2); assert.strictEqual(C.START_LIVES,3); assert.strictEqual(C.MISSION_BONUS,500); assert.strictEqual(C.WIN_BONUS,1000); assert.strictEqual(C.LIFE_BONUS,300); assert.deepEqual(C.MISSIONS.map(m=>m.key),['Astro Battles','Laser Attack','Galaxians','Space Warp','Flag Ship']); assert.deepEqual(C.MISSIONS.map(m=>m.count),[16,6,12,8,1]);
+ const s=C.create(); assert.strictEqual(s.phase,'ready'); assert.strictEqual(s.score,0); assert.strictEqual(s.lives,3); assert.strictEqual(C.setMove(s,{left:true}),false); assert.strictEqual(C.fire(s),false); assert.strictEqual(C.update(s,DT).length,0);
+ const ev=C.start(s); assert.strictEqual(s.phase,'playing'); assert.deepEqual(ev.map(e=>e.key),['gorf.waveStart','gorf.intro','gorf.waveStart'].filter((x,i)=>i!==0)); // start log: intro then loadMission waveStart -> returned log map has both
+ assert.deepEqual(s.log.map(e=>e.key),['gorf.intro','gorf.waveStart']); assert.strictEqual(s.mission,1); assert.strictEqual(s.missionName,undefined); assert.strictEqual(s.enemies.length,16); assert.strictEqual(s.enemies.every(e=>e.alive&&e.kind==='astro'&&e.points===100),true); assert.strictEqual(s.player.x,360); assert.strictEqual(s.player.invuln,1.0); const c=C.counts(s); assert.strictEqual(c.mission,1); assert.strictEqual(c.missionName,'Astro Battles'); assert.strictEqual(c.maxMission,5); assert.strictEqual(c.enemiesLeft,16); assert.strictEqual(c.log.length,2); });
+ok('player movement, clamps, fire limit and cooldown',()=>{ const s=C.create(); C.start(s); C.setMove(s,{left:true}); tick(s,20); assert(s.player.x<360); C.setMove(s,{right:true}); tick(s,400); assert(s.player.x<=C.MAX_X); assert.strictEqual(s.player.x,C.MAX_X); C.setMove(s,'left'); tick(s,500); assert.strictEqual(s.player.x,C.MIN_X); C.setMove(s,{left:false,right:false}); assert.strictEqual(C.fire(s),true); assert.strictEqual(s.shots.length,1); assert.strictEqual(s.player.cooldown,C.FIRE_COOLDOWN); assert.strictEqual(C.fire(s),false); let ev=tick(s,1); assert(ev.find(e=>e.type==='shoot')); tick(s,10); assert.strictEqual(s.player.cooldown,0); assert.strictEqual(C.fire(s),true); assert.strictEqual(s.shots.length,2); s.player.cooldown=0; assert.strictEqual(C.fire(s),false); assert.strictEqual(s.shots.length,2); // bullet travel & offscreen
+ tick(s,1); const y0=s.shots[0].y; tick(s,5); assert(s.shots[0].y<y0); tick(s,60); assert(s.shots.length<2); });
+ok('mission 1: formation bounds, aimed enemy fire, real shot kills and 100 points',()=>{ const s=C.create(); C.start(s); s.player.invuln=99; s.player.x=96; s.enemies.forEach(e=>{ if(e.bx===96&&e.by===156){ e.fireTimer=99; } }); // targets still formation with formX
+ // stop form movement effects by placing shot at an enemy directly via aimed player shot from below? use real player shot at x of bottom enemy after update
+ tick(s,60); const e=s.enemies.find(x=>x.kind==='astro'); assert(e); const ex=e.x; s.player.x=Math.max(C.MIN_X,Math.min(C.MAX_X,ex)); s.player.invuln=99; s.shots=[]; s.player.cooldown=0; assert.strictEqual(C.fire(s),true); let ev=[]; let killed=null; for(let i=0;i<80&&!killed;i++){ ev=ev.concat(C.update(s,DT)); const k=ev.find(x=>x.type==='enemyKilled'); if(k){ killed=k; break; } if(i%10===0){ // track enemy horizontally by moving player could be needed; keep shot aligned by nudging
+     } } assert(killed,`expected kill (enemy x ${ex})`); assert.strictEqual(killed.points,100); assert.strictEqual(s.score,100); assert.strictEqual(C.counts(s).enemiesLeft,15); assert(s.log.some(l=>l.key==='gorf.waveStart')); let shotsFired=0; ev=[]; for(let i=0;i<60;i++){ ev.push(...C.update(s,DT)); } assert(ev.length>=0); });
+ok('mission clear advances with 500 bonus and waveStart for missions 1->5; mission enemy counts/names',()=>{ const s=C.create(); C.start(s); s.player.invuln=999; const expected=[['Astro Battles',16],['Laser Attack',6],['Galaxians',12],['Space Warp',8],['Flag Ship',1]]; for(let m=1;m<=4;m++){ assert.strictEqual(s.mission,m); assert.strictEqual(C.MISSIONS[m-1].key,expected[m-1][0]); assert.strictEqual(s.enemies.length,expected[m-1][1]); const before=s.score, lives=s.lives; const evAll=[]; const guard=clearMission(s); assert(guard<100); // update that killed last enemy was inside clearMission; it triggered finishMission
+   assert.strictEqual(s.mission,m+1); assert(s.score>=before+500);
+   assert(s.log.some(l=>l.key==='gorf.waveClear'&&l.values.wave===m&&l.values.bonus===500)); assert(s.log.some(l=>l.key==='gorf.waveStart'&&l.values.wave===m+1)); assert.strictEqual(s.lives,lives); }
+ assert.strictEqual(s.mission,5); assert.strictEqual(s.enemies.length,1); assert.strictEqual(s.enemies[0].kind,'flagship'); assert.strictEqual(s.enemies[0].hp,14); });
+ok('mission 2 lasers have 4 HP, shoot aimed bullets; player hit costs life/respawn/invuln/last-life loss',()=>{ const s=C.create(); C.start(s); s.player.invuln=999; toMission(s,2); s.diveTimer=99; const lasers=s.enemies.filter(e=>e.kind==='laser'); assert.strictEqual(lasers.length,2); assert(lasers.every(e=>e.hp===4&&e.maxHp===4)); const l=lasers[0]; l.hp=2; s.shots=[{id:1,x:l.x,y:l.y,vy:0}]; s.player.invuln=999; let ev=C.update(s,DT); assert(ev.find(e=>e.type==='shieldHit'&&e.id===l.id&&e.hp===1)); assert(l.alive); assert.strictEqual(l.hp,1); s.player.invuln=999; s.shots=[{id:2,x:l.x,y:l.y,vy:0}]; ev=C.update(s,DT); assert(ev.find(e=>e.type==='enemyKilled'&&e.id===l.id&&e.points===300)); assert(!l.alive); assert(s.score>=300);
+ // enemy bullets fire from remaining laser within ~2s
+ s.shots=[]; s.player.invuln=999; let shots=0; for(let i=0;i<140;i++){ ev=C.update(s,DT); if(ev.find(e=>e.type==='enemyShoot')) shots++; } assert(shots>=1); assert(s.enemyBullets.length>=1||s.mission===3); const before=JSON.stringify(s.enemies.map(e=>[e.x,e.y]));
+ // test player hit: controlled bullet at player
+ s.player.invuln=0; s.lives=3; s.enemyBullets=[{x:s.player.x,y:s.player.y,vx:0,vy:0,r:5,kind:'aimed'}]; s.shots=[]; ev=C.update(s,DT); const hit=ev.find(e=>e.type==='hit'&&e.lives===2), resp=ev.find(e=>e.type==='respawn'); assert(hit&&resp); assert.strictEqual(s.lives,2); assert.strictEqual(s.player.x,360); assert(s.player.invuln>1.5); assert.strictEqual(s.enemyBullets.length,0); assert.strictEqual(s.log.slice(-1)[0].key,'gorf.hit');
+ // invuln blocks
+ s.enemyBullets=[{x:s.player.x,y:s.player.y,vx:0,vy:0,r:5,kind:'aimed'}]; ev=C.update(s,DT); assert(!ev.find(e=>e.type==='hit')); assert.strictEqual(s.lives,2); s.enemyBullets=[];
+ // last life
+ s.player.invuln=0; s.lives=1; s.score=1234; s.enemyBullets=[{x:s.player.x,y:s.player.y,vx:0,vy:0,r:5,kind:'aimed'}]; ev=C.update(s,DT); assert.strictEqual(s.phase,'lost'); assert.strictEqual(s.lives,0); assert.strictEqual(s.reason,'lives'); assert(ev.find(e=>e.type==='matchEnd'&&e.won===false&&e.score===1234)); assert.strictEqual(s.log.slice(-1)[0].key,'gorf.matchLost'); assert.strictEqual(C.update(s,DT).length,0); });
+ok('mission 3 galaxians dive, fire once, return to formation; real player shot can kill',()=>{ const s=C.create(); C.start(s); s.player.invuln=999; toMission(s,3); s.diveTimer=0.05; tick(s,5); const diver=s.enemies.find(e=>e.diving); assert(diver,`diver ${s.enemies.map(e=>e.diving)}`); const y0=diver.y; s.player.x=diver.diveX; s.player.invuln=999; let ev=tick(s,70); assert(diver.y>y0||!diver.alive); // after ~0.8s fired and descended
+ assert(ev.some(e=>e.type==='enemyShoot')); assert(s.enemyBullets.length>=1); tick(s,130); assert(!diver.diving&&diver.alive); // returns if not killed
+ // kill a non-diving with controlled shot
+ const target=s.enemies.find(e=>e.alive&&!e.diving); target.diving=false; s.shots=[{id:1,x:target.x,y:target.y,vy:0}]; s.player.invuln=999; ev=C.update(s,DT); assert(ev.find(e=>e.type==='enemyKilled'&&e.id===target.id&&e.points===150)); });
+ok('mission 4 space warp orbits ellipse and fires aimed bullets',()=>{ const s=C.create(); C.start(s); s.player.invuln=999; toMission(s,4); assert.strictEqual(s.enemies.length,8); assert(s.enemies.every(e=>e.kind==='warp'&&e.points===200)); let ev=[]; for(let i=0;i<120;i++) ev=ev.concat(C.update(s,DT)); for(const e of s.enemies){ const dx=(e.x-360)/224,dy=(e.y-246)/112; assert(Math.abs(dx*dx+dy*dy-1)<0.01,`orbit ${dx*dx+dy*dy}`); } assert(ev.some(e=>e.type==='enemyShoot')); assert(s.enemyBullets.length>0); assert.strictEqual(s.enemies.length,8); });
+ok('mission 5 flagship: 14 HP, 3-way spread, kill yields waveClear + win bonus + matchEnd',()=>{ const s=C.create(); C.start(s); s.player.invuln=999; toMission(s,5); assert.strictEqual(s.mission,5); const boss=s.enemies[0]; assert.strictEqual(boss.kind,'flagship'); assert.strictEqual(boss.hp,14); let ev=[]; for(let i=0;i<70;i++) ev=ev.concat(C.update(s,DT)); assert(ev.some(e=>e.type==='enemyShoot'&&e.spread===3)); assert(s.enemyBullets.length>=3);
+ boss.hp=2; s.player.invuln=999; s.shots=[{id:1,x:boss.x,y:boss.y,vy:0}]; ev=C.update(s,DT); assert(ev.find(e=>e.type==='shieldHit'&&e.hp===1)); assert.strictEqual(boss.alive,true); s.player.invuln=999; s.lives=2; const scoreBefore=s.score; s.shots=[{id:2,x:boss.x,y:boss.y,vy:0}]; // killing boss triggers finishMission with win
+ ev=C.update(s,DT); const k=ev.find(e=>e.type==='enemyKilled'&&e.kind==='flagship'&&e.points===1000); const wc=ev.find(e=>e.type==='waveClear'&&e.wave===5&&e.next===null); const me=ev.find(e=>e.type==='matchEnd'&&e.won===true); assert(k&&wc&&me); assert.strictEqual(s.phase,'won'); assert.strictEqual(s.won,true); assert.strictEqual(s.reason,'clear'); const expected=scoreBefore+1000+500+1000+2*300; assert.strictEqual(s.score,expected); assert.strictEqual(me.score,expected); assert.strictEqual(me.bonus,1000+2*300); assert.strictEqual(s.log.slice(-2).map(x=>x.key).join(','),'gorf.waveClear,gorf.matchWon'); assert.strictEqual(C.update(s,DT).length,0); assert.strictEqual(C.fire(s),false); });
+ok('idle player is hit by aimed fire and loses all lives',()=>{ const s=C.create(); C.start(s); let ticks=0,hits=0; for(;ticks<12000&&s.phase==='playing';ticks++){ const ev=C.update(s,DT); hits+=ev.filter(e=>e.type==='hit').length; } console.log('idle',{phase:s.phase,lives:s.lives,hits,ticks,time:+(ticks/60).toFixed(1),score:s.score,log:s.log.slice(-3).map(x=>x.key)}); assert.strictEqual(s.phase,'lost'); assert.strictEqual(s.lives,0); assert(hits>=3); assert.strictEqual(s.score,0); });
+function runBot(maxTicks){ const s=C.create(); C.start(s); let ticks=0,events=[]; for(;ticks<maxTicks&&s.phase==='playing';ticks++){ const p=s.player; let threat=null,td=1e9; for(const b of s.enemyBullets){ const dx=b.x-p.x, dy=p.y-b.y; if(dy>-10&&dy<190&&Math.abs(dx)<50+Math.abs(dy)*0.12){ const d=Math.hypot(dx,dy); if(d<td){td=d;threat=b;} } } let moveDir=0; const alive=s.enemies.filter(e=>e.alive);
+   if(threat){ moveDir = threat.x>p.x ? -1 : 1; if(Math.abs(threat.x-p.x)<28){ // also consider wall
+      moveDir = p.x<360 ? -1 : 1; } }
+   else if(alive.length){ // target closest to bottom / flagship priority
+     const e=alive.slice().sort((a,b)=> (b.kind==='flagship'?10000:b.y)-(a.kind==='flagship'?10000:a.y))[0]; moveDir = e.x<p.x-10 ? -1 : e.x>p.x+10 ? 1 : 0; }
+   C.setMove(s,{left:moveDir<0,right:moveDir>0}); C.fire(s); const ev=C.update(s,DT); events.push(...ev); } return {s,ticks,events}; }
+ok('assisted bot fires and dodges through the mission set',()=>{ const r=runBot(12000); console.log('bot',{phase:r.s.phase,mission:r.s.mission,score:r.s.score,lives:r.s.lives,ticks:r.ticks,time:+(r.ticks/60).toFixed(1),kills:r.events.filter(e=>e.type==='enemyKilled').length,clears:r.events.filter(e=>e.type==='waveClear').map(e=>e.wave),hits:r.events.filter(e=>e.type==='hit').length,log:r.s.log.slice(-5).map(x=>x.key)}); assert(r.events.filter(e=>e.type==='enemyKilled').length>=10); assert(r.s.score>=1000); assert(r.s.phase==='won'||r.s.phase==='lost'||r.s.mission>=2,`progress: mission ${r.s.mission} phase ${r.s.phase} score ${r.s.score}`); });
+console.log('ALL GORF CORE TESTS PASSED',passed);

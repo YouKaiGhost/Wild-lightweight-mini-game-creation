@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Node dependencies (if Playwright/other node tooling is installed under tools/qa)
+node_modules/
+
+# Historical workstation-local Playwright dependency bundle (170 MB; rebuild
+# with: pip install playwright==1.66.1 && playwright install chromium)
+pwlib/
+
+# Audit output: screenshots, logs, pid files and captured command output
+screenshots/
+screenshots*/
+*.log
+*.pid
+*.out
+
+# Generated i18n dictionary dump consumed by audit/audit_i18n_full.py
+# (regenerable from docs/ via game_tools.parse_i18n(); ~1.9 MB snapshot)
+i18n_full.json
+
+# Archives and local docs backups must never be committed from this folder
+*.tar.gz
+*.tgz
+*.zip
+docs_backup*/
+*.bak
+
+# Runner / Playwright local artifacts
+.run-logs/
+test-results/
+playwright-report/
