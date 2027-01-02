@@ -197,3 +197,82 @@ html[lang="zh-CN"] .games-empty-title {
     padding: 28px 18px;
   }
 }
+
+
+/* Games index category filters and keyboard states (B1b) */
+.games-filters {
+  display: grid;
+  gap: 8px;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+
+.games-filter-label {
+  color: var(--green-dark);
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+html[lang="zh-CN"] .games-filter-label {
+  letter-spacing: 0.06em;
+}
+
+.games-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-width: 0;
+}
+
+.games-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  padding: 8px 14px;
+  border: 1.5px solid rgba(31, 42, 36, 0.18);
+  border-radius: 999px;
+  background: rgba(255, 250, 240, 0.72);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.86rem;
+  font-weight: 800;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.games-chip:hover {
+  border-color: rgba(47, 107, 79, 0.52);
+  background: var(--card);
+  transform: translateY(-1px);
+}
+
+.games-chip:focus-visible {
+  outline: 3px solid var(--orange);
+  outline-offset: 2px;
+}
+
+.games-chip.is-active,
+.games-chip[aria-pressed="true"] {
+  border-color: var(--green);
+  background: var(--green);
+  color: #fff;
+  box-shadow: 0 3px 0 var(--green-deep);
+}
+
+.games-chip.is-active:hover,
+.games-chip[aria-pressed="true"]:hover {
+  border-color: var(--green-dark);
+  background: var(--green-dark);
+}
+
+@media (max-width: 720px) {
+  .games-chip {
+    min-height: 44px;
+    padding: 8px 13px;
+  }
+}

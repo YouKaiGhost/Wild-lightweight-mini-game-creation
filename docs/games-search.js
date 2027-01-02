@@ -18,14 +18,19 @@
     const count = document.getElementById('games-count');
     const empty = document.getElementById('games-empty');
     const emptyReset = document.getElementById('games-empty-reset');
+    const resetButton = document.getElementById('games-reset');
+    const filterGroup = document.getElementById('games-chips');
     const grid = document.getElementById('games-grid');
 
-    if (!form || !input || !clearButton || !count || !empty || !emptyReset || !grid) {
+    if (!form || !input || !clearButton || !count || !empty || !emptyReset || !resetButton || !filterGroup || !grid) {
       return;
     }
 
     const cards = Array.from(grid.querySelectorAll('.game-card'));
     const total = cards.length;
+    const chipButtons = Array.from(filterGroup.querySelectorAll('.games-chip'));
+    let activeCategory = 'all';
+
     const entries = cards.map((card) => {
       const indexNode = card.querySelector('.game-card-index');
       const indexText = indexNode ? indexNode.textContent.trim() : '';
@@ -34,6 +39,7 @@
       return {
         card,
         number,
+        category: card.dataset.category || '',
         haystack,
         compact: haystack.replace(/\s+/g, '')
       };
@@ -55,7 +61,10 @@
         .replace(/\{total\}/g, String(total));
     }
 
-    function matches(entry, rawQuery, normalizedQuery) {
+    function matches(entry, rawQuery, normalizedQuery, category) {
+      if (category !== 'all' && entry.category !== category) {
+        return false;
+      }
       if (!rawQuery) {
         return true;
       }
@@ -71,20 +80,30 @@
       return tokens.every((token) => entry.haystack.includes(token) || entry.compact.includes(token));
     }
 
+    function syncChips() {
+      chipButtons.forEach((button) => {
+        const isActive = (button.dataset.category || 'all') === activeCategory;
+        button.classList.toggle('is-active', isActive);
+        button.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+      });
+    }
+
     function update() {
       const rawQuery = input.value.trim();
       const normalizedQuery = normalize(rawQuery);
       let shown = 0;
 
       entries.forEach((entry) => {
-        const visible = matches(entry, rawQuery, normalizedQuery);
+        const visible = matches(entry, rawQuery, normalizedQuery, activeCategory);
         entry.card.hidden = !visible;
         if (visible) {
           shown += 1;
         }
       });
 
+      syncChips();
       clearButton.disabled = input.value.length === 0;
+      resetButton.disabled = rawQuery.length === 0 && activeCategory === 'all';
       count.textContent = formatCount(shown);
       empty.hidden = shown !== 0;
     }
@@ -95,21 +114,45 @@
       input.focus();
     }
 
+    function resetAll() {
+      input.value = '';
+      activeCategory = 'all';
+      update();
+      input.focus();
+    }
+
     form.addEventListener('submit', (event) => {
       event.preventDefault();
     });
 
     input.addEventListener('input', update);
 
-    input.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape' && input.value.length > 0) {
-        event.preventDefault();
-        resetSearch();
+    document.addEventListener('keydown', (event) => {
+      if (event.key !== 'Escape' || event.isComposing || event.defaultPrevented) {
+        return;
       }
+      if (event.altKey || event.ctrlKey || event.metaKey) {
+        return;
+      }
+      if (input.value.length === 0) {
+        return;
+      }
+      event.preventDefault();
+      resetSearch();
     });
 
     clearButton.addEventListener('click', resetSearch);
-    emptyReset.addEventListener('click', resetSearch);
+    resetButton.addEventListener('click', resetAll);
+    emptyReset.addEventListener('click', resetAll);
+
+    filterGroup.addEventListener('click', (event) => {
+      const button = event.target.closest('.games-chip');
+      if (!button || !filterGroup.contains(button)) {
+        return;
+      }
+      activeCategory = button.dataset.category || 'all';
+      update();
+    });
 
     document.addEventListener('languagechange', update);
 
